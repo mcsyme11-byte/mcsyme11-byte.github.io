@@ -38,12 +38,12 @@ def strip(inner, label, cls=""):
 # ---------------------------------------------------------------------------------------------------------
 # Project Alpha
 # ---------------------------------------------------------------------------------------------------------
-# Dimensions in millimetres, from the Project Alpha repository (alpha-i/README.md and sim/alpha-i.ork, first version,
-# Nov 18, 2026). When the design changes there, change them here.
+# Dimensions in millimetres, from the Project Alpha repository (alpha-i/README.md and alpha-i/SIMULATION.md, first version
+# after the design review of Nov 20, 2026). When the design changes there, change them here.
 NOSE, BAY1, BAY2, FINCAN, R = 337, 430, 200, 520, 40
 TOTAL = NOSE + BAY1 + BAY2 + FINCAN            # 1487
-FIN_ROOT, FIN_TIP, FIN_H, FIN_SWEEP, FIN_AFT = 130, 65, 70, 32.5, 10
-MOUNT_LEN, MOUNT_R, MOUNT_AFT = 250, 29, 5
+FIN_ROOT, FIN_TIP, FIN_H, FIN_SWEEP, FIN_AFT = 130, 65, 70, 32.5, 0     # the root ends flush with the airframe
+MOUNT_LEN, MOUNT_R, MOUNT_AFT = 250, 29, 5                                # the mount stands 5 mm proud of the aft end
 
 
 def rocket_svg():
@@ -55,7 +55,7 @@ def rocket_svg():
     fr0 = fr1 - FIN_ROOT                      # fin root, forward end
     ft0 = fr0 + FIN_SWEEP
     ft1 = ft0 + FIN_TIP
-    mx1 = xe - MOUNT_AFT
+    mx1 = xe + MOUNT_AFT
     mx0 = mx1 - MOUNT_LEN
 
     def dim(xl, xr, y, text):
@@ -92,13 +92,15 @@ def rocket_svg():
 
 
 def profile_svg():
-    # First-version flight profile from the simulation: time (s) against height above ground (m).
+    # Flight profile of the first version after the design review: time (s) against height above ground (m).
+    # Apogee, descent speeds and flight time are OpenRocket's; the points between come from the hand method
+    # (certified thrust curve, 0.5 ms steps) with its drag set so the apogee matches.
     W, H, L, B, T = 1000, 420, 70, 52, 30
-    tmax, hmax = 105.0, 1100.0
+    tmax, hmax = 118.0, 1100.0
     X = lambda t: L + (W - L - 20) * t / tmax
     Y = lambda h: H - B - (H - B - T) * h / hmax
     # Ascent: a smooth curve through lift-off, burnout and apogee; descent in two straight legs.
-    pts = [(0, 0), (1.1, 60), (2.25, 198), (4.5, 470), (7, 700), (10, 880), (12.5, 962), (14.1, 982)]
+    pts = [(0, 0), (1.1, 51), (2.25, 205), (4.5, 513), (7, 751), (10, 928), (12.5, 1000), (14.2, 1013)]
     P = [(X(t), Y(h)) for t, h in pts]
     d = f"M{P[0][0]:.1f} {P[0][1]:.1f}"
     for i in range(len(P) - 1):                # a smooth curve through the points (Catmull-Rom as Bézier segments)
@@ -106,17 +108,17 @@ def profile_svg():
         c1 = (p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6)
         c2 = (p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6)
         d += f" C{c1[0]:.1f} {c1[1]:.1f} {c2[0]:.1f} {c2[1]:.1f} {p2[0]:.1f} {p2[1]:.1f}"
-    d += f" L{X(54):.1f} {Y(244):.1f} L{X(98):.1f} {Y(0):.1f}"
-    marks = [(0, 0, "Lift-off", "end", -10, -12), (2.25, 198, "Burnout · 2.3 s", "start", 14, 6), (14.1, 982, "Apogee · 14.1 s", "start", 14, -10),
-             (54, 244, "Main parachute · 244 m", "end", -10, 26), (98, 0, "Landing · 98 s", "end", 4, -34)]
+    d += f" L{X(56):.1f} {Y(244):.1f} L{X(110):.1f} {Y(0):.1f}"
+    marks = [(0, 0, "Lift-off", "end", -10, -12), (2.25, 205, "Burnout · 2.3 s", "start", 14, 6), (14.2, 1013, "Apogee · 14.2 s", "start", 14, -10),
+             (56, 244, "Main parachute · 244 m", "end", -10, 26), (110, 0, "Landing · 110 s", "end", 4, -34)]
     grid = "".join(f'<path class="pf-grid" d="M{L} {Y(h):.1f}H{W - 20}"/><text class="pf-ax" x="{L - 10}" y="{Y(h) + 4:.1f}" text-anchor="end">{h:,} m</text>'
                    for h in (0, 250, 500, 750, 1000))
     ticks = "".join(f'<text class="pf-ax" x="{X(t):.1f}" y="{H - B + 24}" text-anchor="middle">{t} s</text>' for t in (0, 25, 50, 75, 100))
     dots = "".join(f'<circle class="pf-dot" cx="{X(t):.1f}" cy="{Y(h):.1f}" r="5"/><text class="pf-lab" x="{X(t) + dx:.1f}" y="{Y(h) + dy:.1f}" text-anchor="{a}">{n}</text>'
                    for t, h, n, a, dx, dy in marks)
     drogue = f'<text class="pf-leg" x="{X(36):.1f}" y="{Y(640):.1f}" text-anchor="start">Under the drogue: 18 m/s</text>'
-    main = f'<text class="pf-leg" x="{X(68):.1f}" y="{Y(300):.1f}" text-anchor="start">Under the main: 5 m/s</text>'
-    return f"""<svg class="profile" viewBox="0 0 {W} {H}" role="img" aria-label="Simulated flight profile: 198 metres at motor burnout after 2.3 seconds, 982 metres at apogee after 14.1 seconds, main parachute at 244 metres, landing after 98 seconds.">
+    main = f'<text class="pf-leg" x="{X(68):.1f}" y="{Y(300):.1f}" text-anchor="start">Under the main: 4.5 m/s</text>'
+    return f"""<svg class="profile" viewBox="0 0 {W} {H}" role="img" aria-label="Simulated flight profile: 205 metres at motor burnout after 2.3 seconds, 1,013 metres at apogee after 14.2 seconds, main parachute at 244 metres, landing after 110 seconds.">
   {grid}{ticks}
   <path class="pf-line" d="{d}"/>
   {dots}{drogue}{main}
@@ -137,28 +139,28 @@ MATH = "".join([
           ["I<sub>sp</sub> = I<sub>total</sub> ÷ (m<sub>prop</sub> × g) = 492.3 ÷ (0.230 × 9.807)", "v<sub>e</sub> = I<sub>sp</sub> × g = 218.3 × 9.807"],
           "I<sub>sp</sub> = 218 s · v<sub>e</sub> = 2,140 m/s", "A 54 mm I-class motor: 491 N·s, 218 N average thrust, 2.3 s burn."),
     mcard(3, "Leaving the rail", "A rocket has to be moving fast enough for its fins to work before it leaves the launch rail.",
-          ["TWR = T ÷ (m × g) = 218.6 ÷ (2.687 × 9.807)", "Limit: at least 5", "Rail exit, stepped through the thrust curve on a 1.83 m rail"],
-          "TWR 8.3 · 17 m/s off the rail", "Above the 15 m/s the design must reach. The simulation gives 17.8 m/s."),
+          ["TWR = T ÷ (m × g) = 218.6 ÷ (2.602 × 9.807)", "Limit: at least 5", "Rail exit, stepped through the thrust curve on a 1.83 m rail"],
+          "TWR 8.6 · 17.5 m/s off the rail", "Above the 15 m/s the design must reach. The simulation gives 17.6 m/s."),
     mcard(4, "The rocket equation", "Tsiolkovsky's equation gives the speed the motor could add with no gravity and no air.",
-          ["Δv = v<sub>e</sub> × ln(m<sub>0</sub> ÷ m<sub>1</sub>) = 2,140 × ln(2.687 ÷ 2.457)", "Ideal Δv = 192 m/s", "Gravity and drag take 35 m/s"],
-          "156 m/s at burnout (Mach 0.48)", "The flight stays well below the speed of sound."),
+          ["Δv = v<sub>e</sub> × ln(m<sub>0</sub> ÷ m<sub>1</sub>) = 2,140 × ln(2.602 ÷ 2.372)", "Ideal Δv = 198 m/s", "Gravity and drag take 37 m/s"],
+          "161 m/s at burnout (Mach 0.49)", "The flight stays well below the speed of sound."),
     mcard(5, "Staying pointed the right way", "The centre of pressure has to sit behind the centre of gravity, by one to two body diameters.",
-          ["Centre of gravity: 945 mm from the nose tip", "Centre of pressure (Barrowman): 1,082 mm", "Margin = (1,082 − 945) ÷ 79.4"],
-          "1.7 calibres", "Inside the 1.0 to 2.0 limit, with the motor loaded."),
+          ["Centre of gravity: 964 mm from the nose tip", "Centre of pressure (Barrowman): 1,074 mm", "Margin = (1,074 − 964) ÷ 79.4"],
+          "1.4 calibres", "Inside the 1.0 to 2.0 limit, with the motor loaded. The simulation gives 1.41."),
     mcard(6, "Maximum dynamic pressure", "Max-Q is the moment the air pushes hardest on the airframe, just before burnout.",
-          ["q = ½ × ρ × v² = 0.5 × 1.173 × 157.2²", "Fin flutter speed: 618 m/s"],
-          "14.5 kPa at 187 m", "The fins would flutter at about four times the rocket's top speed."),
+          ["q = ½ × ρ × v² = 0.5 × 1.173 × 162.4²", "Fin flutter speed: 618 m/s"],
+          "15.5 kPa at 193 m", "The fins would flutter at about four times the rocket's top speed."),
     mcard(7, "Sizing the drogue", "The small parachute opens at apogee and brings the rocket down fast, so it doesn't drift far.",
-          ["v = √(2 × m × g ÷ (ρ × C<sub>d</sub> × A))", "A = π × 0.229² = 0.164 m² (18 in)", "v = √(2 × 2.457 × 9.807 ÷ (1.166 × 0.75 × 0.164))"],
+          ["v = √(2 × m × g ÷ (ρ × C<sub>d</sub> × A))", "A = π × 0.229² = 0.164 m² (18 in)", "v = √(2 × 2.372 × 9.807 ÷ (1.166 × 0.75 × 0.164))"],
           "18-inch drogue · 18 m/s", "Sized with a cautious drag coefficient of 0.75."),
     mcard(8, "Sizing the main", "The main parachute opens at 244 m (800 ft) and slows the rocket to a gentle landing.",
-          ["A = π × 0.762² = 1.824 m² (60 in)", "v = √(2 × 2.457 × 9.807 ÷ (1.196 × 0.75 × 1.824)) = 5.4 m/s", "KE = ½ × m × v² = 0.5 × 2.457 × 5.43²"],
-          "60-inch main · 5.4 m/s · 36 J", "Under the 6 m/s landing limit. The simulation gives 5.2 m/s."),
+          ["A = π × 0.635² = 1.267 m² (50 in)", "v = √(2 × 2.372 × 9.807 ÷ (1.196 × 1.5 × 1.267)) = 4.5 m/s", "KE = ½ × m × v² = 0.5 × 2.372 × 4.52²"],
+          "50-inch main · 4.5 m/s · 24 J", "Under the 6 m/s landing limit, at the canopy's published drag coefficient of 1.5. A drop test before the first flight must show at least 0.85."),
 ])
 
-PARTS = [("1", "Nose cone", "Plastic ogive, 337 mm"), ("2", "Main parachute bay", "Holds the 60-inch main parachute"),
+PARTS = [("1", "Nose cone", "Plastic ogive, 337 mm"), ("2", "Main parachute bay", "Holds the 50-inch main parachute"),
          ("3", "Avionics bay", "Altimeter, battery and switch in a fibreglass coupler"), ("4", "Fin can", "The drogue, the fins and the motor mount"),
-         ("5", "Fins", "Three, cut from 3.2 mm G10 fibreglass"), ("6", "Motor mount", "54 mm tube, 250 mm long")]
+         ("5", "Fins", "Three, cut from 3.2 mm G10 fibreglass, ending flush with the tail"), ("6", "Motor mount", "54 mm tube, 250 mm long")]
 
 LOG = [("done", "June 2026", "The idea, and a first design", "A long-term rocketry program, starting with a rocket to learn on. The first design was a 4-inch rocket, now the Alpha II concept."),
        ("done", "June 2026", "Alpha I drawn and simulated", "A smaller 3-inch first build, worked by hand and flown in OpenRocket."),
@@ -166,9 +168,13 @@ LOG = [("done", "June 2026", "The idea, and a first design", "A long-term rocket
        ("done", "November 18, 2026", "A review that changed the design", "Checked against certification data, the motor figures in my hand calculations were wrong and the simulated motor was out of production. A new motor was chosen and the recovery resized."),
        ("done", "November 18, 2026", "First version, designed to a budget", "Pricing every part and itemising every mass changed the airframe, the nose cone, the parachutes and the fins. The hand calculation, now a script, agrees with the simulation within 4%."),
        ("done", "November 19, 2026", "Build manual written", "The step-by-step build, rewritten for the first version."),
-       ("done", "November 19, 2026", "Open questions researched", "The certification route is confirmed, and the parachutes turned out to have about twice the drag the recovery was sized with, so the landing should be gentler than calculated. Next season's launch dates are not out yet."),
-       ("now", "In progress", "Final review", "The parts are being settled, then the whole design is reviewed once more before anything is ordered."),
+       ("done", "November 19, 2026", "Open questions researched", "The certification route is confirmed. The parachutes are sold with about twice the drag the recovery had assumed, and next season's launch dates are not out yet."),
+       ("done", "November 20, 2026", "The design review", "The whole design was checked against the four limits once more. The fins now end flush with the airframe, where the whole root has something to bond to, and a 50-inch main parachute replaced the 60-inch one, which would have left almost no room in its bay. Re-run by hand and in simulation, the rocket is lighter and flies to 1,013 m."),
+       ("done", "November 20, 2026", "Build manual follows the review", "Forty-one steps, with a drop test of the main parachute added before the first flight."),
+       ("done", "November 25, 2026", "A smaller parachute, turned down", "A 40-inch main would pack more easily, but it meets the landing limit only if its drag is within 13% of a figure nobody publishes. The 50-inch passes with room to spare, so it stays."),
+       ("now", "In progress", "Parts", "The parts list is settled. Nothing has been bought yet."),
        ("next", "January 2027", "Build", "Airframe, fin can, avionics bay and recovery harness."),
+       ("next", "Before the first flight", "Drop test", "The main parachute is dropped with a known weight to measure its drag, the one number the landing depends on that no maker publishes."),
        ("next", "Spring 2027", "First flight", "Planned for a club launch in Alberta, once certification and launch authorization are in place."),
        ("next", "Later", "Alpha II", "A larger 4-inch build, using what Alpha I teaches.")]
 
@@ -178,7 +184,7 @@ BUILDS = [("project-alpha", "Project Alpha", "The program", "A long-term rocketr
 
 ALPHA = hero("Project Alpha · Build log", "Alpha I: a rocket designed from the math up.",
              "A 3-inch rocket with two-stage parachute recovery, worked out by hand, checked in simulation and priced to a budget before a single part is bought.",
-             '<div class="revnote reveal"><span class="rev-dot"></span><b>First version · designed and simulated</b><span>Nothing bought or built yet · Updated November 19, 2026</span></div>') + f"""
+             '<div class="revnote reveal"><span class="rev-dot"></span><b>First version · designed and simulated</b><span>Nothing bought or built yet · Updated November 29, 2026</span></div>') + f"""
     <section class="section">
       <div class="wrap">
         <div class="shead reveal"><h2>The program</h2><span class="aside">One program, two builds, three patches</span></div>
@@ -194,10 +200,10 @@ ALPHA = hero("Project Alpha · Build log", "Alpha I: a rocket designed from the 
         <dl class="tiles six reveal">
           <div class="tile"><dt>Length</dt><dd>1.49 m</dd><span class="note">nose tip to tail</span></div>
           <div class="tile"><dt>Diameter</dt><dd>79 mm</dd><span class="note">3-inch phenolic tube</span></div>
-          <div class="tile"><dt>Lift-off mass</dt><dd>2.69 kg</dd><span class="note">itemised estimate</span></div>
+          <div class="tile"><dt>Lift-off mass</dt><dd>2.60 kg</dd><span class="note">itemised estimate</span></div>
           <div class="tile"><dt>Motor</dt><dd>I-class</dd><span class="note">54 mm, 491 N·s</span></div>
-          <div class="tile"><dt>Recovery</dt><dd>2 stage</dd><span class="note">18 in drogue, 60 in main</span></div>
-          <div class="tile"><dt>Simulated apogee</dt><dd>982 m</dd><span class="note">3,223 ft above ground</span></div>
+          <div class="tile"><dt>Recovery</dt><dd>2 stage</dd><span class="note">18 in drogue, 50 in main</span></div>
+          <div class="tile"><dt>Simulated apogee</dt><dd>1,013 m</dd><span class="note">3,323 ft above ground</span></div>
         </dl>
       </div>
     </section>
@@ -214,10 +220,10 @@ ALPHA = hero("Project Alpha · Build log", "Alpha I: a rocket designed from the 
         <div class="shead reveal"><h2>The flight, second by second</h2><span class="aside">Simulated, not yet flown</span></div>
         <div class="profile-fig reveal">{profile_svg()}</div>
         <dl class="tiles reveal">
-          <div class="tile"><dt>Top speed</dt><dd>157 m/s</dd><span class="note">Mach 0.48</span></div>
-          <div class="tile"><dt>Peak load</dt><dd>9.1 g</dd><span class="note">during the burn</span></div>
-          <div class="tile"><dt>Landing</dt><dd>5.2 m/s</dd><span class="note">under the 60-inch main</span></div>
-          <div class="tile"><dt>Whole flight</dt><dd>98 s</dd><span class="note">about a minute and a half</span></div>
+          <div class="tile"><dt>Top speed</dt><dd>162 m/s</dd><span class="note">Mach 0.50</span></div>
+          <div class="tile"><dt>Peak load</dt><dd>9.4 g</dd><span class="note">during the burn</span></div>
+          <div class="tile"><dt>Landing</dt><dd>4.5 m/s</dd><span class="note">under the 50-inch main</span></div>
+          <div class="tile"><dt>Whole flight</dt><dd>110 s</dd><span class="note">just under two minutes</span></div>
         </dl>
       </div>
     </section>
@@ -226,12 +232,12 @@ ALPHA = hero("Project Alpha · Build log", "Alpha I: a rocket designed from the 
       <div class="wrap">
         <div class="shead reveal"><h2>Four limits every design must pass</h2><span class="aside">A design that misses one is not ready to build</span></div>
         <dl class="tiles reveal">
-          <div class="tile"><dt>Stability</dt><dd>1.74</dd><span class="note">limit: 1.0 to 2.0 calibres</span></div>
-          <div class="tile"><dt>Thrust to weight</dt><dd>8.3</dd><span class="note">limit: at least 5</span></div>
-          <div class="tile"><dt>Rail exit</dt><dd>17.8 m/s</dd><span class="note">limit: about 15 m/s</span></div>
-          <div class="tile"><dt>Landing speed</dt><dd>5.2 m/s</dd><span class="note">limit: 6 m/s or less</span></div>
+          <div class="tile"><dt>Stability</dt><dd>1.41</dd><span class="note">limit: 1.0 to 2.0 calibres</span></div>
+          <div class="tile"><dt>Thrust to weight</dt><dd>8.6</dd><span class="note">limit: at least 5</span></div>
+          <div class="tile"><dt>Rail exit</dt><dd>17.6 m/s</dd><span class="note">limit: about 15 m/s</span></div>
+          <div class="tile"><dt>Landing speed</dt><dd>4.5 m/s</dd><span class="note">limit: 6 m/s or less</span></div>
         </dl>
-        <p class="fine reveal">Checked two ways: by hand and in OpenRocket. The two agree within 4%, and the simulation was re-run with every estimated mass 10% heavier and 10% lighter.</p>
+        <p class="fine reveal">Checked two ways: by hand and in OpenRocket. The two agree within 4%, and the simulation was re-run with every estimated mass 10% heavier and 10% lighter. One number is still to be proven: the main parachute's drag, which a drop test must confirm before the first flight.</p>
       </div>
     </section>
 
@@ -302,10 +308,10 @@ STUDIES = hero("Studies", "Research, written down properly.",
 
     <section class="section" id="alpha-math">
       <div class="wrap narrow">
-        <div class="shead reveal"><h2>Alpha I flight mathematics</h2><span class="aside">Working paper · Revision 2, November 2026</span></div>
+        <div class="shead reveal"><h2>Alpha I flight mathematics</h2><span class="aside">Working paper · Revision 3, November 2026</span></div>
         <div class="prose">
           <p class="reveal big">Before any part of my rocket is built, its flight is worked out on paper: the air at the launch site, the motor, the speed off the rail, the rocket equation, stability, the load on the airframe and the size of each parachute.</p>
-          <p class="reveal">This is the second revision. A review found wrong motor data in the first, so the calculation was rewritten as a script built on the motor's certified thrust curve. Its results agree with the OpenRocket simulation within 4%. The worked calculations are laid out as cards on the Project Alpha page.</p>
+          <p class="reveal">This is the third revision. A review found wrong motor data in the first, so the calculation was rewritten as a script built on the motor's certified thrust curve; the third follows a design review that moved the fins and changed the main parachute. Its results agree with the OpenRocket simulation within 4%. The worked calculations are laid out as cards on the Project Alpha page.</p>
         </div>
         {more("Open the Alpha I flight math", "../alpha/#math")}
       </div>

@@ -203,9 +203,9 @@ window.PORTFOLIO = {
       featured: true,
       role: "Designer and builder",
       summary:
-        "A long-term rocketry program: each rocket is designed from first principles, checked in simulation and documented from the first equation to the flight. The first build, Alpha I, is a 3-inch rocket on a 54 mm I-class motor with dual-deploy recovery (a small drogue chute at the top of the flight, then the main parachute closer to the ground). Its first version is designed, hand-calculated, simulated and priced; nothing has been bought or built yet. The build is planned for January 2027 and the first flight for a spring 2027 club launch. Alpha II, a larger 4-inch rocket, is an early concept.",
+        "A long-term rocketry program: each rocket is designed from first principles, checked in simulation and documented from the first equation to the flight. The first build, Alpha I, is a 3-inch rocket on a 54 mm I-class motor with dual-deploy recovery (a small drogue chute at the top of the flight, then the main parachute closer to the ground). Its first version is designed, hand-calculated, simulated, reviewed and priced; nothing has been bought or built yet. The build is planned for January 2027 and the first flight for a spring 2027 club launch. Alpha II, a larger 4-inch rocket, is an early concept.",
       parts: [
-        { name: "Alpha I", text: "Current build: 3-inch, 1.49 m long, 2.69 kg at lift-off, simulated to 982 m (3,223 ft) above ground." },
+        { name: "Alpha I", text: "Current build: 3-inch, 1.49 m long, 2.60 kg at lift-off, simulated to 1,013 m (3,323 ft) above ground." },
         { name: "Alpha II", text: "Early concept: 4-inch fibreglass, K-class motor, about 3,000 m (10,000 ft)." }
       ],
       highlights: [
@@ -514,12 +514,14 @@ window.PORTFOLIO = {
     { id: "hot-mic", state: "Testing", text: "Public testing: fixing what testers report" },
     { id: "airport-scenery", state: "In review", text: "Springbank (CYBW): the airport layout, with the first buildings modelled" },
     { id: "winglets", state: "Writing", text: "The research paper, and a 3D-printed wingtip display model" },
-    { id: "project-alpha", state: "Designed", text: "Alpha I: first version designed, simulated and priced; a final design review before anything is ordered" }
+    { id: "project-alpha", state: "Designed", text: "Alpha I: design reviewed and the build manual written; a drop test of the main parachute comes before the first flight" }
   ],
 
   /* "What's new". Newest first. Flight Deck Suite releases are also read live from its catalog. */
   news: [
     { date: "2026-11-29", project: "MS 3D Printing", text: "A new project: an archive of 3D printing designs, with its own mission patch and gallery page", url: "prints/" },
+    { date: "2026-11-25", project: "Project Alpha", text: "A smaller main parachute considered and turned down: the 50-inch stays", url: "alpha/" },
+    { date: "2026-11-20", project: "Project Alpha", text: "Alpha I design review: flush fins and a 50-inch main parachute, re-checked by hand and in simulation", url: "alpha/" },
     { date: "2026-11-19", project: "Project Alpha", text: "Alpha I and Alpha II each have their own official mission patch", url: "alpha/" },
     { date: "2026-11-19", project: "NASA and ESA Data Projects", text: "Site search, keyboard shortcuts and a CHEOPS light curve of the exoplanet WASP-189 b", url: "https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/" },
     { date: "2026-11-19", project: "Project Alpha", text: "Build manual written for the first version of Alpha I", url: "alpha/" },
