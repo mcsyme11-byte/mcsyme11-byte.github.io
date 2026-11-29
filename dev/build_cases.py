@@ -7,7 +7,7 @@ import shared as S
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "case"
 OUT.mkdir(exist_ok=True)
-V = "20261129c"
+V = "20261129d"
 e = html.escape
 
 PLANE = "M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"
@@ -265,7 +265,7 @@ for c in CASES:
   <meta name="author" content="Malcolm Syme">
   <meta property="og:title" content="How I built {e(c['title'])} · Malcolm Syme">
   <meta property="og:description" content="{e(c['lede'])}">
-  <meta property="og:image" content="https://mcsyme11-byte.github.io/assets/og-image.png">
+  <meta property="og:image" content="https://mcsyme11-byte.github.io/assets/og/{c['slug']}.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#141B26">
   <link rel="icon" href="../assets/emblem.svg" type="image/svg+xml">

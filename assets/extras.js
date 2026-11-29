@@ -222,7 +222,7 @@
   function buildCV() {
     var built = D.projects.filter(function (p) { return p.status !== "idea"; });
     var h = '<header><h1>Malcolm Syme</h1><p class="cv-sub">Aspiring aerospace engineer · software builder · founder of Syme Skyworks</p>' +
-      "<p>mcsyme11@gmail.com · +1 (403) 679-1495 · mcsyme11-byte.github.io · linkedin.com/in/malcolm-syme-38177a3b6</p></header>";
+      "<p>mcsyme11@gmail.com · +1 (403) 679-1495 · mcsyme11-byte.github.io · linkedin.com/in/malcolmsyme</p></header>";
     if (D.experience) h += "<h2>Experience</h2>" + D.experience.map(function (x, i) {
       return '<div class="cv-p"><div class="cv-row"><b>' + esc(x.role) + ", " + esc(x.org) + "</b><span>" + esc(x.when) + "</span></div>" + (i < 4 ? "<p>" + esc(x.points[0]) + ".</p>" : "") + "</div>";
     }).join("");

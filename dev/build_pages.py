@@ -14,11 +14,15 @@ import pages_extra as X
 import shared as S
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-V = "20261129c"
+V = "20261129d"
 
 NAV = [("../", "Home", "home"), ("../about/", "About", "about"), ("../experience/", "Experience", "experience"),
        ("../studies/", "Studies", "studies"), ("../alpha/", "Project Alpha", "alpha"), ("../flights/", "Flight log", "flights")]
 
+
+
+# Pages with their own share card (dev/build_og.py); the rest use the site card.
+OG = {"studies": "og/studies.jpg", "alpha": "og/alpha.jpg"}
 
 
 def shell(page, title, desc, body):
@@ -34,7 +38,7 @@ def shell(page, title, desc, body):
   <meta name="author" content="Malcolm Syme">
   <meta property="og:title" content="{title} · Malcolm Syme">
   <meta property="og:description" content="{desc}">
-  <meta property="og:image" content="https://mcsyme11-byte.github.io/assets/og-image.png">
+  <meta property="og:image" content="https://mcsyme11-byte.github.io/assets/{OG.get(page, 'og-image.png')}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#141B26">
   <link rel="icon" href="../assets/emblem.svg" type="image/svg+xml">
