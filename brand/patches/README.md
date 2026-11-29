@@ -20,6 +20,7 @@ The inner ring's colour shows the status when the patch was made: green for curr
 | Project Alpha (the program) | `project-alpha-patch.svg` / `.png` | Project-Alpha repo, `brand/` (adopted Nov 18, 2026) | the PNG from 64 px |
 | Alpha I (Project Alpha's current build) | `alpha-i-patch.svg` (lettering as outlines), `alpha-i-patch-1024.png`, `-512`, `-256`, `-128`, `alpha-i-mark.svg`, `alpha-i-mark-128.png`, `-64` | Project-Alpha repo, `brand/` (drawn here Nov 19, 2026 and adopted there the same day) | patch from 64 px, mark below |
 | Alpha II (Project Alpha's next build, a concept) | `alpha-ii-patch.svg`, `alpha-ii-patch-1024.png`, `-512`, `-256`, `-128`, `alpha-ii-mark.svg`, `alpha-ii-mark-128.png`, `-64` | Project-Alpha repo, `brand/` (as Alpha I) | patch from 64 px, mark below |
+| MS 3D Printing (the 3D-Printing-Files repo) | `ms3d-patch.svg` (lettering as outlines), `ms3d-patch-1024.png`, `-512`, `-256`, `-128`, `ms3d-mark.svg`, `ms3d-mark-128.png`, `-64`, `ms3d-mark-small.svg`, `ms3d-mark-small-32.png`, `-24`, `-16` | here (drawn Nov 29, 2026), until the 3D-Printing-Files repo adopts it into its `brand/` | not on the site yet |
 | Winglets Research Paper | `winglets-patch.*` | here (no repo yet) | drawn |
 | VATSIM ATC Training | `vatsim-atc-patch.*` | here (no repo yet) | drawn |
 | ATC Recordings | `atc-recordings-patch.*` | here (no repo yet) | drawn |
@@ -50,3 +51,11 @@ The two builds of Project Alpha each have a patch in the program's family: the s
 - **Sizes:** the patch at 64 px and larger; the mark (no ring lettering) from about 32 to 63 px.
 - **To change them:** the Project-Alpha repo is the master copy since Nov 19, 2026. A change is made there (`brand/build_alpha_patches.py`), and the new files are copied here; they are never edited or redrawn here.
 - © 2026 Malcolm Syme · mcsyme11@gmail.com. Project Alpha, Alpha I, Alpha II and their patches are marks of Malcolm Syme.
+
+## The MS 3D Printing patch (Nov 29, 2026)
+
+The patch for the 3D-Printing-Files repository, in the same family: the brass rim and stitching, "MS 3D PRINTING" on the ring, the start year between two stars, and a green inner ring (a current project). The centre is original line art drawn for this patch (a printed block with its layers showing and the printer's nozzle above it), not taken from an icon set, and the lettering is converted to outlines from Gelasio, so the SVGs look the same on every device.
+
+- **Sizes:** the patch at 64 px and larger; the mark (no ring lettering) from about 32 to 63 px; the small mark (the block alone) from 16 to 31 px.
+- **To change it:** `dev/build_ms3d_patch.py <Gelasio regular font file> brand/patches` draws the three SVGs, and the PNGs are rendered from them. Once the 3D-Printing-Files repo adopts the patch, that repo's `brand/` becomes the master copy, the script moves there, and changes are copied here, as for the other projects.
+- © 2026 Malcolm Syme · mcsyme11@gmail.com. MS 3D Printing and its patch are marks of Malcolm Syme.
