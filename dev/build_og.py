@@ -28,6 +28,8 @@ CARDS = [
      "Winglets and Induced Drag", "How winglets reduce induced drag, with a wingtip model designed in CAD."),
     ("alpha", "project-alpha-patch.png", "Rocketry · Engineering",
      "Project Alpha", "A high-power rocketry program, designed from the math up."),
+    ("prints", "ms3d-patch-1024.png", "3D printing · CAD",
+     "3D Prints", "Parts designed in CAD and kept ready to print."),
 ]
 
 TEMPLATE = """<!doctype html><html><head><meta charset="utf-8"><style>

@@ -14,7 +14,7 @@ import pages_extra as X
 import shared as S
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-V = "20261129d"
+V = "20261129e"
 
 NAV = [("../", "Home", "home"), ("../about/", "About", "about"), ("../experience/", "Experience", "experience"),
        ("../studies/", "Studies", "studies"), ("../alpha/", "Project Alpha", "alpha"), ("../flights/", "Flight log", "flights")]
@@ -22,7 +22,7 @@ NAV = [("../", "Home", "home"), ("../about/", "About", "about"), ("../experience
 
 
 # Pages with their own share card (dev/build_og.py); the rest use the site card.
-OG = {"studies": "og/studies.jpg", "alpha": "og/alpha.jpg"}
+OG = {"studies": "og/studies.jpg", "alpha": "og/alpha.jpg", "prints": "og/prints.jpg"}
 
 
 def shell(page, title, desc, body):
