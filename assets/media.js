@@ -34,14 +34,16 @@
       if (e.key === "ArrowRight") show(idx + 1);
     });
   }
-  if (shots.length && typeof HTMLDialogElement !== "undefined") {
-    shots.forEach(function (a, i) {
-      a.addEventListener("click", function (e) {
-        e.preventDefault();
-        if (!box) build();
-        show(i);
-        box.showModal();
-      });
+  /* One listener for the page, so pictures added later (the 3D prints) open too. The list is read at each click. */
+  if (typeof HTMLDialogElement !== "undefined") {
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest ? e.target.closest("a[data-full]") : null;
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault();
+      shots = $$("a[data-full]").filter(function (x) { return x.offsetParent !== null; });
+      if (!box) build();
+      show(Math.max(0, shots.indexOf(a)));
+      box.showModal();
     });
   }
 

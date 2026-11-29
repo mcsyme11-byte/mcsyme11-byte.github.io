@@ -3,12 +3,12 @@
  *
  * Every project on the site comes from this one list. To add or update a project, edit its entry here.
  *   status:     "current" | "past" | "idea"
- *   categories: any of "Aviation", "Space", "Software", "Research", "Business", "Education"
+ *   categories: any of "Aviation", "Space", "Software", "Engineering", "Research", "Business", "Education"
  *   featured:   true puts the project in the Featured section at the top
  *   started:    shown on the card and used for the timeline (keep it short, e.g. "Oct 2026")
  */
 window.PORTFOLIO = {
-  updated: "November 19, 2026",
+  updated: "November 29, 2026",
 
   /* The four numbers at the top of the page. "auto" counts from the project list below. */
   stats: [
@@ -198,7 +198,7 @@ window.PORTFOLIO = {
       tagline: "A high-power rocketry program, designed from the math up",
       caseStudy: "alpha/", caseKind: "Build log", caseLabel: "Drawing, flight math and progress",
       status: "current",
-      categories: ["Space"],
+      categories: ["Space", "Engineering"],
       started: "2026",
       featured: true,
       role: "Designer and builder",
@@ -219,13 +219,40 @@ window.PORTFOLIO = {
       links: []
     },
     {
+      id: "ms3d",
+      thumbImage: "brand/patches/thumb/ms3d-232.png",
+      patchImage: "brand/patches/ms3d-patch-512.png",
+      markImage: "brand/patches/ms3d-mark.svg",
+      icon: "rocket",
+      title: "MS 3D Printing",
+      tagline: "Parts designed in CAD and kept ready to print",
+      caseStudy: "prints/", caseKind: "Gallery", caseLabel: "Every design, drawn from its print file",
+      status: "current",
+      categories: ["Engineering"],
+      started: "Nov 2026",
+      featured: false,
+      role: "Designer",
+      summary:
+        "An archive of the parts I design for 3D printing. Each design keeps its editable source, its print-ready file and its print settings together, and is checked against the printer's limits before it is saved: a 256 mm build volume, walls at least 0.8 mm thick and no overhang steeper than about 45° without support. The archive opened in November 2026.",
+      highlights: [
+        "One folder per design: source, print file, settings and version notes",
+        "Every part checked against the build volume, wall thickness and overhang limits",
+        "A gallery page that reads its designs straight from the archive",
+        "Its own mission patch, with original line art"
+      ],
+      skills: ["CAD", "3D printing", "Design for manufacturing"],
+      links: [
+        { label: "Design files on GitHub", url: "https://github.com/mcsyme11-byte/3D-Printing-Files" }
+      ]
+    },
+    {
       id: "winglets",
       patchName: "Winglets Paper",
       icon: "winglet",
       title: "Winglets Research Paper",
       tagline: "How winglets reduce induced drag, with a 3D-printed wingtip model",
       status: "current",
-      categories: ["Research", "Aviation"],
+      categories: ["Research", "Aviation", "Engineering"],
       started: "Fall 2026",
       featured: false,
       caseStudy: "studies/#winglets", caseKind: "Paper", caseLabel: "Read it, and see the seven wingtips",
@@ -419,7 +446,8 @@ window.PORTFOLIO = {
     { fix: "TESTG", when: "Nov 15, 2026", what: "Started public testing of Hot Mic" },
     { fix: "ORBIT", when: "Nov 17, 2026", what: "Orbit & Space Watch went live: four new space tools, from idea to published" },
     { fix: "PATCH", when: "Nov 17, 2026", what: "Six projects adopted their mission patches as official logos" },
-    { fix: "ALPH1", when: "Nov 18, 2026", what: "Alpha I reviewed against certification data and redesigned to a budget" }
+    { fix: "ALPH1", when: "Nov 18, 2026", what: "Alpha I reviewed against certification data and redesigned to a budget" },
+    { fix: "PRINT", when: "Nov 29, 2026", what: "Opened MS 3D Printing, an archive of print-ready designs" }
   ],
   destination: { fix: "UNIV", what: "Study aerospace engineering at university, and work toward a career in Canada's space industry." },
 
@@ -491,6 +519,7 @@ window.PORTFOLIO = {
 
   /* "What's new". Newest first. Flight Deck Suite releases are also read live from its catalog. */
   news: [
+    { date: "2026-11-29", project: "MS 3D Printing", text: "A new project: an archive of 3D printing designs, with its own mission patch and gallery page", url: "prints/" },
     { date: "2026-11-19", project: "Project Alpha", text: "Alpha I and Alpha II each have their own official mission patch", url: "alpha/" },
     { date: "2026-11-19", project: "NASA and ESA Data Projects", text: "Site search, keyboard shortcuts and a CHEOPS light curve of the exoplanet WASP-189 b", url: "https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/" },
     { date: "2026-11-19", project: "Project Alpha", text: "Build manual written for the first version of Alpha I", url: "alpha/" },
@@ -525,7 +554,11 @@ window.PORTFOLIO = {
     asteroids: "/NASA-ESA-Data-and-API-Projects/asteroid-tracker/data/soon.json",
     asteroidPage: "/NASA-ESA-Data-and-API-Projects/asteroid-tracker/",
     catalog: "/Flight-Suite-Releases/catalog.json",
-    catalogPage: "/Flight-Suite-Releases/"
+    catalogPage: "/Flight-Suite-Releases/",
+    /* The 3D prints page: the list and pictures the 3D-Printing-Files repository publishes (dev/ms3d/ has the format). */
+    prints: "/3D-Printing-Files/gallery/index.json",
+    printsBase: "/3D-Printing-Files/gallery/",
+    printsFiles: "https://github.com/mcsyme11-byte/3D-Printing-Files/tree/main/designs/"
   }
 
 };

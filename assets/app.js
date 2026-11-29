@@ -16,7 +16,7 @@
   };
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var STATUS = { current: "Current", past: "Past", idea: "Idea" };
-  var CATS = ["Aviation", "Space", "Software", "Research", "Business", "Education"];
+  var CATS = ["Aviation", "Space", "Software", "Engineering", "Research", "Business", "Education"];
 
   /* ---------- Stats ---------- */
   $("#stats").innerHTML = D.stats.map(function (s) {

@@ -14,7 +14,7 @@ import pages_extra as X
 import shared as S
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-V = "20261119b"
+V = "20261129a"
 
 NAV = [("../", "Home", "home"), ("../about/", "About", "about"), ("../experience/", "Experience", "experience"),
        ("../studies/", "Studies", "studies"), ("../alpha/", "Project Alpha", "alpha"), ("../flights/", "Flight log", "flights")]
@@ -210,7 +210,7 @@ IDEAS = hero("Idea Lab", "Thirty ideas. Seven already live.",
     </section>"""
 
 PATCHES = hero("Mission patches", "Every project flies its own patch.",
-               "Like real space missions, each of my projects has a mission patch, and seven projects use theirs as their official logo. Select one to turn it over.") + f"""
+               "Like real space missions, each of my projects has a mission patch, and eight projects use theirs as their official logo. Select one to turn it over.") + f"""
     <section class="section">
       <div class="wrap">
         <div class="gal-filter reveal" id="gal-filter"></div>
@@ -240,6 +240,7 @@ PAGES = [
     ("patches", "Mission patches", "The mission patch of every project by Malcolm Syme.", PATCHES),
     ("alpha", "Project Alpha", "Project Alpha: a rocketry program. Alpha I drawn to scale, its flight mathematics, its safety limits and the build log.", X.ALPHA),
     ("studies", "Studies", "Winglets and Induced Drag, a research paper with a 1:35 CAD model, and the flight mathematics of Alpha I.", X.STUDIES),
+    ("prints", "3D prints", "Designs for 3D printing by Malcolm Syme, each drawn from its print file.", X.PRINTS),
     ("flights", "Flight log", "Flights logged automatically by Logbook: routes, landings, records and aircraft.", X.FLIGHTS),
     ("lessons", "Lessons learned", "What went wrong across Malcolm Syme's projects, and the rule each mistake left behind.", X.LESSONS),
     ("admissions", "For admissions", "Malcolm Syme in sixty seconds: research, engineering, hands-on work and a one-page CV.", X.ADMISSIONS),

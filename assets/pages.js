@@ -344,6 +344,73 @@
     });
   }
 
+  /* ---------- 3D prints ----------
+     The list and the pictures are published by the 3D-Printing-Files repository (its Gallery workflow). Every entry is
+     checked again here, and a picture that fails to load takes its card away, so a bad entry can never break the page.
+     Picture addresses are built from the design's folder name; nothing in the list is used as a link. */
+  if (page === "prints") {
+    var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    var SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/, DAY = /^(\d{4})-(\d{2})-(\d{2})$/, VER = /^v\d+(\.\d+){0,2}$/, FIRST = 12;
+    var str = function (v, max) { return typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max) : ""; };
+    var mm = function (v) { var r = Math.round(v * 10) / 10; return r % 1 === 0 ? String(r) : r.toFixed(1); };
+    var isDay = function (v) { var m = typeof v === "string" && DAY.exec(v); return !!m && +m[2] >= 1 && +m[2] <= 12 && +m[3] >= 1 && +m[3] <= 31; };
+    var monthOf = function (day) { var m = DAY.exec(day); return MON[+m[2] - 1] + " " + m[1]; };
+    var grid = $("#dz-grid"), base = D.live.printsBase;
+    fetch(D.live.prints, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (g) {
+      var seen = {};
+      var list = (g && Array.isArray(g.designs) ? g.designs : []).filter(function (d) {
+        if (!d || typeof d.slug !== "string" || d.slug.length > 40 || !SLUG.test(d.slug) || seen[d.slug]) return false;
+        if (!str(d.name, 40) || !str(d.summary, 140) || !isDay(d.date)) return false;
+        if (!Array.isArray(d.size_mm) || d.size_mm.length !== 3) return false;
+        if (!d.size_mm.every(function (n) { return typeof n === "number" && isFinite(n) && n > 0 && n < 1000; })) return false;
+        seen[d.slug] = 1;
+        return true;
+      }).slice(0, 120);
+      if (!list.length) return;
+      list.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+      grid.innerHTML = list.map(function (d, i) {
+        var name = str(d.name, 40), printed = d.status === "printed", facts = [d.size_mm.map(mm).join(" × ") + " mm"];
+        if (str(d.filament, 20)) facts.push(str(d.filament, 20));
+        if (typeof d.layer_mm === "number" && d.layer_mm > 0 && d.layer_mm < 1) facts.push(d.layer_mm.toFixed(2) + " mm layers");
+        if (str(d.print_time, 20)) facts.push(str(d.print_time, 20));
+        return '<article class="dz-card" data-slug="' + d.slug + '"' + (i >= FIRST ? " hidden" : "") + ">" +
+          '<a class="dz-img" href="' + esc(base + d.slug) + '.webp" data-full="' + esc(base + d.slug) + '.webp" data-cap="' + esc(name) + '">' +
+          '<img src="' + esc(base + d.slug) + '-640.webp" width="640" height="480" loading="lazy" decoding="async" alt="' + esc(name) + ', drawn from its print file"></a>' +
+          '<div class="dz-body"><span class="dz-st' + (printed ? " on" : "") + '">' + (printed ? "Printed" : "Designed") + "</span>" +
+          "<h3>" + esc(name) + "</h3><p>" + esc(str(d.summary, 140)) + "</p>" +
+          '<ul class="dz-facts">' + facts.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" +
+          '<div class="dz-foot"><span>' + (VER.test(d.version) ? esc(d.version) + " · " : "") + esc(monthOf(d.date)) + "</span>" +
+          '<a class="xp-link" href="' + esc(D.live.printsFiles + d.slug) + '" target="_blank" rel="noopener">Files' + ARROW + "</a></div></div></article>";
+      }).join("");
+      var more = $("#dz-more");
+      function tally() {
+        var left = list.filter(function (d) { return grid.querySelector('[data-slug="' + d.slug + '"]'); });
+        $("#dz-empty").hidden = left.length > 0;
+        $("#dz-tiles").hidden = !left.length;
+        more.hidden = !grid.querySelector(".dz-card[hidden]");
+        if (!left.length) { $("#dz-note").textContent = "Newest first"; return; }
+        var printed = left.filter(function (d) { return d.status === "printed"; }).length;
+        var longest = Math.max.apply(null, left.map(function (d) { return Math.max.apply(null, d.size_mm); }));
+        $("#dz-tiles").innerHTML = [
+          ["Designs", left.length, "in the archive"],
+          ["Printed", printed, printed === left.length ? "every one of them" : "the rest are ready to print"],
+          ["Largest part", mm(longest) + " mm", "along its longest side"],
+          ["Newest", monthOf(left[0].date), "latest design added"]
+        ].map(function (t) { return '<div class="tile"><dt>' + t[0] + "</dt><dd>" + esc(t[1]) + '</dd><span class="note">' + t[2] + "</span></div>"; }).join("");
+        $("#dz-note").textContent = "Newest first" + (isDay(g.updated) ? " · updated " + monthOf(g.updated).replace(" ", " " + (+DAY.exec(g.updated)[3]) + ", ") : "");
+      }
+      grid.addEventListener("error", function (e) {            // a picture that will not load: its card goes
+        var c = e.target.closest ? e.target.closest(".dz-card") : null;
+        if (c) { c.remove(); tally(); }
+      }, true);
+      more.addEventListener("click", function () {
+        $$(".dz-card[hidden]", grid).forEach(function (c) { c.hidden = false; });
+        tally();
+      });
+      tally();
+    }).catch(function () {});
+  }
+
   /* ---------- Reveal on scroll ---------- */
   var els = $$(".reveal");
   if ("IntersectionObserver" in window && !reduce) {

@@ -12,7 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # The pages, in the order the directory lists them.
 PAGES = [("", "Home", "home"), ("about/", "About me", "about"), ("experience/", "Experience", "experience"),
          ("admissions/", "For admissions", "admissions"), ("studies/", "Studies", "studies"),
-         ("alpha/", "Project Alpha", "alpha"), ("flights/", "Flight log", "flights"),
+         ("alpha/", "Project Alpha", "alpha"), ("prints/", "3D prints", "prints"), ("flights/", "Flight log", "flights"),
          ("lessons/", "Lessons learned", "lessons"), ("ideas/", "Idea Lab", "ideas"), ("patches/", "Mission patches", "patches")]
 
 CASES = [("flight-deck-suite", "Flight Deck Suite"), ("hot-mic", "Hot Mic"), ("nasa-esa-data-projects", "NASA and ESA Data Projects"),
@@ -22,6 +22,7 @@ CASES = [("flight-deck-suite", "Flight Deck Suite"), ("hot-mic", "Hot Mic"), ("n
 ABOUT = {"home": "The home page and the full project list", "about": "The short version, and how I work",
          "experience": "Work, certifications and strengths", "admissions": "Sixty seconds: what to open first, and a one-page CV",
          "studies": "The winglets paper and its seven CAD wingtips", "alpha": "A rocketry program, and a rocket designed from the math up",
+         "prints": "Designs for 3D printing, drawn from their print files",
          "flights": "Every flight on a globe, with landings and records", "lessons": "Nine mistakes, and the rule each one left behind",
          "ideas": "Thirty ideas, seven already live", "patches": "Every project's patch, and what each part means",
          "flight-deck-suite": "Seven connected apps for flight simulation", "hot-mic": "Private voice dictation for Windows",
@@ -32,10 +33,10 @@ ABOUT = {"home": "The home page and the full project list", "about": "The short 
 PATCHES = [("flight-deck-suite", "flight-deck-suite", "Flight Deck Suite"), ("hot-mic", "hot-mic", "Hot Mic"),
            ("nasa-data", "nasa-data", "NASA and ESA Data Projects"), ("simply-aerospace", "simply-aerospace", "Simply Aerospace"),
            ("airport-scenery", "airport-scenery", "Airport Scenery"), ("syme-skyworks", "syme-skyworks", "Syme Skyworks"),
-           ("project-alpha", "project-alpha", "Project Alpha")]
+           ("project-alpha", "project-alpha", "Project Alpha"), ("ms3d", "ms3d", "MS 3D Printing")]
 
 COLUMNS = [("Start here", ["home", "about", "experience", "admissions"]),
-           ("The work", ["#projects", "studies", "alpha", "flights"]),
+           ("The work", ["#projects", "studies", "alpha", "prints", "flights"]),
            ("Behind it", ["lessons", "ideas", "patches"])]
 
 RIGHT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4"/></svg>'

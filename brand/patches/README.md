@@ -20,14 +20,14 @@ The inner ring's colour shows the status when the patch was made: green for curr
 | Project Alpha (the program) | `project-alpha-patch.svg` / `.png` | Project-Alpha repo, `brand/` (adopted Nov 18, 2026) | the PNG from 64 px |
 | Alpha I (Project Alpha's current build) | `alpha-i-patch.svg` (lettering as outlines), `alpha-i-patch-1024.png`, `-512`, `-256`, `-128`, `alpha-i-mark.svg`, `alpha-i-mark-128.png`, `-64` | Project-Alpha repo, `brand/` (drawn here Nov 19, 2026 and adopted there the same day) | patch from 64 px, mark below |
 | Alpha II (Project Alpha's next build, a concept) | `alpha-ii-patch.svg`, `alpha-ii-patch-1024.png`, `-512`, `-256`, `-128`, `alpha-ii-mark.svg`, `alpha-ii-mark-128.png`, `-64` | Project-Alpha repo, `brand/` (as Alpha I) | patch from 64 px, mark below |
-| MS 3D Printing (the 3D-Printing-Files repo) | `ms3d-patch.svg` (lettering as outlines), `ms3d-patch-1024.png`, `-512`, `-256`, `-128`, `ms3d-mark.svg`, `ms3d-mark-128.png`, `-64`, `ms3d-mark-small.svg`, `ms3d-mark-small-32.png`, `-24`, `-16` | here (drawn Nov 29, 2026), until the 3D-Printing-Files repo adopts it into its `brand/` | not on the site yet |
+| MS 3D Printing (the 3D-Printing-Files repo) | `ms3d-patch.svg` (lettering as outlines), `ms3d-patch-1024.png`, `-512`, `-256`, `-128`, `ms3d-mark.svg`, `ms3d-mark-128.png`, `-64`, `ms3d-mark-small.svg`, `ms3d-mark-small-32.png`, `-24`, `-16` | here (drawn Nov 29, 2026, and made the project's logo by the developer the same day), until the 3D-Printing-Files repo copies it into its `brand/` | the 512 px PNG from 64 px, mark below |
 | Winglets Research Paper | `winglets-patch.*` | here (no repo yet) | drawn |
 | VATSIM ATC Training | `vatsim-atc-patch.*` | here (no repo yet) | drawn |
 | ATC Recordings | `atc-recordings-patch.*` | here (no repo yet) | drawn |
 | A320 Landing Study | `a320-study-patch.*` | here (no repo yet) | drawn |
 | Ideas: Rocketry Lab, Orbit & Space Watch, Off-World Base, Living in Space, Small Spacecraft Mission, Greener Aviation, Drone Systems | `idea-*-patch.*` | here, until each idea becomes a project | drawn |
 
-`thumb/` holds 232 px pictures of the six official patches, used where a patch shows small (cards, the patch wall), because they draw much faster than the detailed vector files. Remake them whenever a logo changes.
+`thumb/` holds 232 px pictures (and 112 px ones for the footer) of the official patches, used where a patch shows small (cards, the patch wall), because they draw much faster than the detailed vector files. Remake them whenever a logo changes.
 
 The Orbit & Space Watch idea became part of NASA and ESA Data Projects on Nov 17, 2026; its idea patch (`idea-orbit-watch-patch.*`) is kept for the record.
 

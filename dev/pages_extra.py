@@ -452,3 +452,38 @@ ADMISSIONS = hero("For admissions", "Malcolm Syme, in sixty seconds.",
         </div>
       </div>
     </section>"""
+
+
+# ---------------------------------------------------------------------------------------------------------
+# 3D prints (the designs are read from the 3D-Printing-Files repository's gallery by assets/pages.js;
+# the limits in the steps are that repository's own rules)
+# ---------------------------------------------------------------------------------------------------------
+PRINTS = hero("3D prints", "Parts designed in CAD, ready to print.",
+              "Every part here keeps its editable source, its print-ready file and its print settings together. The pictures are drawn from the print files themselves, all from the same angle and in the same light, so the page fills itself in as designs are published.") + f"""
+    <section class="section">
+      <div class="wrap">
+        <div class="shead reveal"><h2>The designs</h2><span class="aside" id="dz-note">Newest first</span></div>
+        <dl class="tiles reveal" id="dz-tiles" hidden></dl>
+        <div class="dz-grid" id="dz-grid"></div>
+        <div class="dz-more" id="dz-more" hidden><button class="chip" type="button">Show every design</button></div>
+        <div class="dz-empty reveal" id="dz-empty">
+          <img src="../brand/patches/thumb/ms3d-232.png" width="116" height="116" alt="MS 3D Printing mission patch">
+          <div>
+            <h3>The archive has just opened.</h3>
+            <p>Designs appear here as they are published, each with its picture, its size and its print settings.</p>
+          </div>
+        </div>
+        <p class="band-more reveal"><a class="xp-link" href="https://github.com/mcsyme11-byte/3D-Printing-Files" target="_blank" rel="noopener">See the design files on GitHub{ARROW}</a></p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="shead reveal"><h2>How a design gets here</h2><span class="aside">Four steps, the same every time</span></div>
+        <ol class="steps four">
+          <li class="reveal"><span>01</span><h3>Design</h3><p>The part is drawn in CAD, and its editable source is kept so it can be changed later.</p></li>
+          <li class="reveal"><span>02</span><h3>Check</h3><p>It must fit a 256 mm build volume, with walls at least 0.8 mm thick and no overhang past about 45° without support.</p></li>
+          <li class="reveal"><span>03</span><h3>Save</h3><p>The print-ready file, the print settings and the version notes go into the archive together.</p></li>
+          <li class="reveal"><span>04</span><h3>Show</h3><p>One script draws the design from its print file, and this page reads the result. A design that fails a check is not shown.</p></li>
+        </ol>
+      </div>
+    </section>"""
