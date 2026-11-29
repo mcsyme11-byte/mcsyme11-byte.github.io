@@ -368,6 +368,8 @@
       }).slice(0, 120);
       if (!list.length) return;
       list.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+      /* One design is shown wide, two side by side, three or more in the grid of three. */
+      var sizes = list.length === 1 ? "(max-width: 760px) 100vw, 640px" : list.length === 2 ? "(max-width: 600px) 100vw, 560px" : "(max-width: 600px) 100vw, (max-width: 960px) 50vw, 380px";
       grid.innerHTML = list.map(function (d, i) {
         var name = str(d.name, 40), printed = d.status === "printed", facts = [d.size_mm.map(mm).join(" × ") + " mm"];
         if (str(d.filament, 20)) facts.push(str(d.filament, 20));
@@ -375,7 +377,8 @@
         if (str(d.print_time, 20)) facts.push(str(d.print_time, 20));
         return '<article class="dz-card" data-slug="' + d.slug + '"' + (i >= FIRST ? " hidden" : "") + ">" +
           '<a class="dz-img" href="' + esc(base + d.slug) + '.webp" data-full="' + esc(base + d.slug) + '.webp" data-cap="' + esc(name) + '">' +
-          '<img src="' + esc(base + d.slug) + '-640.webp" width="640" height="480" loading="lazy" decoding="async" alt="' + esc(name) + ', drawn from its print file"></a>' +
+          '<img src="' + esc(base + d.slug) + '-640.webp" srcset="' + esc(base + d.slug) + "-640.webp 640w, " + esc(base + d.slug) + '.webp 1600w" sizes="' + sizes +
+          '" width="640" height="480" loading="lazy" decoding="async" alt="' + esc(name) + ', drawn from its print file"></a>' +
           '<div class="dz-body"><span class="dz-st' + (printed ? " on" : "") + '">' + (printed ? "Printed" : "Designed") + "</span>" +
           "<h3>" + esc(name) + "</h3><p>" + esc(str(d.summary, 140)) + "</p>" +
           '<ul class="dz-facts">' + facts.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" +
@@ -386,6 +389,7 @@
       function tally() {
         var left = list.filter(function (d) { return grid.querySelector('[data-slug="' + d.slug + '"]'); });
         $("#dz-empty").hidden = left.length > 0;
+        grid.className = "dz-grid" + (left.length === 1 ? " one" : left.length === 2 ? " two" : "");
         $("#dz-tiles").hidden = !left.length;
         more.hidden = !grid.querySelector(".dz-card[hidden]");
         if (!left.length) { $("#dz-note").textContent = "Newest first"; return; }
@@ -393,7 +397,7 @@
         var longest = Math.max.apply(null, left.map(function (d) { return Math.max.apply(null, d.size_mm); }));
         $("#dz-tiles").innerHTML = [
           ["Designs", left.length, "in the archive"],
-          ["Printed", printed, printed === left.length ? "every one of them" : "the rest are ready to print"],
+          ["Printed", printed, printed < left.length ? (left.length - printed === 1 ? "the other is ready to print" : "the rest are ready to print") : left.length === 1 ? "the first design" : "every one of them"],
           ["Largest part", mm(longest) + " mm", "along its longest side"],
           ["Newest", monthOf(left[0].date), "latest design added"]
         ].map(function (t) { return '<div class="tile"><dt>' + t[0] + "</dt><dd>" + esc(t[1]) + '</dd><span class="note">' + t[2] + "</span></div>"; }).join("");

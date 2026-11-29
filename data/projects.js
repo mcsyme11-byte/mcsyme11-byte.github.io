@@ -519,6 +519,7 @@ window.PORTFOLIO = {
 
   /* "What's new". Newest first. Flight Deck Suite releases are also read live from its catalog. */
   news: [
+    { date: "2026-11-29", project: "MS 3D Printing", text: "The first design is in the gallery: a mini table, drawn automatically from its print file", url: "prints/" },
     { date: "2026-11-29", project: "MS 3D Printing", text: "A new project: an archive of 3D printing designs, with its own mission patch and gallery page", url: "prints/" },
     { date: "2026-11-25", project: "Project Alpha", text: "A smaller main parachute considered and turned down: the 50-inch stays", url: "alpha/" },
     { date: "2026-11-20", project: "Project Alpha", text: "Alpha I design review: flush fins and a 50-inch main parachute, re-checked by hand and in simulation", url: "alpha/" },
@@ -557,7 +558,7 @@ window.PORTFOLIO = {
     asteroidPage: "/NASA-ESA-Data-and-API-Projects/asteroid-tracker/",
     catalog: "/Flight-Suite-Releases/catalog.json",
     catalogPage: "/Flight-Suite-Releases/",
-    /* The 3D prints page: the list and pictures the 3D-Printing-Files repository publishes (dev/ms3d/ has the format). */
+    /* The 3D prints page: the list and pictures the 3D-Printing-Files repository publishes (its dev/gallery/ has the format). */
     prints: "/3D-Printing-Files/gallery/index.json",
     printsBase: "/3D-Printing-Files/gallery/",
     printsFiles: "https://github.com/mcsyme11-byte/3D-Printing-Files/tree/main/designs/"

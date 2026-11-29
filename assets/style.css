@@ -1139,11 +1139,29 @@ h1.split .ltr { padding-bottom: .14em; margin-bottom: -.14em; }
 .dz-empty img { flex: none; }
 .dz-empty h3 { font-size: 22px; font-weight: 400; margin: 0 0 4px; }
 .dz-empty p { margin: 0; color: var(--ink2); }
+/* one design: a wide card, picture beside the text; two designs: side by side */
+.dz-grid.two { grid-template-columns: repeat(2, 1fr); }
+.dz-grid.one { grid-template-columns: 1fr; }
+.dz-grid.one .dz-card { flex-direction: row; }
+.dz-grid.one .dz-img { flex: 0 0 54%; max-width: 640px; }
+.dz-grid.one .dz-body { justify-content: center; padding: 30px 36px; }
+.dz-grid.one .dz-body h3 { font-size: 30px; margin: 8px 0 10px; }
+.dz-grid.one .dz-body p { font-size: 17px; margin-bottom: 20px; }
+.dz-grid.one .dz-facts { margin-top: 0; }
+.dz-grid.one .dz-foot { margin-top: 24px; }
 .explore.lead .ex:first-child { grid-column: 1 / -1; min-height: 0; }
 @media (hover: hover) { .dz-img:hover img { transform: scale(1.03); } }
 @media (min-width: 1001px) { .steps.four { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 960px) { .dz-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 960px) and (min-width: 721px) { .explore.lead .ex:last-child { grid-column: 1 / -1; min-height: 0; } }
-@media (max-width: 600px) { .dz-grid { grid-template-columns: 1fr; } .dz-empty { flex-direction: column; text-align: center; padding: 24px 20px; } }
+@media (max-width: 600px) { .dz-grid, .dz-grid.two { grid-template-columns: 1fr; } .dz-empty { flex-direction: column; text-align: center; padding: 24px 20px; } }
 @media (prefers-reduced-motion: reduce) { .dz-img img { transition: none; } }
 @media (min-width: 721px) { .dir li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (max-width: 760px) {
+  .dz-grid.one .dz-card { flex-direction: column; }
+  .dz-grid.one .dz-img { flex: none; max-width: none; }
+  .dz-grid.one .dz-body { padding: 18px 20px 16px; }
+  .dz-grid.one .dz-body h3 { font-size: 23px; margin: 4px 0 6px; }
+  .dz-grid.one .dz-body p { font-size: 15px; margin-bottom: 14px; }
+  .dz-grid.one .dz-foot { margin-top: 14px; }
+}
