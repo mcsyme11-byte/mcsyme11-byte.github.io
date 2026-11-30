@@ -199,7 +199,7 @@ window.PORTFOLIO = {
       caseStudy: "alpha/", caseKind: "Build log", caseLabel: "Drawing, flight math and progress",
       status: "current",
       categories: ["Space", "Engineering"],
-      started: "2024",
+      started: "2026",
       featured: true,
       role: "Designer and builder",
       summary:
