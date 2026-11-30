@@ -30,6 +30,14 @@ CARDS = [
      "Project Alpha", "A high-power rocketry program, designed from the math up."),
     ("prints", "ms3d-patch-1024.png", "3D printing · CAD",
      "3D Prints", "Parts designed in CAD and kept ready to print."),
+    ("airport-scenery", "airport-scenery-patch-1024.png", "Project · Aviation · Software",
+     "Airport Scenery", "Chart-accurate airport scenery for Springbank (CYBW) and Red Deer (CYQF)."),
+    ("vatsim-atc", "vatsim-atc-patch.png", "Project · Aviation",
+     "VATSIM ATC Training", "Training for a controller rating in the Edmonton FIR."),
+    ("atc-recordings", "atc-recordings-patch.png", "Project · Aviation · Education",
+     "ATC Recordings", "Sharing air traffic control audio on Instagram as @atcc_centre."),
+    ("a320-study", "a320-study-patch.png", "Research · Aviation",
+     "A320 Landing Study", "Reduced-flap landings combined with idle reverse thrust."),
 ]
 
 TEMPLATE = """<!doctype html><html><head><meta charset="utf-8"><style>

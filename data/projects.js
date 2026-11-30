@@ -187,7 +187,7 @@ window.PORTFOLIO = {
         "Springbank layout drawn from the current airport chart, in review"
       ],
       skills: ["Research", "Aeronautical charts", "Blender", "3D modelling", "Python", "Attention to detail"],
-      links: []
+      links: [{ label: "Project page", url: "https://mcsyme11-byte.github.io/airport-scenery/" }]
     },
     {
       id: "project-alpha",
@@ -199,7 +199,7 @@ window.PORTFOLIO = {
       caseStudy: "alpha/", caseKind: "Build log", caseLabel: "Drawing, flight math and progress",
       status: "current",
       categories: ["Space", "Engineering"],
-      started: "2026",
+      started: "2024",
       featured: true,
       role: "Designer and builder",
       summary:
@@ -285,7 +285,7 @@ window.PORTFOLIO = {
         "Built an offline study tool for wind, METARs, procedures, phraseology and drills"
       ],
       skills: ["ATC phraseology", "Aviation weather", "Procedures", "Communication"],
-      links: []
+      links: [{ label: "Project page", url: "https://mcsyme11-byte.github.io/vatsim-atc/" }]
     },
     {
       id: "atc-recordings",
@@ -301,7 +301,7 @@ window.PORTFOLIO = {
       summary: "An Instagram account that posts air traffic control recordings, to show how pilots and controllers really talk to each other.",
       highlights: ["Started October 2026"],
       skills: ["Content creation", "Aviation radio"],
-      links: [{ label: "Instagram @atcc_centre", url: "https://www.instagram.com/atcc_centre/" }]
+      links: [{ label: "Instagram @atcc_centre", url: "https://www.instagram.com/atcc_centre/" }, { label: "Project page", url: "https://mcsyme11-byte.github.io/atc-recordings/" }]
     },
     {
       id: "syme-skyworks",
@@ -348,7 +348,7 @@ window.PORTFOLIO = {
         "A formal study of landing the Airbus A320-200 with flaps at CONF 3 instead of full, together with idle reverse thrust: the effect on stopping distance, brake wear and running costs. A first version was drafted before moving on to the winglets paper.",
       highlights: ["First version drafted", "Led to the winglets research paper"],
       skills: ["Aircraft performance", "Technical writing", "Research"],
-      links: []
+      links: [{ label: "Project page", url: "https://mcsyme11-byte.github.io/a320-study/" }]
     },
 
     /* Ideas */
@@ -481,7 +481,7 @@ window.PORTFOLIO = {
   ],
   certs: [
     { name: "Drone Pilot Certificate", detail: "Basic Operations", by: "Transport Canada", year: "2025", icon: "drone" },
-    { name: "First Aid Intermediate", detail: "With AED and CPR-C", by: "Canadian Red Cross", year: "2025", icon: "cross" },
+    { name: "Standard First Aid", detail: "CPR/AED Level C", by: "Canadian Red Cross", year: "2025", icon: "cross" },
     { name: "Bronze Star, Medallion and Cross", detail: "Aquatic lifesaving", by: "", year: "2025", icon: "wave" },
     { name: "TRUST", detail: "The Recreational UAS Safety Test", by: "Federal Aviation Administration", year: "2025", icon: "shield" },
     { name: "Coaching courses", detail: "Cross-country skiing", by: "", year: "2025", icon: "ski" },
@@ -519,6 +519,7 @@ window.PORTFOLIO = {
 
   /* "What's new". Newest first. Flight Deck Suite releases are also read live from its catalog. */
   news: [
+    { date: "2026-11-29", project: "Portfolio", text: "Airport Scenery, VATSIM training, ATC Recordings and the A320 study each have a page of their own", url: "airport-scenery/" },
     { date: "2026-11-29", project: "MS 3D Printing", text: "The first design is in the gallery: a mini table, drawn automatically from its print file", url: "prints/" },
     { date: "2026-11-29", project: "MS 3D Printing", text: "A new project: an archive of 3D printing designs, with its own mission patch and gallery page", url: "prints/" },
     { date: "2026-11-25", project: "Project Alpha", text: "A smaller main parachute considered and turned down: the 50-inch stays", url: "alpha/" },

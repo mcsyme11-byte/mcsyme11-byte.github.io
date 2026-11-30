@@ -14,7 +14,7 @@ import pages_extra as X
 import shared as S
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-V = "20261129e"
+V = "20261129f"
 
 NAV = [("../", "Home", "home"), ("../about/", "About", "about"), ("../experience/", "Experience", "experience"),
        ("../studies/", "Studies", "studies"), ("../alpha/", "Project Alpha", "alpha"), ("../flights/", "Flight log", "flights")]
@@ -22,7 +22,9 @@ NAV = [("../", "Home", "home"), ("../about/", "About", "about"), ("../experience
 
 
 # Pages with their own share card (dev/build_og.py); the rest use the site card.
-OG = {"studies": "og/studies.jpg", "alpha": "og/alpha.jpg", "prints": "og/prints.jpg"}
+OG = {"studies": "og/studies.jpg", "alpha": "og/alpha.jpg", "prints": "og/prints.jpg",
+      "airport-scenery": "og/airport-scenery.jpg", "vatsim-atc": "og/vatsim-atc.jpg",
+      "atc-recordings": "og/atc-recordings.jpg", "a320-study": "og/a320-study.jpg"}
 
 
 def shell(page, title, desc, body):
@@ -257,3 +259,68 @@ for page, title, desc, body in PAGES:
     out.mkdir(exist_ok=True)
     (out / "index.html").write_text(shell(page, title, desc, body), encoding="utf-8")
     print("wrote", page)
+
+
+# ---------- Project pages ----------
+# A short page of its own for each project that has no case study, public site or page elsewhere, so the project
+# can be linked to directly (and shared with its mission patch). Everything on the page is read from
+# data/projects.js; nothing is written here. The folder name is the project's id. These pages are reached from
+# their project's own links, so they are not listed in the "Keep exploring" directory (dev/shared.py, PAGES).
+PROJECT_PAGES = [("airport-scenery", "airport-scenery-patch-1024.png"), ("vatsim-atc", "vatsim-atc-patch.png"),
+                 ("atc-recordings", "atc-recordings-patch.png"), ("a320-study", "a320-study-patch.png")]
+STATUS_WORDS = {"current": "In progress", "past": "Finished", "idea": "Idea"}
+
+
+def project(pid):
+    """One project's fields, read from data/projects.js."""
+    import html, re
+    s = (ROOT / "data" / "projects.js").read_text(encoding="utf-8")
+    a = s.index('id: "%s",' % pid)
+    b = s[a:a + 6000]
+    b = b[:b.index("\n    }")]
+    one = lambda k: html.escape(re.search(k + r':\s*\n?\s*"((?:[^"\\]|\\.)*)"', b).group(1).replace('\\"', '"'), quote=False)
+    many = lambda k: [html.escape(x, quote=False) for x in re.findall(r'"((?:[^"\\]|\\.)*)"', re.search(k + r":\s*\[(.*?)\]", b, re.S).group(1))]
+    links = re.findall(r'label: "([^"]+)", url: "([^"]+)"', b[b.index("links:"):])
+    return dict(title=one("title"), tagline=one("tagline"), status=one("status"), started=one("started"), role=one("role"),
+                summary=one("summary"), cats=many("categories"), highlights=many("highlights"), skills=many("skills"), links=links)
+
+
+def project_page(pid, patch):
+    d = project(pid)
+    facts = [("Role", d["role"]), ("Started", d["started"]), ("Status", STATUS_WORDS[d["status"]]), ("Area", ", ".join(d["cats"]))]
+    here = "https://mcsyme11-byte.github.io/%s/" % pid
+    more = "".join(f'<a class="xp-link" href="{u}" target="_blank" rel="noopener">{l}{ARROW}</a> ' for l, u in d["links"] if u != here)
+    body = f"""    <section class="cs-hero">
+      <div class="wrap">
+        <img class="cs-logo reveal" src="../brand/patches/{patch}" width="132" height="132" alt="{d['title']} mission patch">
+        <p class="eyebrow reveal">Project · {" · ".join(d["cats"])}</p>
+        <h1 class="reveal">{d['title']}</h1>
+        <p class="lede reveal">{d['tagline']}</p>
+        <dl class="cs-facts reveal">{"".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts)}</dl>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap narrow">
+        <div class="cs-sec">
+          <h2 class="reveal"><span>01</span>What it is</h2>
+          <p class="reveal">{d['summary']}</p>
+        </div>
+        <div class="cs-sec">
+          <h2 class="reveal"><span>02</span>Where it stands</h2>
+          <ul class="cs-list reveal">{"".join(f"<li>{x}</li>" for x in d["highlights"])}</ul>
+        </div>
+        <div class="cs-sec">
+          <h2 class="reveal"><span>03</span>Skills it uses</h2>
+          <p class="reveal">{", ".join(d["skills"])}</p>
+          <p class="band-more reveal">{more}<a class="xp-link" href="../#projects">See every project{ARROW}</a></p>
+        </div>
+      </div>
+    </section>"""
+    return shell(pid, d["title"], d["tagline"] + ".", body)
+
+
+for pid, patch in PROJECT_PAGES:
+    out = ROOT / pid
+    out.mkdir(exist_ok=True)
+    (out / "index.html").write_text(project_page(pid, patch), encoding="utf-8")
+    print("wrote", pid)
