@@ -424,11 +424,11 @@ window.PORTFOLIO = {
   ],
 
   skills: [
-    { group: "Programming", items: ["C# and .NET", "Python", "JavaScript", "HTML and CSS", "REST APIs", "Automated testing", "Git and GitHub Actions"] },
+    { group: "Programming", items: ["C# and .NET", "Python", "C++", "JavaScript", "HTML and CSS", "REST APIs", "Automated testing", "Git and GitHub Actions"] },
     { group: "Engineering and science", items: ["Physics", "Aerodynamics", "Rocketry", "CAD and 3D printing", "Technical writing", "Research"] },
     { group: "Aviation", items: ["Flight simulation (MSFS 2024)", "VATSIM ATC training", "Aeronautical charts", "Aviation weather (METARs)", "Drone operations"] },
     { group: "Working with AI", items: ["Building software with AI (Claude)", "Learning and studying with AI", "Writing instructions and rules that guide AI", "Checking and testing AI-made work"] },
-    { group: "Business and communication", items: ["Founder and President, Syme Skyworks", "Teaching at three levels", "Video and slide design", "Client work and invoicing"] }
+    { group: "Business and communication", items: ["Founder and President, Syme Skyworks", "Teaching at three levels", "Video and slide design", "Client work, bookkeeping and invoicing"] }
   ],
 
   /* The Journey, drawn as a flight route. "fix" is a made-up five-letter waypoint name, like on a real chart. */
@@ -470,21 +470,25 @@ window.PORTFOLIO = {
       "24 myth-busting aerospace explainers at three levels, a companion website and interactive missions for kids" ] },
     { role: "Assistant ski coach", org: "Youth cross-country ski program", when: "Nov 2025 – present", points: [
       "Help coaches lead cross-country ski sessions for young children",
-      "Teach basic ski skills while keeping participants safe, engaged and supervised" ] },
+      "Teach basic ski skills while keeping participants safe, engaged and supervised",
+      "Completed NCCP cross-country ski coaching training through the Coaching Association of Canada" ] },
     { role: "Kitchen team", org: "Local restaurant", when: "Oct 2025 – Feb 2026", points: [
       "Kept dishes, equipment and work areas clean and stocked through busy service",
       "Worked as part of a fast-paced kitchen team and finished tasks on time" ] },
     { role: "Construction help, snow removal and yard work", org: "Self-employed", when: "Dec 2019 – present", points: [
       "Snow removal, yard care and construction help for local residents; safe operation of lawn and snow equipment" ] },
-    { role: "Land work and administration", org: "Family business", when: "Dec 2019 – 2026", points: [
-      "Prepared and managed purchase orders and invoices" ] }
+    { role: "Bookkeeping, administration and land work", org: "Family business", when: "Dec 2019 – 2026", points: [
+      "Bookkeeping: kept the business's books up to date",
+      "Invoicing: prepared and managed invoices and purchase orders",
+      "Computer work: records, documents and day-to-day administration",
+      "Land work: hands-on outdoor and property work through the seasons" ] }
   ],
   certs: [
     { name: "Drone Pilot Certificate", detail: "Basic Operations", by: "Transport Canada", year: "2025", icon: "drone" },
     { name: "Standard First Aid", detail: "CPR/AED Level C", by: "Canadian Red Cross", year: "2025", icon: "cross" },
     { name: "Bronze Star, Medallion and Cross", detail: "Aquatic lifesaving", by: "", year: "2025", icon: "wave" },
     { name: "TRUST", detail: "The Recreational UAS Safety Test", by: "Federal Aviation Administration", year: "2025", icon: "shield" },
-    { name: "Coaching courses", detail: "Cross-country skiing", by: "", year: "2025", icon: "ski" },
+    { name: "NCCP coaching training", detail: "Cross-country skiing", by: "Coaching Association of Canada", year: "2025", icon: "ski" },
     { name: "Babysitting course", detail: "", by: "", year: "2023", icon: "heart" }
   ],
   education: [
