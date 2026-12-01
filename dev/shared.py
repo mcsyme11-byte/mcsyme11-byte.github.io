@@ -33,7 +33,8 @@ ABOUT = {"home": "The home page and the full project list", "about": "The short 
 PATCHES = [("flight-deck-suite", "flight-deck-suite", "Flight Deck Suite"), ("hot-mic", "hot-mic", "Hot Mic"),
            ("nasa-data", "nasa-data", "NASA and ESA Data Projects"), ("simply-aerospace", "simply-aerospace", "Simply Aerospace"),
            ("airport-scenery", "airport-scenery", "Airport Scenery"), ("syme-skyworks", "syme-skyworks", "Syme Skyworks"),
-           ("project-alpha", "project-alpha", "Project Alpha"), ("ms3d", "ms3d", "MS 3D Printing")]
+           ("project-alpha", "project-alpha", "Project Alpha"), ("ms3d", "ms3d", "MS 3D Printing"),
+           ("ms-papers", "ms-papers", "MS Papers / Research")]
 
 COLUMNS = [("Start here", ["home", "about", "experience", "admissions"]),
            ("The work", ["#projects", "studies", "alpha", "prints", "flights"]),

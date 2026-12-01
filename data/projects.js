@@ -8,7 +8,7 @@
  *   started:    shown on the card and used for the timeline (keep it short, e.g. "Oct 2026")
  */
 window.PORTFOLIO = {
-  updated: "November 29, 2026",
+  updated: "December 1, 2026",
 
   /* The four numbers at the top of the page. "auto" counts from the project list below. */
   stats: [
@@ -244,6 +244,29 @@ window.PORTFOLIO = {
       links: [
         { label: "Design files on GitHub", url: "https://github.com/mcsyme11-byte/3D-Printing-Files" }
       ]
+    },
+    {
+      id: "ms-papers",
+      thumbImage: "brand/patches/thumb/ms-papers-232.png",
+      patchImage: "brand/patches/ms-papers-patch-512.png",
+      markImage: "brand/patches/ms-papers-mark.svg",
+      icon: "book",
+      title: "MS Papers / Research",
+      tagline: "Formal research papers on aviation and aerospace",
+      status: "current",
+      categories: ["Research", "Aviation", "Space"],
+      started: "Dec 2026",
+      featured: false,
+      role: "Author",
+      summary:
+        "A home for my formal research papers on aviation and aerospace. Each paper stands on its own, is built only on published, proven sources with full citations, and is written to a professional standard. The first paper, on greener aviation, is being planned: how wing design, electric aircraft, emissions per flight and airport noise can make flying cleaner and quieter.",
+      highlights: [
+        "Every paper built on published sources, with full citations",
+        "First paper in planning: Greener Aviation",
+        "Its own mission patch, with original line art"
+      ],
+      skills: ["Research", "Technical writing", "Aerodynamics"],
+      links: []
     },
     {
       id: "winglets",
@@ -523,6 +546,7 @@ window.PORTFOLIO = {
 
   /* "What's new". Newest first. Flight Deck Suite releases are also read live from its catalog. */
   news: [
+    { date: "2026-12-01", project: "MS Papers / Research", text: "A new project: a home for formal research papers, with its own mission patch", url: "patches/" },
     { date: "2026-11-29", project: "Portfolio", text: "Airport Scenery, VATSIM training, ATC Recordings and the A320 study each have a page of their own", url: "airport-scenery/" },
     { date: "2026-11-29", project: "MS 3D Printing", text: "The first design is in the gallery: a mini table, drawn automatically from its print file", url: "prints/" },
     { date: "2026-11-29", project: "MS 3D Printing", text: "A new project: an archive of 3D printing designs, with its own mission patch and gallery page", url: "prints/" },
