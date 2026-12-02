@@ -252,24 +252,27 @@ ALPHA = hero("Project Alpha · Build log", "Alpha I: a rocket designed from the 
 # ---------------------------------------------------------------------------------------------------------
 # Studies
 # ---------------------------------------------------------------------------------------------------------
-TIPS = [("tip1", "Plain tip", "Control, no device", "5 mm cap"), ("tip2", "Wingtip fence", "Airbus A320ceo", "21 mm above, 14 mm below"),
-        ("tip3", "Blended winglet", "Boeing 737NG · 2.44 m tall", "70 mm tall"), ("tip4", "Sharklet", "Airbus A320 family · 2.4 m tall", "69 mm tall"),
+TIPS = [("tip1", "Plain tip", "Control, no device", "5 mm cap"), ("tip2", "Wingtip fence", "Airbus A320 family", "21 mm above, 14 mm below"),
+        ("tip3", "Blended winglet", "Boeing 737NG · 2.4 m (8 ft) long", "70 mm tall"), ("tip4", "Sharklet", "Airbus A320 family · 2.4 m tall", "69 mm tall"),
         ("tip5", "Raked wingtip", "Boeing 777-300ER · 1.98 m extension", "57 mm extension"),
         ("tip6", "Split Scimitar", "Boeing 737NG · lower strake added", "70 mm tall, 21 mm strake"),
         ("tip7", "A350 winglet", "Airbus A350 · about 4.4 m tall", "126 mm tall")]
 
-PAPER = "".join(f'<figure class="pp"><img src="../assets/studies/winglets/page-{i:02d}.webp" width="935" height="1210" loading="lazy" alt="Winglets and Induced Drag, page {i} of 14"></figure>'
-                for i in range(1, 15))
+# The paper's pages come from the Research-Papers repository's published list (assets/pages.js fills the strip);
+# the fallback below shows only if that list can't be read.
+PAPER_FALLBACK = ('<p class="fine reveal" data-paper-wait>The paper is loading from its archive. '
+                  '<a href="https://github.com/mcsyme11-byte/Research-Papers/tree/main/papers/winglets-induced-drag" target="_blank" rel="noopener">'
+                  'It is also on GitHub</a>.</p>')
 
 STUDIES = hero("Studies", "Research, written down properly.",
                "Two pieces of work I've taken further than a project page: a research paper on winglets, with a model I designed to go with it, and the flight mathematics behind my rocket.") + f"""
     <section class="section" id="winglets">
       <div class="wrap">
-        <div class="shead reveal"><h2>Winglets and induced drag</h2><span class="aside">Research paper · October 28, 2026</span></div>
+        <div class="shead reveal"><h2>Winglets and induced drag</h2><span class="aside" data-paper-meta>Research paper MSP-002 · Revision 2 · December 1, 2026</span></div>
         <div class="study-top">
           <div class="prose">
             <p class="reveal big">Why do most airliners have upturned wingtips? The paper explains the physics of induced drag, follows NASA's research of the 1970s into service, and compares the designs flying today.</p>
-            <p class="reveal">Every figure comes from NASA research, manufacturer and airline publications or industry sources, thirteen references in all. It also covers what winglets cost: extra weight, a higher bending load at the wing root, and airport gate limits on wingspan.</p>
+            <p class="reveal">Every figure comes from NASA research, manufacturer and airline publications or industry sources, fifteen references in all, each fact checked against its source. It also covers what winglets cost: extra weight, a higher bending load at the wing root, and airport gate limits on wingspan.</p>
             <p class="reveal">The second half applies the research. I designed a 1:35 scale display model in CAD: one wing section and seven wingtips that swap by hand, each sized from the published figures and made to fit a 180 mm print bed.</p>
           </div>
           <div class="eq reveal">
@@ -283,7 +286,7 @@ STUDIES = hero("Studies", "Research, written down properly.",
           <div class="tile"><dt>Fuel saved</dt><dd>3.5–5.5%</dd><span class="note">typical for winglets</span></div>
           <div class="tile"><dt>Induced drag</dt><dd>−20%</dd><span class="note">NASA KC-135 tests, 1979–80</span></div>
           <div class="tile"><dt>Lift-to-drag</dt><dd>+7%</dd><span class="note">same flight tests</span></div>
-          <div class="tile"><dt>References</dt><dd>13</dd><span class="note">NASA, Airbus, Boeing, more</span></div>
+          <div class="tile"><dt>References</dt><dd>15</dd><span class="note">NASA, Airbus, Boeing, more</span></div>
           <div class="tile"><dt>Pages</dt><dd>14</dd><span class="note">with worked examples</span></div>
           <div class="tile"><dt>Model scale</dt><dd>1:35</dd><span class="note">seven wingtips</span></div>
         </dl>
@@ -299,10 +302,12 @@ STUDIES = hero("Studies", "Research, written down properly.",
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" data-paper="winglets-induced-drag">
       <div class="wrap">
-        <div class="shead reveal"><h2>Read the paper</h2><span class="aside">Fourteen pages</span></div>
-        {strip(PAPER, "Winglets and Induced Drag, fourteen pages", "paper")}
+        <div class="shead reveal"><h2>Read the paper</h2><span class="aside" data-paper-count>Fourteen pages</span></div>
+        {strip("", "Winglets and Induced Drag, every page", "paper")}
+        {PAPER_FALLBACK}
+        <p class="paper-links reveal" data-paper-links hidden></p>
       </div>
     </section>
 

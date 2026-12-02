@@ -344,6 +344,94 @@
     });
   }
 
+  /* ---------- Studies: papers from the Research-Papers repository ----------
+     The list, PDFs and page pictures are published by the Research-Papers repository (its Publish workflow; the format
+     belongs to that repository). A paper with its own section on this page (data-paper="<slug>") has that section
+     filled in; any other published paper gets a new section in the same layout, above the Alpha I math. Every entry is
+     checked again here, every address is built from the paper's own folder, text is escaped, and a page picture that
+     fails to load is taken away, so a bad entry can never break the page. With no list, the page keeps its fallback. */
+  if (page === "studies" && D.live && D.live.papers) {
+    var PSLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/, PDAY = /^(\d{4})-(\d{2})-(\d{2})$/, PNUM = /^MSP-\d{3}$/;
+    var PMON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    var WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty"];
+    var pstr = function (v, max) { return typeof v === "string" ? v.replace(/[ \t]+/g, " ").trim().slice(0, max) : ""; };
+    var pbase = D.live.papersBase;
+    var inFolder = function (path, slug) { return typeof path === "string" && path.indexOf("papers/" + slug + "/") === 0 && !/\.\.|[?#\s"'<>\\]/.test(path); };
+    var longDay = function (d) { var m = PDAY.exec(d); return PMON[+m[2] - 1] + " " + +m[3] + ", " + m[1]; };
+    var figures = function (p) {
+      return p.pages.map(function (src, i) {
+        return '<figure class="pp"><img src="' + esc(pbase + src) + '" width="' + p.pageWidth + '" height="' + p.pageHeight + '" loading="lazy" decoding="async" alt="' +
+          esc(pstr(p.title, 120)) + ", page " + (i + 1) + " of " + p.pages.length + '"></figure>';
+      }).join("");
+    };
+    var stripHTML = function (p, label) {
+      return '<div class="strip-wrap"><div class="strip paper" tabindex="0" role="group" aria-label="' + esc(label) + '">' + figures(p) + "</div>" +
+        '<div class="strip-nav"><button type="button" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H4M8 4L4 8l4 4"/></svg></button>' +
+        '<span class="strip-count" aria-hidden="true"></span><button type="button" data-dir="1" aria-label="Next">' + ARROW + "</button></div></div>";
+    };
+    var links = function (p) {
+      var out = ['<a class="xp-link" href="' + esc(pbase + p.pdf) + '" target="_blank" rel="noopener">Read the PDF (' + p.pages.length + " pages" +
+        (typeof p.pdfBytes === "number" && p.pdfBytes > 0 ? ", " + (p.pdfBytes / 1048576).toFixed(1) + " MB" : "") + ")" + ARROW + "</a>"];
+      (Array.isArray(p.related) ? p.related : []).slice(0, 4).forEach(function (r) {
+        var u = r && typeof r.url === "string" ? r.url : "", l = pstr(r && r.label, 60);
+        if (!l || !/^https:\/\//.test(u) || /mcsyme11-byte\.github\.io\/studies\/?$/.test(u)) return;
+        out.push('<a class="xp-link" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(l) + ARROW + "</a>");
+      });
+      return out.join("");
+    };
+    /* The strips were set up before the pictures arrived: rebuild the buttons' state and drop broken pictures. */
+    var wire = function (box) {
+      $$(".strip.paper img", box).forEach(function (img) {
+        img.addEventListener("error", function () { var f = img.closest(".pp"); if (f) f.remove(); var s = box.querySelector(".strip"); if (s) s.dispatchEvent(new Event("scroll")); });
+      });
+      var s = box.querySelector(".strip"); if (s) s.dispatchEvent(new Event("scroll"));
+    };
+    fetch(D.live.papers, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (g) {
+      var seen = {};
+      var list = (g && g.format === 1 && Array.isArray(g.papers) ? g.papers : []).filter(function (p) {
+        if (!p || typeof p.slug !== "string" || p.slug.length > 60 || !PSLUG.test(p.slug) || seen[p.slug]) return false;
+        if (!pstr(p.title, 120) || !PDAY.test(p.date || "") || !inFolder(p.pdf, p.slug)) return false;
+        if (!Array.isArray(p.pages) || !p.pages.length || p.pages.length > 80 || !p.pages.every(function (x) { return inFolder(x, p.slug); })) return false;
+        if (!(p.pageWidth > 0 && p.pageWidth < 4000 && p.pageHeight > 0 && p.pageHeight < 6000)) return false;
+        seen[p.slug] = 1;
+        return true;
+      });
+      list.forEach(function (p) {
+        var rev = typeof p.revision === "number" && p.revision > 0 ? " · Revision " + Math.floor(p.revision) : "";
+        var meta = "Research paper" + (PNUM.test(p.number || "") ? " " + p.number : "") + rev + " · " + longDay(p.date);
+        var n = p.pages.length, count = (n < WORDS.length ? WORDS[n] : n) + " pages";
+        var own = $('[data-paper="' + p.slug + '"]');
+        if (own) {
+          var st = own.querySelector(".strip.paper");
+          if (st) st.innerHTML = figures(p);
+          var w = own.querySelector("[data-paper-wait]"); if (w) w.remove();
+          var c = own.querySelector("[data-paper-count]"); if (c) c.textContent = count;
+          var l = own.querySelector("[data-paper-links]"); if (l) { l.innerHTML = links(p); l.hidden = false; }
+          var m = $('[data-paper-meta]'); if (m && p.slug === "winglets-induced-drag") m.textContent = meta;
+          wire(own);
+          if (window.initStrips) window.initStrips(own);
+          return;
+        }
+        var abs = pstr(p.abstract, 2400).split(/\n\s*\n/).filter(Boolean).slice(0, 4);
+        var kw = (Array.isArray(p.keywords) ? p.keywords : []).map(function (k) { return pstr(k, 40); }).filter(Boolean).slice(0, 8);
+        var sec = document.createElement("section");
+        sec.className = "section"; sec.id = p.slug; sec.setAttribute("data-paper", p.slug);
+        sec.innerHTML = '<div class="wrap"><div class="shead"><h2>' + esc(pstr(p.title, 120)) + '</h2><span class="aside">' + esc(meta) + "</span></div>" +
+          '<div class="prose">' + (pstr(p.summary, 300) ? '<p class="big">' + esc(pstr(p.summary, 300)) + "</p>" : "") +
+          abs.map(function (a) { return "<p>" + esc(a) + "</p>"; }).join("") + "</div>" +
+          (kw.length ? '<ul class="paper-kw">' + kw.map(function (k) { return "<li>" + esc(k) + "</li>"; }).join("") + "</ul>" : "") +
+          stripHTML(p, pstr(p.title, 120) + ", every page") + '<p class="paper-links">' + links(p) + "</p></div>";
+        var before = $("#alpha-math");
+        if (before) before.parentNode.insertBefore(sec, before); else $("main").appendChild(sec);
+        wire(sec);
+        if (window.initStrips) window.initStrips(sec);
+      });
+      $$("[data-paper-wait]").forEach(function (w) { w.firstChild.textContent = "The paper's pages aren't in the archive's list right now. "; });
+    }).catch(function () {
+      $$("[data-paper-wait]").forEach(function (w) { w.firstChild.textContent = "The paper's pages can't be reached right now. "; });
+    });
+  }
+
   /* ---------- 3D prints ----------
      The list and the pictures are published by the 3D-Printing-Files repository (its Gallery workflow). Every entry is
      checked again here, and a picture that fails to load takes its card away, so a bad entry can never break the page.

@@ -259,14 +259,18 @@ window.PORTFOLIO = {
       featured: false,
       role: "Author",
       summary:
-        "A home for my formal research papers on aviation and aerospace. Each paper stands on its own, is built only on published, proven sources with full citations, and is written to a professional standard. The first paper, on greener aviation, is being planned: how wing design, electric aircraft, emissions per flight and airport noise can make flying cleaner and quieter.",
+        "A home for my formal research papers on aviation and aerospace. Each paper answers one question from published, checkable sources, with every claim cited, every fact checked against its source before it is published, and one shared professional format. The winglets paper (MSP-002) is published; Greener Aviation is in review, and a four-paper rocketry series is being drafted.",
       highlights: [
-        "Every paper built on published sources, with full citations",
-        "First paper in planning: Greener Aviation",
+        "Every fact checked against its source before a paper is published",
+        "Published: Winglets and Induced Drag, revision 2",
+        "In progress: Greener Aviation, and a rocketry series of four papers",
         "Its own mission patch, with original line art"
       ],
       skills: ["Research", "Technical writing", "Aerodynamics"],
-      links: []
+      links: [
+        { label: "Papers on GitHub", url: "https://github.com/mcsyme11-byte/Research-Papers" },
+        { label: "Read the papers", url: "https://mcsyme11-byte.github.io/Research-Papers/" }
+      ]
     },
     {
       id: "winglets",
@@ -546,6 +550,7 @@ window.PORTFOLIO = {
 
   /* "What's new". Newest first. Flight Deck Suite releases are also read live from its catalog. */
   news: [
+    { date: "2026-12-01", project: "Winglets Research Paper", text: "Revision 2 of the winglets paper: fact-checked against all fifteen sources, now read straight from the papers archive", url: "studies/#winglets" },
     { date: "2026-12-01", project: "MS Papers / Research", text: "A new project: a home for formal research papers, with its own mission patch", url: "patches/" },
     { date: "2026-11-29", project: "Portfolio", text: "Airport Scenery, VATSIM training, ATC Recordings and the A320 study each have a page of their own", url: "airport-scenery/" },
     { date: "2026-11-29", project: "MS 3D Printing", text: "The first design is in the gallery: a mini table, drawn automatically from its print file", url: "prints/" },
@@ -590,7 +595,10 @@ window.PORTFOLIO = {
     /* The 3D prints page: the list and pictures the 3D-Printing-Files repository publishes (its dev/gallery/ has the format). */
     prints: "/3D-Printing-Files/gallery/index.json",
     printsBase: "/3D-Printing-Files/gallery/",
-    printsFiles: "https://github.com/mcsyme11-byte/3D-Printing-Files/tree/main/designs/"
+    printsFiles: "https://github.com/mcsyme11-byte/3D-Printing-Files/tree/main/designs/",
+    /* The Studies page: the papers the Research-Papers repository publishes (its dev/papers/build_papers.py has the format). */
+    papers: "/Research-Papers/papers/index.json",
+    papersBase: "/Research-Papers/"
   }
 
 };

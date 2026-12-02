@@ -47,8 +47,10 @@
     });
   }
 
-  /* ---------- Sideways strips ---------- */
-  $$(".strip-wrap").forEach(function (wrap) {
+  /* ---------- Sideways strips ----------
+     initStrips(root) wires every strip under root once; pages that add a strip later (the Studies page's papers) call it again. */
+  function initStrips(root) { $$(".strip-wrap:not([data-wired])", root).forEach(function (wrap) {
+    wrap.setAttribute("data-wired", "");
     var strip = wrap.querySelector(".strip"), items = strip.children, count = wrap.querySelector(".strip-count");
     var btns = $$(".strip-nav button", wrap), busy = false;
     function current() {
@@ -79,7 +81,9 @@
       if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
     });
     update();
-  });
+  }); }
+  window.initStrips = initStrips;
+  initStrips(document);
 
   /* ---------- Build activity: one square per day ---------- */
   var heat = document.getElementById("heat"), A = window.ACTIVITY;
