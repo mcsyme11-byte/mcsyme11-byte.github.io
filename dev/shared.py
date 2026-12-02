@@ -21,7 +21,7 @@ CASES = [("flight-deck-suite", "Flight Deck Suite"), ("hot-mic", "Hot Mic"), ("n
 # One line about each page and case study, shown in the directory.
 ABOUT = {"home": "The home page and the full project list", "about": "The short version, and how I work",
          "experience": "Work, certifications and strengths", "admissions": "Sixty seconds: what to open first, and a one-page CV",
-         "studies": "The winglets paper and its seven CAD wingtips", "alpha": "A rocketry program, and a rocket designed from the math up",
+         "studies": "Research papers to read, search and download", "alpha": "A rocketry program, and a rocket designed from the math up",
          "prints": "Designs for 3D printing, drawn from their print files",
          "flights": "Every flight on a globe, with landings and records", "lessons": "Nine mistakes, and the rule each one left behind",
          "ideas": "Thirty ideas, seven already live", "patches": "Every project's patch, and what each part means",

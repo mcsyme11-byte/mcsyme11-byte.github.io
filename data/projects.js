@@ -8,7 +8,7 @@
  *   started:    shown on the card and used for the timeline (keep it short, e.g. "Oct 2026")
  */
 window.PORTFOLIO = {
-  updated: "December 1, 2026",
+  updated: "December 2, 2026",
 
   /* The four numbers at the top of the page. "auto" counts from the project list below. */
   stats: [
@@ -259,11 +259,11 @@ window.PORTFOLIO = {
       featured: false,
       role: "Author",
       summary:
-        "A home for my formal research papers on aviation and aerospace. Each paper answers one question from published, checkable sources, with every claim cited, every fact checked against its source before it is published, and one shared professional format. The winglets paper (MSP-002) is published; Greener Aviation is in review, and a four-paper rocketry series is being drafted.",
+        "A home for my formal research papers on aviation and aerospace. Each paper answers one question from published, checkable sources, with every claim cited, every fact checked against its source before it is published, and one shared professional format. Two papers are published, Greener Aviation (MSP-001) and Winglets and Induced Drag (MSP-002), and a four-paper rocketry series is in review.",
       highlights: [
         "Every fact checked against its source before a paper is published",
-        "Published: Winglets and Induced Drag, revision 2",
-        "In progress: Greener Aviation, and a rocketry series of four papers",
+        "Published: Greener Aviation, and Winglets and Induced Drag (revision 2)",
+        "In review: a rocketry series of four papers",
         "Its own mission patch, with original line art"
       ],
       skills: ["Research", "Technical writing", "Aerodynamics"],
@@ -282,7 +282,7 @@ window.PORTFOLIO = {
       categories: ["Research", "Aviation", "Engineering"],
       started: "Fall 2026",
       featured: false,
-      caseStudy: "studies/#winglets", caseKind: "Paper", caseLabel: "Read it, and see the seven wingtips",
+      caseStudy: "studies/paper/?paper=winglets-induced-drag", caseKind: "Paper", caseLabel: "Read it, and see the seven wingtips",
       role: "Author and designer (Makerspace course)",
       summary:
         "A formal research paper on winglets and induced drag, written for a self-directed Makerspace technology course. It is paired with a 1:35 display model designed in CAD for 3D printing: one wing section and seven wingtips that swap by hand, including an A350-style winglet.",
@@ -550,7 +550,8 @@ window.PORTFOLIO = {
 
   /* "What's new". Newest first. Flight Deck Suite releases are also read live from its catalog. */
   news: [
-    { date: "2026-12-01", project: "Winglets Research Paper", text: "Revision 2 of the winglets paper: fact-checked against all fifteen sources, now read straight from the papers archive", url: "studies/#winglets" },
+    { date: "2026-12-02", project: "MS Papers / Research", text: "Greener Aviation published, and Studies is now an index of papers with search, a page for each paper and PDF downloads", url: "studies/" },
+    { date: "2026-12-01", project: "Winglets Research Paper", text: "Revision 2 of the winglets paper: fact-checked against all fifteen sources, now read straight from the papers archive", url: "studies/paper/?paper=winglets-induced-drag" },
     { date: "2026-12-01", project: "MS Papers / Research", text: "A new project: a home for formal research papers, with its own mission patch", url: "patches/" },
     { date: "2026-11-29", project: "Portfolio", text: "Airport Scenery, VATSIM training, ATC Recordings and the A320 study each have a page of their own", url: "airport-scenery/" },
     { date: "2026-11-29", project: "MS 3D Printing", text: "The first design is in the gallery: a mini table, drawn automatically from its print file", url: "prints/" },

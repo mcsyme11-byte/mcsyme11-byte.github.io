@@ -260,54 +260,23 @@ TIPS = [("tip1", "Plain tip", "Control, no device", "5 mm cap"), ("tip2", "Wingt
 
 # The paper's pages come from the Research-Papers repository's published list (assets/pages.js fills the strip);
 # the fallback below shows only if that list can't be read.
-PAPER_FALLBACK = ('<p class="fine reveal" data-paper-wait>The paper is loading from its archive. '
-                  '<a href="https://github.com/mcsyme11-byte/Research-Papers/tree/main/papers/winglets-induced-drag" target="_blank" rel="noopener">'
-                  'It is also on GitHub</a>.</p>')
+SEARCH_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'
+BACK_ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H4M8 4L4 8l4 4"/></svg>'
+PAPERS_REPO = "https://github.com/mcsyme11-byte/Research-Papers"
 
+# The index: one row per paper, drawn by assets/pages.js from the list the Research-Papers repository publishes.
 STUDIES = hero("Studies", "Research, written down properly.",
-               "Two pieces of work I've taken further than a project page: a research paper on winglets, with a model I designed to go with it, and the flight mathematics behind my rocket.") + f"""
-    <section class="section" id="winglets">
+               "Formal research papers, each answering one question from published sources with every claim cited and checked, and the flight mathematics behind my rocket.") + f"""
+    <section class="section" id="papers">
       <div class="wrap">
-        <div class="shead reveal"><h2>Winglets and induced drag</h2><span class="aside" data-paper-meta>Research paper MSP-002 · Revision 2 · December 1, 2026</span></div>
-        <div class="study-top">
-          <div class="prose">
-            <p class="reveal big">Why do most airliners have upturned wingtips? The paper explains the physics of induced drag, follows NASA's research of the 1970s into service, and compares the designs flying today.</p>
-            <p class="reveal">Every figure comes from NASA research, manufacturer and airline publications or industry sources, fifteen references in all, each fact checked against its source. It also covers what winglets cost: extra weight, a higher bending load at the wing root, and airport gate limits on wingspan.</p>
-            <p class="reveal">The second half applies the research. I designed a 1:35 scale display model in CAD: one wing section and seven wingtips that swap by hand, each sized from the published figures and made to fit a 180 mm print bed.</p>
-          </div>
-          <div class="eq reveal">
-            <span class="p-label">The equation at the centre of it</span>
-            <p class="eq-main">C<sub>Di</sub> = C<sub>L</sub>² ÷ (π × AR × e)</p>
-            <p>Induced drag falls when the aspect ratio <i>AR</i> or the span efficiency <i>e</i> rises. Winglets work on both.</p>
-            <p class="eq-ex">Worked example, A320-sized wing: raising <i>e</i> from 0.80 to 0.88 cuts induced drag by about 9%.</p>
-          </div>
+        <div class="shead reveal"><h2>The papers</h2><span class="aside">In order of number</span></div>
+        <div class="pc-tools" id="pc-tools" hidden>
+          <label class="search">{SEARCH_ICON}<span class="sr">Search the papers</span><input type="search" id="pq" placeholder="Search by title, topic or number" autocomplete="off"></label>
+          <p class="pc-count" id="pc-count" aria-live="polite"></p>
         </div>
-        <dl class="tiles six reveal">
-          <div class="tile"><dt>Fuel saved</dt><dd>3.5–5.5%</dd><span class="note">typical for winglets</span></div>
-          <div class="tile"><dt>Induced drag</dt><dd>−20%</dd><span class="note">NASA KC-135 tests, 1979–80</span></div>
-          <div class="tile"><dt>Lift-to-drag</dt><dd>+7%</dd><span class="note">same flight tests</span></div>
-          <div class="tile"><dt>References</dt><dd>15</dd><span class="note">NASA, Airbus, Boeing, more</span></div>
-          <div class="tile"><dt>Pages</dt><dd>14</dd><span class="note">with worked examples</span></div>
-          <div class="tile"><dt>Model scale</dt><dd>1:35</dd><span class="note">seven wingtips</span></div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap">
-        <div class="shead reveal"><h2>The seven wingtips</h2><span class="aside">Rendered from my CAD files</span></div>
-        <div class="tips">{"".join(f'<figure class="wtip reveal"><img src="../assets/studies/winglets/{f}.webp" width="560" height="560" loading="lazy" alt="{n}, rendered from the CAD model"><figcaption><b>{n}</b><span>{b}</span><small>Model: {m}</small></figcaption></figure>' for f, n, b, m in TIPS)}
-          <figure class="wtip wtip-note reveal"><figcaption><b>One wing, seven answers</b><span>Each tip slides into the same wing section on a 2 mm tongue with 0.2 mm of clearance, so the designs can be compared on equal terms.</span></figcaption></figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" data-paper="winglets-induced-drag">
-      <div class="wrap">
-        <div class="shead reveal"><h2>Read the paper</h2><span class="aside" data-paper-count>Fourteen pages</span></div>
-        {strip("", "Winglets and Induced Drag, every page", "paper")}
-        {PAPER_FALLBACK}
-        <p class="paper-links reveal" data-paper-links hidden></p>
+        <div class="pc-list" id="pc-list"></div>
+        <p class="pc-none" id="pc-none" hidden>No paper matches “<span id="pc-none-q"></span>”. <button type="button" id="pc-clear">Clear the search</button></p>
+        <p class="fine" id="pc-wait"><span>The papers are loading from their archive.</span> <a href="{PAPERS_REPO}" target="_blank" rel="noopener">They are also on GitHub</a>.</p>
       </div>
     </section>
 
@@ -319,6 +288,84 @@ STUDIES = hero("Studies", "Research, written down properly.",
           <p class="reveal">This is the third revision. A review found wrong motor data in the first, so the calculation was rewritten as a script built on the motor's certified thrust curve; the third follows a design review that moved the fins and changed the main parachute. Its results agree with the OpenRocket simulation within 4%. The worked calculations are laid out as cards on the Project Alpha page.</p>
         </div>
         {more("Open the Alpha I flight math", "../alpha/#math")}
+      </div>
+    </section>"""
+
+
+# ---------------------------------------------------------------------------------------------------------
+# One paper (studies/paper/?paper=<folder name>): the shell is filled in by assets/pages.js from the same list.
+# The blocks marked data-only belong to one paper and stay hidden on every other (the winglets paper's model).
+# STUDIES_INDEX is the link back to the index; dev/build_pages.py fills it in after moving the page one level down.
+# ---------------------------------------------------------------------------------------------------------
+PAPER = f"""    <section class="cs-hero pg-hero pv-hero">
+      <div class="wrap">
+        <div>
+          <a class="pv-back" href="STUDIES_INDEX">{BACK_ARROW}All papers</a>
+          <p class="eyebrow" id="pv-eyebrow">Research paper</p>
+          <h1 id="pv-title">&nbsp;</h1>
+          <p class="lede" id="pv-sub"></p>
+          <p class="pv-facts" id="pv-facts"><span>The paper is loading from its archive.</span> <a href="{PAPERS_REPO}" target="_blank" rel="noopener">It is also on GitHub</a>.</p>
+          <div class="hero-actions" id="pv-actions"></div>
+        </div>
+        <div class="pv-cover" id="pv-cover" hidden></div>
+      </div>
+    </section>
+    <section class="section" data-pv hidden>
+      <div class="wrap narrow">
+        <div class="shead"><h2>Abstract</h2><span class="aside">What the paper asks, and what it finds</span></div>
+        <div class="prose" id="pv-abs"></div>
+        <ul class="paper-kw" id="pv-kw"></ul>
+      </div>
+    </section>
+    <section class="section" data-only="winglets-induced-drag" hidden>
+      <div class="wrap">
+        <div class="shead reveal"><h2>At a glance</h2><span class="aside">The figures the paper rests on</span></div>
+        <dl class="tiles six reveal">
+          <div class="tile"><dt>Fuel saved</dt><dd>3.5–5.5%</dd><span class="note">typical for winglets</span></div>
+          <div class="tile"><dt>Induced drag</dt><dd>−20%</dd><span class="note">NASA KC-135 tests, 1979–80</span></div>
+          <div class="tile"><dt>Lift-to-drag</dt><dd>+7%</dd><span class="note">same flight tests</span></div>
+          <div class="tile"><dt>References</dt><dd>15</dd><span class="note">NASA, Airbus, Boeing, more</span></div>
+          <div class="tile"><dt>Pages</dt><dd>14</dd><span class="note">with worked examples</span></div>
+          <div class="tile"><dt>Model scale</dt><dd>1:35</dd><span class="note">seven wingtips</span></div>
+        </dl>
+        <div class="study-top pv-model">
+          <div class="prose">
+            <p class="reveal big">The second half of the paper applies the research.</p>
+            <p class="reveal">I designed a 1:35 scale display model in CAD: one wing section and seven wingtips that swap by hand, each sized from the published figures and made to fit a 180 mm print bed.</p>
+          </div>
+          <div class="eq reveal">
+            <span class="p-label">The equation at the centre of it</span>
+            <p class="eq-main">C<sub>Di</sub> = C<sub>L</sub>² ÷ (π × AR × e)</p>
+            <p>Induced drag falls when the aspect ratio <i>AR</i> or the span efficiency <i>e</i> rises. Winglets work on both.</p>
+            <p class="eq-ex">Worked example, A320-sized wing: raising <i>e</i> from 0.80 to 0.88 cuts induced drag by about 9%.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section" data-pv hidden>
+      <div class="wrap">
+        <div class="shead"><h2>Read the paper</h2><span class="aside" id="pv-count"></span></div>
+        {strip("", "Every page of the paper", "paper")}
+      </div>
+    </section>
+    <section class="section" data-only="winglets-induced-drag" hidden>
+      <div class="wrap">
+        <div class="shead reveal"><h2>The seven wingtips</h2><span class="aside">Rendered from my CAD files</span></div>
+        <div class="tips">{"".join(f'<figure class="wtip reveal"><img src="../assets/studies/winglets/{f}.webp" width="560" height="560" loading="lazy" alt="{n}, rendered from the CAD model"><figcaption><b>{n}</b><span>{b}</span><small>Model: {m}</small></figcaption></figure>' for f, n, b, m in TIPS)}
+          <figure class="wtip wtip-note reveal"><figcaption><b>One wing, seven answers</b><span>Each tip slides into the same wing section on a 2 mm tongue with 0.2 mm of clearance, so the designs can be compared on equal terms.</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+    <section class="section" data-pv hidden>
+      <div class="wrap">
+        <div class="shead"><h2>Files and links</h2><span class="aside">The PDF, and where the paper lives</span></div>
+        <p class="pv-links" id="pv-links"></p>
+      </div>
+    </section>
+    <section class="section" id="pv-more-sec" hidden>
+      <div class="wrap">
+        <div class="shead"><h2>More papers</h2><span class="aside"><a href="STUDIES_INDEX">See them all</a></span></div>
+        <ul class="pv-more" id="pv-more"></ul>
       </div>
     </section>"""
 
@@ -425,7 +472,7 @@ ADMISSIONS = hero("For admissions", "Malcolm Syme, in sixty seconds.",
       <div class="wrap">
         <div class="shead reveal"><h2>If you only open three things</h2><span class="aside">About ten minutes in all</span></div>
         <div class="adm3">
-          <a class="adm reveal" href="../studies/#winglets"><span class="adm-n">01</span><span class="adm-k">Research</span><h3>Winglets and Induced Drag</h3><p>A 14-page paper built on NASA and manufacturer sources, with a 1:35 model I designed in CAD.</p><span class="xp-link">Read the paper{ARROW}</span></a>
+          <a class="adm reveal" href="../studies/paper/?paper=winglets-induced-drag"><span class="adm-n">01</span><span class="adm-k">Research</span><h3>Winglets and Induced Drag</h3><p>A 14-page paper built on NASA and manufacturer sources, with a 1:35 model I designed in CAD.</p><span class="xp-link">Read the paper{ARROW}</span></a>
           <a class="adm reveal" href="../case/flight-deck-suite.html"><span class="adm-n">02</span><span class="adm-k">Engineering</span><h3>Flight Deck Suite</h3><p>Seven connected apps for flight simulation, a public release, and the day it went wrong.</p><span class="xp-link">Read the case study{ARROW}</span></a>
           <a class="adm reveal" href="../alpha/"><span class="adm-n">03</span><span class="adm-k">Hands-on</span><h3>Project Alpha</h3><p>A high-power rocket designed from the math up, and checked two ways before any part is bought.</p><span class="xp-link">Open the build log{ARROW}</span></a>
         </div>

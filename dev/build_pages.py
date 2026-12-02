@@ -14,7 +14,7 @@ import pages_extra as X
 import shared as S
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-V = "20261201b"
+V = "20261202a"
 
 NAV = [("../", "Home", "home"), ("../about/", "About", "about"), ("../experience/", "Experience", "experience"),
        ("../studies/", "Studies", "studies"), ("../alpha/", "Project Alpha", "alpha"), ("../flights/", "Flight log", "flights")]
@@ -245,7 +245,7 @@ PAGES = [
     ("ideas", "Idea Lab", "Thirty project ideas, grouped into seven projects, and which ones are live.", IDEAS),
     ("patches", "Mission patches", "The mission patch of every project by Malcolm Syme.", PATCHES),
     ("alpha", "Project Alpha", "Project Alpha: a rocketry program. Alpha I drawn to scale, its flight mathematics, its safety limits and the build log.", X.ALPHA),
-    ("studies", "Studies", "Winglets and Induced Drag, a research paper with a 1:35 CAD model, and the flight mathematics of Alpha I.", X.STUDIES),
+    ("studies", "Studies", "Research papers by Malcolm Syme on aviation and aerospace, to read, search and download, and the flight mathematics of Alpha I.", X.STUDIES),
     ("prints", "3D prints", "Designs for 3D printing by Malcolm Syme, each drawn from its print file.", X.PRINTS),
     ("flights", "Flight log", "Flights logged automatically by Logbook: routes, landings, records and aircraft.", X.FLIGHTS),
     ("lessons", "Lessons learned", "What went wrong across Malcolm Syme's projects, and the rule each mistake left behind.", X.LESSONS),
@@ -266,6 +266,15 @@ for page, title, desc, body in PAGES:
 # can be linked to directly (and shared with its mission patch). Everything on the page is read from
 # data/projects.js; nothing is written here. The folder name is the project's id. These pages are reached from
 # their project's own links, so they are not listed in the "Keep exploring" directory (dev/shared.py, PAGES).
+# A paper's own page sits one level down (studies/paper/), so every address in the shell goes one level further up.
+out = ROOT / "studies" / "paper"
+out.mkdir(parents=True, exist_ok=True)
+(out / "index.html").write_text(
+    shell("studies", "Research paper", "A research paper by Malcolm Syme: the abstract, every page, and the PDF to read or download.", X.PAPER)
+    .replace('="../', '="../../').replace('window.PATCH_BASE = "../";', 'window.PATCH_BASE = "../../";').replace('data-page="studies"', 'data-page="paper"').replace("STUDIES_INDEX", "../"),
+    encoding="utf-8")
+print("wrote studies/paper")
+
 PROJECT_PAGES = [("airport-scenery", "airport-scenery-patch-1024.png"), ("vatsim-atc", "vatsim-atc-patch.png"),
                  ("atc-recordings", "atc-recordings-patch.png"), ("a320-study", "a320-study-patch.png")]
 STATUS_WORDS = {"current": "In progress", "past": "Finished", "idea": "Idea"}

@@ -1170,3 +1170,85 @@ h1.split .ltr { padding-bottom: .14em; margin-bottom: -.14em; }
   .dz-grid.one .dz-body p { font-size: 15px; margin-bottom: 14px; }
   .dz-grid.one .dz-foot { margin-top: 14px; }
 }
+
+/* ---------- Studies: the index of papers, and a paper's own page (Dec 2, 2026) ---------- */
+/* ---- the index: search, then one row per paper ---- */
+.pc-tools { display: flex; align-items: center; gap: 18px; margin-bottom: 26px; }
+.pc-tools .search { flex: 1; max-width: 560px; }
+.pc-count { margin: 0; color: var(--muted); font-style: italic; font-size: 15px; white-space: nowrap; }
+.pc-list { display: grid; gap: 18px; }
+.pc { display: grid; grid-template-columns: 168px 1fr; gap: 28px; padding: 24px; border: 1px solid var(--line); border-top-color: var(--brass-dim);
+  border-radius: var(--r); background: var(--card); min-width: 0; }
+.pc[hidden], .pc-none[hidden], .pc-tools[hidden] { display: none; }
+.pc-cover { display: block; align-self: start; border-radius: 4px; overflow: hidden; border: 1px solid var(--line2); background: #fff;
+  box-shadow: 0 14px 30px -18px rgba(0,0,0,.8); transition: transform .4s var(--ease); }
+.pc-cover img { display: block; width: 100%; height: auto; }
+.pc-body { min-width: 0; }
+.pc-meta { margin: 0 0 6px; color: var(--muted); font-size: 12px; letter-spacing: .22em; text-transform: uppercase; }
+.pc-meta b { color: var(--brass); font-weight: 400; }
+.pc h3 { font-size: clamp(24px, 2.6vw, 30px); font-weight: 400; line-height: 1.2; margin: 0; overflow-wrap: anywhere; }
+.pc h3 a { color: var(--ink); text-decoration: none; }
+.pc h3 a:hover { color: var(--brass-bright); }
+.pc-sub { margin: 4px 0 12px; color: var(--brass-bright); font-style: italic; font-size: 17px; }
+.pc-sum { margin: 0 0 14px; color: var(--ink2); font-size: 16.5px; max-width: 760px; }
+.pc .paper-kw { margin: 0 0 14px; }
+.pc .paper-kw li.fact { color: var(--ink2); border-color: var(--brass-dim); }
+.pc-abs { margin: 0 0 6px; border-top: 1px solid var(--line); }
+.pc-abs summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; padding: 12px 0; color: var(--brass);
+  font-size: 12px; letter-spacing: .22em; text-transform: uppercase; }
+.pc-abs summary::-webkit-details-marker { display: none; }
+.pc-abs summary::before { content: "+"; display: inline-grid; place-items: center; width: 20px; height: 20px; border: 1px solid var(--brass-dim); border-radius: 50%;
+  font-size: 14px; letter-spacing: 0; line-height: 1; }
+.pc-abs[open] summary::before { content: "−"; }
+.pc-abs summary:hover { color: var(--brass-bright); }
+.pc-abs summary:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; border-radius: 4px; }
+.pc-abs p { margin: 0 0 14px; color: var(--ink2); font-size: 16px; max-width: 760px; }
+.pc-actions { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 0; padding-top: 10px; border-top: 1px solid var(--line); }
+.pc-actions .xp-link { margin-top: 8px; }
+.pc-actions .xp-link.dl svg { transform: none; }
+.pc-none { margin: 0; padding: 28px 30px; border: 1px dashed var(--line2); border-radius: var(--r); color: var(--ink2); }
+.pc-none button { font: inherit; color: var(--brass-bright); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+
+/* ---- a paper's own page ---- */
+.pv-hero .wrap { display: grid; grid-template-columns: 1fr 270px; gap: 56px; align-items: center; }
+.pv-back { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 26px; color: var(--muted); font-size: 12px; letter-spacing: .22em; text-transform: uppercase; text-decoration: none; }
+.pv-back:hover { color: var(--brass-bright); }
+.pv-back svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pv-hero h1 { font-size: clamp(38px, 6vw, 68px); }
+.pv-hero .lede { color: var(--brass-bright); font-style: italic; }
+.pv-facts { margin: 18px 0 0; color: var(--muted); font-size: 15px; }
+.pv-hero .hero-actions { margin: 30px 0 0; }
+.pv-hero .btn small { font-size: 12px; opacity: .75; margin-left: 8px; letter-spacing: .04em; }
+.pv-cover { display: block; border-radius: 6px; overflow: hidden; border: 1px solid var(--line2); background: #fff; box-shadow: 0 30px 60px -30px rgba(0,0,0,.9); }
+.pv-cover img { display: block; width: 100%; height: auto; }
+.pv-links { display: flex; flex-wrap: wrap; gap: 6px 30px; margin: 0; }
+.pv-more { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+.pv-more a { display: grid; grid-template-columns: 84px 1fr; gap: 14px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.pv-more b { color: var(--brass); font-weight: 400; font-size: 12px; letter-spacing: .2em; }
+.pv-more span { color: var(--ink); font-size: 18px; }
+.pv-more small { display: block; color: var(--muted); font-size: 14px; font-style: italic; }
+.pv-more a:hover span { color: var(--brass-bright); }
+[data-only][hidden], [data-pv][hidden], .pv-cover[hidden], #pv-more-sec[hidden] { display: none; }
+.pv-model { margin: 30px 0 0; }
+.shead .aside a { color: inherit; }
+.pc-wait a, #pc-wait a, .pv-facts a { color: var(--brass-bright); }
+
+@media (hover: hover) { .pc:hover .pc-cover { transform: translateY(-3px); } }
+@media (max-width: 900px) { .pv-hero .wrap { grid-template-columns: 1fr 200px; gap: 32px; } }
+@media (max-width: 720px) {
+  .pc { grid-template-columns: 92px 1fr; gap: 16px; padding: 18px; }
+  .pc-body { display: contents; }
+  .pc-head { grid-column: 2; }
+  .pc-rest { grid-column: 1 / -1; }
+  .pc-sub { font-size: 15.5px; margin-bottom: 0; }
+  .pc-tools { flex-direction: column; align-items: stretch; gap: 10px; }
+  .pc-tools .search { max-width: none; }
+  .pv-hero .wrap { grid-template-columns: 1fr; }
+  .pv-cover { display: none; }
+  .pv-more { grid-template-columns: 1fr; }
+  .pv-hero .hero-actions .btn { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .pc-cover { transition: none; } }
+/* long words from a list never push a page sideways */
+.pc-meta, .pc-sub, .pc-sum, .pc-abs p, .pc .paper-kw li, .pv-hero h1, .pv-hero .lede, .pv-facts, #pv-abs p, #pv-kw li, .pv-more span, .pv-more small { overflow-wrap: anywhere; }
+.pv-hero .wrap > div, .pv-more li, .pv-more a, .pv-more span { min-width: 0; }
