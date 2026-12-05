@@ -466,7 +466,7 @@ LESSONS = hero("Lessons learned", "What went wrong, and what I changed.",
 # For admissions
 # ---------------------------------------------------------------------------------------------------------
 ADMISSIONS = hero("For admissions", "Malcolm Syme, in sixty seconds.",
-                  "A student in Alberta, Canada, planning to study aerospace engineering. Certified drone pilot, founder of a small company, and the designer of 17 apps and tools.",
+                  "A student in Alberta, Canada, planning to study aerospace engineering. Certified drone pilot, founder of a small company, and the designer of 18 apps and tools.",
                   '<div class="hero-actions reveal"><a class="btn" href="../?cv=1">One-page CV (PDF)</a><a class="btn ghost" href="mailto:mcsyme11@gmail.com">mcsyme11@gmail.com</a></div>') + f"""
     <section class="section">
       <div class="wrap">

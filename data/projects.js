@@ -8,12 +8,12 @@
  *   started:    shown on the card and used for the timeline (keep it short, e.g. "Oct 2026")
  */
 window.PORTFOLIO = {
-  updated: "December 2, 2026",
+  updated: "December 4, 2026",
 
   /* The four numbers at the top of the page. "auto" counts from the project list below. */
   stats: [
     { label: "Projects", value: "auto:built", note: "current and past" },
-    { label: "Apps and tools", value: "17", note: "desktop, phone and web" },
+    { label: "Apps and tools", value: "18", note: "desktop, phone and web" },
     { label: "Explainers", value: "24", note: "on Simply Aerospace" },
     { label: "Ideas", value: "auto:idea", note: "waiting their turn" }
   ],
@@ -37,10 +37,10 @@ window.PORTFOLIO = {
       summary:
         "A family of connected utilities, publicly released on November 10, 2026, that make flying online in Microsoft Flight Simulator 2024 more realistic and easier to manage: a phone app for the cockpit radio, an automatic logbook with accurate landing rates, landing replays, parked airliners at real gates, a cameras-and-sound app, an add-on finder, and Flight Deck Manager, which installs and updates them all.",
       parts: [
-        { name: "Squawk", version: "6.9", text: "vPilot plugin and iPhone/iPad app: ATC messages, transponder, live map with the filed route, and flight alerts in your pocket." },
-        { name: "Logbook", version: "4.11", text: "Logs every flight automatically, with landing rate, runway, crab angle and a grade per aircraft class, plus a full logbook website." },
+        { name: "Squawk", version: "6.10", text: "vPilot plugin and iPhone/iPad app: ATC messages, transponder, live map with the filed route, and flight alerts in your pocket." },
+        { name: "Logbook", version: "4.14", text: "Logs every flight automatically, with landing rate, runway, crab angle and a grade per aircraft class, plus a full logbook website with a route map coloured by how often each route was flown." },
         { name: "Playback", version: "1.2.1", text: "A black box for every landing: replays flown by the sim, with screenshots and video clips." },
-        { name: "Ramp", version: "0.3.2", text: "Parks realistic airliners on empty gates, sized to each stand and grouped by airline, while keeping the pilot's gate clear." },
+        { name: "Ramp", version: "0.3.3", text: "Parks realistic airliners on empty gates, sized to each stand and grouped by airline, while keeping the pilot's gate clear." },
         { name: "Vantage", version: "0.2.1", text: "Saved camera views, tower and fly-by cameras, and added runway rumble and touchdown sounds. Public release coming soon." },
         { name: "Hangar", version: "", text: "A read-only finder for every add-on installed in the simulator." },
         { name: "Flight Deck Manager", version: "0.1.5", text: "One app that checks the PC, then installs, updates, starts and removes the others." }
@@ -128,7 +128,7 @@ window.PORTFOLIO = {
       patchImage: "brand/patches/nedap-patch.svg",
       markImage: "brand/patches/nedap-mark.svg",
       icon: "asteroid",
-      badge: "9 tools live",
+      badge: "10 tools live",
       title: "NASA and ESA Data Projects",
       tagline: "Exploring real space data from NASA and the European Space Agency",
       status: "current",
@@ -137,7 +137,7 @@ window.PORTFOLIO = {
       featured: true,
       role: "Designer and developer (built with Claude)",
       summary:
-        "A website (short name NEDAP) that turns NASA's and ESA's public data into pages anyone can explore: near-Earth asteroids, the weather on Mars, the Earth from orbit, the satellites and junk circling the Earth, the Sun's storms, planets around other stars, and maps of the Moon and Mars. Nine projects and tools are live, each fed by automatic data updates.",
+        "A website (short name NEDAP) that turns NASA's and ESA's public data into pages anyone can explore: near-Earth asteroids, the weather on Mars, the Earth from orbit, the satellites and junk circling the Earth, the Sun's storms, planets around other stars, and maps of the Moon and Mars. Ten projects and tools are live, each fed by automatic data updates. Next is a ground station of my own, so the site can show signals from weather satellites and the ISS received first-hand.",
       parts: [
         { name: "Asteroid Tracker", version: "Live", text: "The near-Earth objects passing Earth, a page and orbit diagram for each, a turnable map of all 43,000, and which ones a spacecraft could reach." },
         { name: "Mars Data", version: "Live", text: "Weather measured on Mars by Curiosity and Perseverance, cleaned by written rules and charted by Mars day, season and hour." },
@@ -146,11 +146,14 @@ window.PORTFOLIO = {
         { name: "Space Weather", version: "New", text: "What the Sun is doing now: flares, coronal mass ejections, the solar wind, geomagnetic storms and the chance of seeing the aurora." },
         { name: "Exoplanets", version: "New", text: "How planets around other stars are found, shown with real measurements, and every confirmed planet with its system to scale." },
         { name: "Planetary Maps", version: "New", text: "Zoomable maps of the Moon and Mars from NASA's orbiters, with every landing site, the rovers' routes and named places." },
+        { name: "Learn", version: "New", text: "Five short lessons with real data and a quiz each, a glossary of every word and unit, Compare worlds and a timeline of missions." },
         { name: "Sky Finder", version: "Live", text: "A phone web app: hold the phone up to the sky to find tonight's passing asteroid." },
-        { name: "Spacecraft map", version: "Live", text: "The active spacecraft of NASA, ESA and others, from low Earth orbit to the Voyagers." }
+        { name: "Solar system map", version: "New", text: "The planets, every near-Earth asteroid and comet, and the active spacecraft of NASA, ESA and others on one map, with filters for everything on it." },
+        { name: "NEDAP Ground Station", version: "Planning", text: "A receiving station of my own: a small dish for live full-Earth pictures from a GOES weather satellite, and antennas for Meteor weather pictures, the ISS and the SatNOGS network of amateur stations, decoded by a Raspberry Pi and shown beside the agencies' data." }
       ],
       highlights: [
         "Orbit & Space Watch: four new tools planned and published in November 2026, from my own list of project ideas",
+        "A ground station of my own in the works: real signals from weather satellites and the ISS, received first-hand",
         "Real data from NASA and ESA, refreshed automatically by scheduled jobs with a daily health check",
         "Numbers people can picture: distances in Moon distances next to the exact value",
         "Mars weather cleaned by written, documented rules",
@@ -160,7 +163,8 @@ window.PORTFOLIO = {
       links: [
         { label: "Website", url: "https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/" },
         { label: "Orbit & Space Watch", url: "https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/space-watch/" },
-        { label: "Repo", url: "https://github.com/mcsyme11-byte/NASA-ESA-Data-and-API-Projects" }
+        { label: "Repo", url: "https://github.com/mcsyme11-byte/NASA-ESA-Data-and-API-Projects" },
+        { label: "Ground station repo", url: "https://github.com/mcsyme11-byte/NEDAP-NGS-Data" }
       ]
     },
     {
@@ -259,14 +263,14 @@ window.PORTFOLIO = {
       featured: false,
       role: "Author",
       summary:
-        "A home for my formal research papers on aviation and aerospace. Each paper answers one question from published, checkable sources, with every claim cited, every fact checked against its source before it is published, and one shared professional format. Two papers are published, Greener Aviation (MSP-001) and Winglets and Induced Drag (MSP-002), and a four-paper rocketry series is in review.",
+        "A home for my formal research papers on aviation and aerospace. Each paper answers one question from published, checkable sources, with every claim cited, every fact checked against its source before it is published, and one shared professional format. Six papers are published: Greener Aviation (MSP-001), Winglets and Induced Drag (MSP-002) and the four-paper Rocketry Lab series (MSP-003 to MSP-006), on model rocket design, propellants, reusable rockets and landing simulation. A seventh, Living in Space, has been fact-checked and is next.",
       highlights: [
         "Every fact checked against its source before a paper is published",
-        "Published: Greener Aviation, and Winglets and Induced Drag (revision 2)",
-        "In review: a rocketry series of four papers",
+        "Six papers published, from Greener Aviation to the four-paper Rocketry Lab series",
+        "Next: Living in Space, on what weightlessness does to a crew, its food, crops and spacesuits",
         "Its own mission patch, with original line art"
       ],
-      skills: ["Research", "Technical writing", "Aerodynamics"],
+      skills: ["Research", "Technical writing", "Aerodynamics", "Rocketry"],
       links: [
         { label: "Papers on GitHub", url: "https://github.com/mcsyme11-byte/Research-Papers" },
         { label: "Read the papers", url: "https://mcsyme11-byte.github.io/Research-Papers/" }
@@ -380,16 +384,6 @@ window.PORTFOLIO = {
 
     /* Ideas */
     {
-      id: "idea-rocketry-lab",
-      icon: "rocket",
-      title: "Rocketry Lab",
-      tagline: "Rocket design, fuels, reusability and landing simulation",
-      status: "idea", categories: ["Space"], started: "", featured: false, role: "",
-      summary: "An extension of Project Alpha: compare rocket fuels, study reusable rockets, and simulate landing a booster the way Falcon 9 does.",
-      highlights: ["Model rocket design", "Rocket fuel comparison", "Reusable rocket study", "Rocket landing simulator"],
-      skills: ["Rocket equation", "Simulation"], links: []
-    },
-    {
       id: "idea-off-world-base",
       icon: "dome",
       title: "Off-World Base",
@@ -405,7 +399,7 @@ window.PORTFOLIO = {
       title: "Living in Space",
       tagline: "Experiments on how people, plants and food cope with microgravity",
       status: "idea", categories: ["Space", "Research"], started: "", featured: false, role: "",
-      summary: "A set of experiments and designs: zero-gravity tests, plant growth in microgravity, space food, an astronaut health monitor and a spacesuit redesign.",
+      summary: "A set of experiments and designs: zero-gravity tests, plant growth in microgravity, space food, an astronaut health monitor and a spacesuit redesign. It starts as a research paper, now written and fact-checked, with a clinostat to grow plants in simulated weightlessness as a later experiment.",
       highlights: ["Zero gravity experiment", "Microgravity plant growth", "Space food experiment", "Astronaut health monitor", "Spacesuit redesign"],
       skills: ["Experiment design", "Biology"], links: []
     },
@@ -418,16 +412,6 @@ window.PORTFOLIO = {
       summary: "Design a CubeSat mission that uses a solar sail for propulsion, similar in spirit to real solar-sail CubeSats.",
       highlights: ["CubeSat mission design", "Solar sail prototype"],
       skills: ["Mission design", "Propulsion"], links: []
-    },
-    {
-      id: "idea-greener-aviation",
-      icon: "leaf",
-      title: "Greener Aviation",
-      tagline: "Wing optimization, electric aircraft, emissions and airport noise",
-      status: "idea", categories: ["Aviation", "Research"], started: "", featured: false, role: "",
-      summary: "Builds on the winglets paper and the Flight Deck Suite: optimize wing shapes, sketch an electric aircraft, calculate the emissions of every logged flight and map airport noise.",
-      highlights: ["Aircraft wing optimizer", "Electric aircraft concept", "Aircraft emissions calculator", "Airport noise mapping"],
-      skills: ["Aerodynamics", "Data analysis"], links: []
     },
     {
       id: "idea-drone-systems",
@@ -479,7 +463,7 @@ window.PORTFOLIO = {
   destination: { fix: "UNIV", what: "Study aerospace engineering at university, and work toward a career in Canada's space industry." },
 
   /* Rotating line in the hero. */
-  roles: ["Founder of Syme Skyworks", "Certified drone pilot", "Designer of 17 apps and tools", "Aerospace explainer", "Student air traffic controller", "Rocket builder"],
+  roles: ["Founder of Syme Skyworks", "Certified drone pilot", "Designer of 18 apps and tools", "Aerospace explainer", "Student air traffic controller", "Rocket builder"],
 
   /* Experience, certifications and strengths (from Malcolm's resume, Nov 2026).
      Public site: no town, school, grade, club or employer names. */
@@ -492,7 +476,7 @@ window.PORTFOLIO = {
     { role: "Software designer and developer", org: "Independent projects, built with Claude", when: "2026 – present", id: "flight-deck-suite", points: [
       "Designed and tested the Flight Deck Suite: seven connected apps for flight simulation, with a public release, website and downloads",
       "Built Hot Mic, a free on-device dictation app for Windows, now in public testing",
-      "Built NASA and ESA Data Projects: nine live tools fed by automatic data updates" ] },
+      "Built NASA and ESA Data Projects: ten live tools fed by automatic data updates" ] },
     { role: "Creator and writer", org: "Simply Aerospace", when: "2026 – present", id: "simply-aerospace", points: [
       "24 myth-busting aerospace explainers at three levels, a companion website and interactive missions for kids" ] },
     { role: "Assistant ski coach", org: "Youth cross-country ski program", when: "Nov 2025 – present", points: [
@@ -525,31 +509,55 @@ window.PORTFOLIO = {
   ],
   strengths: ["Teamwork and collaboration", "Clear communication", "Calm under pressure", "Attention to detail", "Time management", "Dependable work ethic", "Organization", "Technical aptitude", "Goal-oriented", "Positive attitude", "Multitasking", "Critical thinking"],
 
-  /* Idea Lab: the 30 ideas written down on Nov 15, 2026, in their seven groups. live: true once a group has shipped. */
+  /* Idea Lab: the 30 ideas written down on Nov 15, 2026, in their seven groups. live: true once a group has shipped.
+     A live group's url is relative to the ideas page, or a full address for another site. */
   ideaLab: [
     { title: "Orbit & Space Watch", live: true, where: "NASA and ESA Data Projects", patchOf: "nasa-data", url: "https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/space-watch/",
       ideas: ["Satellite debris tracker", "Satellite collision simulator", "Space junk cleanup", "Space weather dashboard", "Exoplanet detection tool", "Planetary mapping tool", "Asteroid mining feasibility"] },
-    { title: "Rocketry Lab", id: "idea-rocketry-lab", ideas: ["Model rocket design", "Rocket fuel comparison", "Reusable rocket study", "Rocket landing simulator"] },
+    { title: "Rocketry Lab", live: true, where: "MS Papers / Research", patchOf: "ms-papers", url: "../studies/", ideas: ["Model rocket design", "Rocket fuel comparison", "Reusable rocket study", "Rocket landing simulator"] },
+    { title: "Greener Aviation", live: true, where: "MS Papers / Research", patchOf: "ms-papers", url: "../studies/paper/?paper=greener-aviation", ideas: ["Aircraft wing optimizer", "Electric aircraft concept", "Aircraft emissions calculator", "Airport noise mapping"] },
     { title: "Off-World Base", id: "idea-off-world-base", ideas: ["Mars habitat prototype", "Moon base blueprint", "Mars rover prototype", "Lunar farming system", "Space radiation shielding"] },
     { title: "Living in Space", id: "idea-living-in-space", ideas: ["Zero gravity experiment", "Microgravity plant growth", "Space food experiment", "Astronaut health monitor", "Spacesuit redesign"] },
     { title: "Small Spacecraft Mission", id: "idea-small-spacecraft", ideas: ["CubeSat mission design", "Solar sail prototype"] },
-    { title: "Greener Aviation", id: "idea-greener-aviation", ideas: ["Aircraft wing optimizer", "Electric aircraft concept", "Aircraft emissions calculator", "Airport noise mapping"] },
     { title: "Drone Systems", id: "idea-drone-systems", ideas: ["Drone delivery system", "Drone swarm simulation", "Autonomous landing system"] }
+  ],
+
+  /* Idea Lab, part two: eleven more ideas written down on Dec 4, 2026, in three groups. note: where an idea stands. */
+  ideasMore: [
+    { title: "Flight sim and air traffic control", ideas: [
+      { t: "ATC readback trainer: practise VATSIM phraseology by voice, using Hot Mic's speech engine" },
+      { t: "Pre-flight briefing board: METAR, TAF and NOTAMs for Alberta airports in the Flight Deck Suite" },
+      { t: "Landing analysis from my Logbook data" } ] },
+    { title: "Build and test", ideas: [
+      { t: "Weather-satellite receiver", note: "Under way: the NEDAP Ground Station" },
+      { t: "Alpha II flight computer: an altimeter and data logger" },
+      { t: "High-altitude balloon mission, under Transport Canada's rules" },
+      { t: "Desktop wind tunnel: 3D-printed, with smoke, to test winglet models" },
+      { t: "Clinostat: plants grown in simulated weightlessness, for Living in Space" } ] },
+    { title: "Research papers", ideas: [
+      { t: "Mountain waves and turbulence over the Rockies", note: "Next" },
+      { t: "ATC separation standards" },
+      { t: "Aircraft icing, or bird strikes" } ] }
   ],
 
   /* "On the workbench": what is being worked on right now. state: "Building" | "Testing" | "Writing" | "Refining" | "In review" */
   bench: [
-    { id: "nasa-data", state: "Refining", text: "Site search, keyboard shortcuts and reload buttons added across every tool" },
-    { id: "flight-deck-suite", state: "Ready", text: "Logbook 4.12 (full-screen route maps) and Ramp 0.3.3 are built and tested, waiting to be published" },
+    { id: "nasa-data", state: "Planning", text: "The NEDAP Ground Station: a dish and antennas of my own, to receive weather satellites and the ISS for the site" },
+    { id: "ms-papers", state: "In review", text: "Living in Space, the seventh paper: fact-checked against its sources, with publication next" },
     { id: "flight-deck-suite", state: "Testing", text: "Vantage: tests before its first public release through Flight Deck Manager" },
     { id: "hot-mic", state: "Testing", text: "Public testing: fixing what testers report" },
     { id: "airport-scenery", state: "In review", text: "Springbank (CYBW): the airport layout, with the first buildings modelled" },
-    { id: "winglets", state: "Writing", text: "The research paper, and a 3D-printed wingtip display model" },
+    { id: "winglets", state: "Building", text: "The 3D-printed wingtip display model, to go with the published paper" },
     { id: "project-alpha", state: "Designed", text: "Alpha I: design reviewed and the build manual written; a drop test of the main parachute comes before the first flight" }
   ],
 
   /* "What's new". Newest first. Flight Deck Suite releases are also read live from its catalog. */
   news: [
+    { date: "2026-12-04", project: "NASA and ESA Data Projects", text: "The NEDAP Ground Station is under way: a receiving station of my own for weather satellites and the ISS, with its own patch", url: "patches/" },
+    { date: "2026-12-04", project: "NASA and ESA Data Projects", text: "The solar system map: the planets, every near-Earth asteroid and comet, and the active spacecraft on one map", url: "https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/map/" },
+    { date: "2026-12-04", project: "Portfolio", text: "Eleven more ideas in the Idea Lab, from an ATC readback trainer to a desktop wind tunnel", url: "ideas/" },
+    { date: "2026-12-03", project: "MS Papers / Research", text: "The Rocketry Lab series published: four papers on model rocket design, propellants, reusable rockets and landing simulation", url: "studies/" },
+    { date: "2026-12-02", project: "NASA and ESA Data Projects", text: "Learn: five short lessons with real data and a quiz each, a glossary, Compare worlds and a timeline of missions", url: "https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/learn/" },
     { date: "2026-12-02", project: "MS Papers / Research", text: "Greener Aviation published, and Studies is now an index of papers with search, a page for each paper and PDF downloads", url: "studies/" },
     { date: "2026-12-01", project: "Winglets Research Paper", text: "Revision 2 of the winglets paper: fact-checked against all fifteen sources, now read straight from the papers archive", url: "studies/paper/?paper=winglets-induced-drag" },
     { date: "2026-12-01", project: "MS Papers / Research", text: "A new project: a home for formal research papers, with its own mission patch", url: "patches/" },
@@ -577,12 +585,15 @@ window.PORTFOLIO = {
   ],
 
   /* Patches of builds inside a project, shown in the patch gallery after their project.
-     official: the project's repo has adopted the patch (Alpha I and Alpha II: Project-Alpha, brand/, Nov 19, 2026). */
+     official: the project's repo has adopted the patch (Alpha I and Alpha II: Project-Alpha, brand/, Nov 19, 2026).
+     NGS: drawn here Dec 4, 2026 for the NEDAP Ground Station; set official once NEDAP-NGS-Data adopts it. */
   buildPatches: [
     { after: "project-alpha", official: true, id: "alpha-i", title: "Alpha I", tagline: "Project Alpha's current build: a 3-inch rocket on an I-class motor", status: "current",
       patchImage: "brand/patches/alpha-i-patch.svg", markImage: "brand/patches/alpha-i-mark.svg", thumbImage: "brand/patches/thumb/alpha-i-232.png", link: "alpha/", linkText: "Open the build log" },
     { after: "project-alpha", official: true, id: "alpha-ii", title: "Alpha II", tagline: "Project Alpha's next build, an early concept: 4-inch, K-class motor", status: "idea",
-      patchImage: "brand/patches/alpha-ii-patch.svg", markImage: "brand/patches/alpha-ii-mark.svg", thumbImage: "brand/patches/thumb/alpha-ii-232.png", link: "alpha/", linkText: "Open the build log" }
+      patchImage: "brand/patches/alpha-ii-patch.svg", markImage: "brand/patches/alpha-ii-mark.svg", thumbImage: "brand/patches/thumb/alpha-ii-232.png", link: "alpha/", linkText: "Open the build log" },
+    { after: "nasa-data", official: false, id: "ngs", title: "NEDAP Ground Station", tagline: "A receiving station of my own for weather satellites and the ISS, part of NASA and ESA Data Projects", status: "current",
+      patchImage: "brand/patches/ngs-patch.svg", markImage: "brand/patches/ngs-mark.svg", thumbImage: "brand/patches/thumb/ngs-232.png", link: "#p/nasa-data", linkText: "Open NASA and ESA Data Projects" }
   ],
 
   /* Live data read from Malcolm's own public sites (same website, so no keys are needed). */

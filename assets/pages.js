@@ -60,7 +60,12 @@
       return '<article class="ig reveal' + (g.live ? " shipped" : "") + '" style="--d:' + i * 50 + 'ms"><div class="ig-head">' + (p ? window.Patch(p, 64) : "") +
         '<div><span class="ig-state">' + (g.live ? "<i></i>Live" + (g.where ? " in " + esc(g.where) : "") : "Idea") + "</span><h3>" + esc(g.title) + "</h3></div></div><ul>" +
         g.ideas.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" +
-        '<a class="xp-link" href="' + esc(href) + '"' + (g.live ? ' target="_blank" rel="noopener"' : "") + ">" + (g.live ? "See it live" : "Open the idea") + ARROW + "</a></article>";
+        '<a class="xp-link" href="' + esc(href) + '"' + (/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : "") + ">" + (g.live ? "See it live" : "Open the idea") + ARROW + "</a></article>";
+    }).join("");
+    var more = $("#idea-more");
+    if (more && D.ideasMore) more.innerHTML = D.ideasMore.map(function (g, i) {
+      return '<article class="ig reveal" style="--d:' + i * 50 + 'ms"><div class="ig-head"><div><span class="ig-state"><i></i>Idea</span><h3>' + esc(g.title) + "</h3></div></div><ul>" +
+        g.ideas.map(function (x) { return "<li>" + esc(x.t) + (x.note ? ' <span class="ig-note">' + esc(x.note) + "</span>" : "") + "</li>"; }).join("") + "</ul></article>";
     }).join("");
   }
 

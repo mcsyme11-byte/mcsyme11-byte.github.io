@@ -19,7 +19,7 @@ CARDS = [
     ("hot-mic", "hot-mic-patch-1024.png", "Case study · Software · Accessibility",
      "Hot Mic", "Free, private voice dictation for Windows. Press F9, speak, and clean text appears."),
     ("nasa-esa-data-projects", "nedap-patch-1024.png", "Case study · Space · Data",
-     "NASA and ESA Data Projects", "Nine live tools built on real data from NASA and the European Space Agency."),
+     "NASA and ESA Data Projects", "Ten live tools built on real data from NASA and the European Space Agency."),
     ("simply-aerospace", "simply-aerospace-patch-1024.png", "Case study · Education · Aerospace",
      "Simply Aerospace", "Aerospace explained at three levels, from no math to real equations."),
     ("syme-skyworks", "syme-skyworks-patch.png", "Case study · Business · Drones",

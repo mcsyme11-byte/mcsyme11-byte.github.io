@@ -22,6 +22,7 @@ The inner ring's colour shows the status when the patch was made: green for curr
 | Alpha II (Project Alpha's next build, a concept) | `alpha-ii-patch.svg`, `alpha-ii-patch-1024.png`, `-512`, `-256`, `-128`, `alpha-ii-mark.svg`, `alpha-ii-mark-128.png`, `-64` | Project-Alpha repo, `brand/` (as Alpha I) | patch from 64 px, mark below |
 | MS 3D Printing (the 3D-Printing-Files repo) | `ms3d-patch.svg` (lettering as outlines), `ms3d-patch-1024.png`, `-512`, `-256`, `-128`, `ms3d-mark.svg`, `ms3d-mark-128.png`, `-64`, `ms3d-mark-small.svg`, `ms3d-mark-small-32.png`, `-24`, `-16` | 3D-Printing-Files repo, `brand/` (drawn here Nov 29, 2026 and adopted there the same day, commit 9abbd4d) | the 512 px PNG from 64 px, mark below |
 | MS Papers / Research (the Research-Papers repo) | `ms-papers-patch.svg` (lettering as outlines), `ms-papers-patch-1024.png`, `-512`, `-256`, `-128`, `ms-papers-mark.svg`, `ms-papers-mark-128.png`, `-64`, `ms-papers-mark-small.svg`, `ms-papers-mark-small-32.png`, `-24`, `-16` | Research-Papers repo, `brand/` (drawn here Dec 1, 2026 and adopted there the same day) | the 512 px PNG from 64 px, mark below |
+| NEDAP Ground Station (NGS), part of NASA and ESA Data Projects | `ngs-patch.svg` (lettering as outlines), `ngs-patch-1024.png`, `-512`, `-256`, `-128`, `ngs-mark.svg`, `ngs-mark-128.png`, `-64`, `ngs-mark-small.svg`, `ngs-mark-small-32.png`, `-24`, `-16`; the drawing script `dev/build_ngs_patch.py` | drawn here Dec 4, 2026 for the NEDAP-NGS-Data repo, which becomes the master copy once it adopts them (`brand/`) | a build patch after NASA and ESA Data Projects: the patch from 64 px, mark below |
 | Winglets Research Paper | `winglets-patch.*` | here (no repo yet) | drawn |
 | VATSIM ATC Training | `vatsim-atc-patch.*` | here (no repo yet) | drawn |
 | ATC Recordings | `atc-recordings-patch.*` | here (no repo yet) | drawn |
@@ -68,3 +69,11 @@ The patch for MS Papers / Research, the home of the developer's formal research 
 - **Sizes:** the patch at 64 px and larger; the mark (no ring lettering) from about 32 to 63 px; the small mark (the page alone) from 16 to 31 px.
 - **To change it:** the Research-Papers repo is the master copy since Dec 1, 2026. A change is made there (`brand/build_papers_patch.py`), and the new files are copied here; they are never edited or redrawn here.
 - © 2026 Malcolm Syme · mcsyme11@gmail.com. MS Papers / Research and its patch are marks of Malcolm Syme.
+
+## The NEDAP Ground Station patch (Dec 4, 2026)
+
+The patch for the NEDAP Ground Station (NGS), the receiving station of NASA and ESA Data Projects, drawn as a companion to the NEDAP patch: the same rim, stitching, colours, star-and-year bottom and green inner ring, with "NEDAP · GROUND STATION" on the ring. The centre is original line art drawn for this patch (a receiving dish on its mount, with its feed, taking in radio waves), not taken from an icon set. It shows no place: no skyline, mountains, landmarks or place names. The lettering is converted to outlines from Gelasio, so the SVGs look the same on every device.
+
+- **Sizes:** the patch at 64 px and larger; the mark (no ring lettering) from about 32 to 63 px; the small mark (the dish as a solid shape, with its feed and one wave) from 16 to 31 px.
+- **To change them:** run `python3 dev/build_ngs_patch.py <path to Gelasio[wght].ttf> <output folder>`. Once the NEDAP-NGS-Data repository adopts the files and the script in its `brand/`, that copy is the master: changes are made there and copied here, and the script here is removed.
+- © 2026 Malcolm Syme · mcsyme11@gmail.com. NEDAP, NGS and their patches are marks of Malcolm Syme. Never "NASA" or "ESA" in the logo.
