@@ -586,13 +586,13 @@ window.PORTFOLIO = {
 
   /* Patches of builds inside a project, shown in the patch gallery after their project.
      official: the project's repo has adopted the patch (Alpha I and Alpha II: Project-Alpha, brand/, Nov 19, 2026).
-     NGS: drawn here Dec 4, 2026 for the NEDAP Ground Station; set official once NEDAP-NGS-Data adopts it. */
+     NGS: drawn here Dec 4, 2026 and adopted by NEDAP-NGS-Data (brand/) the same day. */
   buildPatches: [
     { after: "project-alpha", official: true, id: "alpha-i", title: "Alpha I", tagline: "Project Alpha's current build: a 3-inch rocket on an I-class motor", status: "current",
       patchImage: "brand/patches/alpha-i-patch.svg", markImage: "brand/patches/alpha-i-mark.svg", thumbImage: "brand/patches/thumb/alpha-i-232.png", link: "alpha/", linkText: "Open the build log" },
     { after: "project-alpha", official: true, id: "alpha-ii", title: "Alpha II", tagline: "Project Alpha's next build, an early concept: 4-inch, K-class motor", status: "idea",
       patchImage: "brand/patches/alpha-ii-patch.svg", markImage: "brand/patches/alpha-ii-mark.svg", thumbImage: "brand/patches/thumb/alpha-ii-232.png", link: "alpha/", linkText: "Open the build log" },
-    { after: "nasa-data", official: false, id: "ngs", title: "NEDAP Ground Station", tagline: "A receiving station of my own for weather satellites and the ISS, part of NASA and ESA Data Projects", status: "current",
+    { after: "nasa-data", official: true, id: "ngs", title: "NEDAP Ground Station", tagline: "A receiving station of my own for weather satellites and the ISS, part of NASA and ESA Data Projects", status: "current",
       patchImage: "brand/patches/ngs-patch.svg", markImage: "brand/patches/ngs-mark.svg", thumbImage: "brand/patches/thumb/ngs-232.png", link: "#p/nasa-data", linkText: "Open NASA and ESA Data Projects" }
   ],
 
