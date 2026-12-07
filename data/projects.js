@@ -8,7 +8,7 @@
  *   started:    shown on the card and used for the timeline (keep it short, e.g. "Oct 2026")
  */
 window.PORTFOLIO = {
-  updated: "December 4, 2026",
+  updated: "December 6, 2026",
 
   /* The four numbers at the top of the page. "auto" counts from the project list below. */
   stats: [
@@ -192,6 +192,31 @@ window.PORTFOLIO = {
       ],
       skills: ["Research", "Aeronautical charts", "Blender", "3D modelling", "Python", "Attention to detail"],
       links: [{ label: "Project page", url: "https://mcsyme11-byte.github.io/airport-scenery/" }]
+    },
+    {
+      id: "glareshield",
+      thumbImage: "brand/patches/thumb/glareshield-232.png",
+      patchImage: "brand/patches/glareshield-patch-outlined.svg",
+      markImage: "brand/patches/glareshield-mark-simplified.svg",
+      icon: "plane",
+      title: "Glareshield",
+      tagline: "My own software for Airbus cockpit panels in Microsoft Flight Simulator 2024",
+      status: "current",
+      categories: ["Aviation", "Software"],
+      started: "Dec 2026",
+      featured: false,
+      role: "Developer",
+      summary:
+        "Panel software I am building from scratch for my Airbus cockpit hardware: the autopilot panel, the display controls, the radio panel, the flight computer keypad and the overhead. On my own setup it takes the place of the software the panels came with, and it is built to stay solid from one flight to the next with no restarts. The name is the cockpit's glareshield, the ledge under the windscreen where the autopilot panel sits. It is an independent, personal project, not made or endorsed by the hardware's maker. Started in December 2026: the setup, the safety checks and a read-only probe of the panels are built, and nothing is installed yet.",
+      highlights: [
+        "Safety first: it never touches the simulator's files, never writes firmware, and keeps the original software as a fallback with a one-click way back",
+        "Built to run flight after flight with no restarts",
+        "Every panel input decoded from the maker's published protocol documents",
+        "Built so far: the setup, the safety checks and a read-only probe of the panels",
+        "Its own mission patch, with original line art"
+      ],
+      skills: ["C#", ".NET", "USB devices", "Flight simulation", "Safety engineering"],
+      links: []
     },
     {
       id: "project-alpha",
@@ -458,7 +483,8 @@ window.PORTFOLIO = {
     { fix: "ORBIT", when: "Nov 17, 2026", what: "Orbit & Space Watch went live: four new space tools, from idea to published" },
     { fix: "PATCH", when: "Nov 17, 2026", what: "Six projects adopted their mission patches as official logos" },
     { fix: "ALPH1", when: "Nov 18, 2026", what: "Alpha I reviewed against certification data and redesigned to a budget" },
-    { fix: "PRINT", when: "Nov 29, 2026", what: "Opened MS 3D Printing, an archive of print-ready designs" }
+    { fix: "PRINT", when: "Nov 29, 2026", what: "Opened MS 3D Printing, an archive of print-ready designs" },
+    { fix: "GLARE", when: "Dec 6, 2026", what: "Started Glareshield, my own software for Airbus cockpit panels" }
   ],
   destination: { fix: "UNIV", what: "Study aerospace engineering at university, and work toward a career in Canada's space industry." },
 
@@ -546,6 +572,7 @@ window.PORTFOLIO = {
     { id: "ms-papers", state: "In review", text: "Living in Space, the seventh paper: fact-checked against its sources, with publication next" },
     { id: "flight-deck-suite", state: "Testing", text: "Vantage: tests before its first public release through Flight Deck Manager" },
     { id: "hot-mic", state: "Testing", text: "Public testing: fixing what testers report" },
+    { id: "glareshield", state: "Building", text: "A read-only probe of the cockpit panels: its first run on the real hardware comes next" },
     { id: "airport-scenery", state: "In review", text: "Springbank (CYBW): the airport layout, with the first buildings modelled" },
     { id: "winglets", state: "Building", text: "The 3D-printed wingtip display model, to go with the published paper" },
     { id: "project-alpha", state: "Designed", text: "Alpha I: design reviewed and the build manual written; a drop test of the main parachute comes before the first flight" }
@@ -553,6 +580,7 @@ window.PORTFOLIO = {
 
   /* "What's new". Newest first. Flight Deck Suite releases are also read live from its catalog. */
   news: [
+    { date: "2026-12-06", project: "Glareshield", text: "A new project: my own panel software for Airbus cockpit hardware in Microsoft Flight Simulator 2024, with its own mission patch", url: "#p/glareshield" },
     { date: "2026-12-04", project: "NASA and ESA Data Projects", text: "The NEDAP Ground Station is under way: a receiving station of my own for weather satellites and the ISS, with its own patch", url: "patches/" },
     { date: "2026-12-04", project: "NASA and ESA Data Projects", text: "The solar system map: the planets, every near-Earth asteroid and comet, and the active spacecraft on one map", url: "https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/map/" },
     { date: "2026-12-04", project: "Portfolio", text: "Eleven more ideas in the Idea Lab, from an ATC readback trainer to a desktop wind tunnel", url: "ideas/" },

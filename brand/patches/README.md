@@ -25,6 +25,7 @@ The inner ring's colour shows the status when the patch was made: green for curr
 | NEDAP Ground Station (NGS), part of NASA and ESA Data Projects | `ngs-patch.svg` (lettering as outlines), `ngs-patch-1024.png`, `-512`, `-256`, `-128`, `ngs-mark.svg`, `ngs-mark-128.png`, `-64`, `ngs-mark-small.svg`, `ngs-mark-small-32.png`, `-24`, `-16` | NEDAP-NGS-Data repo, `brand/` (drawn here Dec 4, 2026 and adopted there the same day, commit 73d1876) | a build patch after NASA and ESA Data Projects: the patch from 64 px, mark below |
 | Winglets Research Paper | `winglets-patch.*` | here (no repo yet) | drawn |
 | VATSIM ATC Training | `vatsim-atc-patch.*` | here (no repo yet) | drawn |
+| Glareshield | `glareshield-patch-outlined.svg` (lettering as outlines; `glareshield-patch.svg` has live text, for reference), `glareshield-patch-1024.png`, `-512`, `-256`, `-128`, `glareshield-mark-simplified.svg` with `-64`, `-48`, `-32` PNGs, `glareshield-mark-tiny.svg` with `-24`, `-20`, `-16` PNGs | here (drawn Dec 6, 2026, centre chosen by the developer the same day), until the Glareshield repo (private) copies it into its `brand/` | the outlined SVG from 64 px, the simplified mark below |
 | ATC Recordings | `atc-recordings-patch.*` | here (no repo yet) | drawn |
 | A320 Landing Study | `a320-study-patch.*` | here (no repo yet) | drawn |
 | Ideas: Rocketry Lab, Orbit & Space Watch, Off-World Base, Living in Space, Small Spacecraft Mission, Greener Aviation, Drone Systems | `idea-*-patch.*` | here, until each idea becomes a project | drawn |
@@ -77,3 +78,11 @@ The patch for the NEDAP Ground Station (NGS), the receiving station of NASA and 
 - **Sizes:** the patch at 64 px and larger; the mark (no ring lettering) from about 32 to 63 px; the small mark (the dish as a solid shape, with its feed and one wave) from 16 to 31 px.
 - **To change them:** the NEDAP-NGS-Data repository is the master copy since Dec 4, 2026 (`brand/`, with the drawing script `build_ngs_patch.py` and the size guide). A change is made there, and the new files are copied here; they are never edited or redrawn here.
 - © 2026 Malcolm Syme · mcsyme11@gmail.com. NEDAP, NGS and their patches are marks of Malcolm Syme. Never "NASA" or "ESA" in the logo.
+
+## The Glareshield patch (Dec 6, 2026)
+
+The patch for Glareshield, the developer's own panel software for his Airbus cockpit hardware in Microsoft Flight Simulator 2024 (a private repository, never linked). It follows Hot Mic's set of files: the full patch, a simplified mark and a tiny mark. Three centres were shown as mock-ups and the developer chose the autopilot knob: a knurled knob with a brass pointer, the scale it turns against and a lit window showing 250. The centre is original line art; it is not copied from any maker's panel, and the patch carries no maker's name or logo.
+
+- **Sizes:** the patch at 64 px and larger; A, the simplified mark (no text, no dashed ring) from 32 to 63 px; B, the tiny mark (a thick ring, the knob and its pointer) under 32 px.
+- **To change it:** `python3 dev/make_glareshield_patch.py --font <Gelasio regular> --flat brand/patches` draws every SVG and PNG. Once the Glareshield repository has the files in its `brand/` (with the script as `brand/make.py`), that repository is the master copy, the script here is removed, and changes are copied from there.
+- © 2026 Malcolm Syme · mcsyme11@gmail.com. Glareshield and the Glareshield patch are trademarks of Malcolm Syme.

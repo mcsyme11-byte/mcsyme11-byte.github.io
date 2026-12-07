@@ -34,7 +34,7 @@ PATCHES = [("flight-deck-suite", "flight-deck-suite", "Flight Deck Suite"), ("ho
            ("nasa-data", "nasa-data", "NASA and ESA Data Projects"), ("simply-aerospace", "simply-aerospace", "Simply Aerospace"),
            ("airport-scenery", "airport-scenery", "Airport Scenery"), ("syme-skyworks", "syme-skyworks", "Syme Skyworks"),
            ("project-alpha", "project-alpha", "Project Alpha"), ("ms3d", "ms3d", "MS 3D Printing"),
-           ("ms-papers", "ms-papers", "MS Papers / Research")]
+           ("ms-papers", "ms-papers", "MS Papers / Research"), ("glareshield", "glareshield", "Glareshield")]
 
 COLUMNS = [("Start here", ["home", "about", "experience", "admissions"]),
            ("The work", ["#projects", "studies", "alpha", "prints", "flights"]),
