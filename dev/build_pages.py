@@ -14,7 +14,7 @@ import pages_extra as X
 import shared as S
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-V = "20261207a"
+V = "20261208a"
 
 NAV = [("../", "Home", "home"), ("../about/", "About", "about"), ("../experience/", "Experience", "experience"),
        ("../studies/", "Studies", "studies"), ("../alpha/", "Project Alpha", "alpha"), ("../flights/", "Flight log", "flights")]
@@ -97,7 +97,7 @@ ABOUT = hero("About", "I build things that fly, and things that explain flight."
         <div class="prose">
           <p class="reveal big">I've been earning my own money since 2019, starting with snow, yards and construction help for neighbours. In 2023 that turned into <a href="../#p/syme-skyworks">Syme Skyworks</a>, my own company for IT support, snow shoveling, drone services and construction support, where I fly inspections and surveys, run the jobs and send the invoices.</p>
           <p class="reveal">In 2026 I started building software. In a few months that became the <a href="../#p/flight-deck-suite">Flight Deck Suite</a> (seven connected apps for flight simulation, with a public release), <a href="../#p/hot-mic">Hot Mic</a> (private voice dictation that runs entirely on your own computer) and <a href="../#p/nasa-data">NASA and ESA Data Projects</a> (ten live tools built on real space data). Along the way I launched <a href="../#p/simply-aerospace">Simply Aerospace</a>, where I explain aerospace at three levels, from no math to real equations.</p>
-          <p class="reveal">I build with AI, and I think that's worth being clear about: Claude writes most of the code, and my job is everything around it. I decide what's worth building, write the briefs, approve the mock-ups, test on real flights, and say no when something isn't good enough to ship.</p>
+          <p class="reveal">Every project here starts and ends with me. I choose what's worth building, write the plans, decide how it should look and work, approve the mock-ups, test on real flights, and say no when something isn't good enough to ship. The code is written with Claude, an AI coding assistant, working to those plans, and I'm open about that.</p>
         </div>
       </div>
     </section>
@@ -136,7 +136,7 @@ ABOUT = hero("About", "I build things that fly, and things that explain flight."
         <div class="gear">
           <div class="gear-card reveal"><h3>Simulator cockpit</h3><ul><li>Side stick, throttle quadrant and rudder pedals <em>Thrustmaster</em></li><li>Autopilot panel (FCU), MCDU and overhead panel <em>WinWing</em></li><li>Microsoft Flight Simulator 2024, flown on VATSIM</li></ul></div>
           <div class="gear-card reveal"><h3>In the air</h3><ul><li>DJI Air 3S <em>inspections, surveys, 4K video</em></li><li>Transport Canada drone pilot certificate <em>Basic Operations</em></li><li>Project Alpha <em>3-inch rocket, designed and simulated</em></li></ul></div>
-          <div class="gear-card reveal"><h3>Workshop</h3><ul><li>Claude <em>building, studying, reviewing</em></li><li>GitHub <em>every project, with automatic checks</em></li><li>Blender, CAD and 3D printing <em>scenery and models</em></li></ul></div>
+          <div class="gear-card reveal"><h3>Workshop</h3><ul><li>Claude <em>AI coding assistant, research, reviews</em></li><li>GitHub <em>every project, with automatic checks</em></li><li>Blender, CAD and 3D printing <em>scenery and models</em></li></ul></div>
         </div>
       </div>
     </section>

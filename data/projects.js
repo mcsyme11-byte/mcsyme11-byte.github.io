@@ -33,7 +33,7 @@ window.PORTFOLIO = {
       categories: ["Aviation", "Software"],
       started: "Fall 2026",
       featured: true,
-      role: "Designer and developer (built with Claude)",
+      role: "Designer and developer",
       summary:
         "A family of connected utilities, publicly released on November 10, 2026, that make flying online in Microsoft Flight Simulator 2024 more realistic and easier to manage: a phone app for the cockpit radio, an automatic logbook with accurate landing rates, landing replays, parked airliners at real gates, a cameras-and-sound app, an add-on finder, and Flight Deck Manager, which installs and updates them all.",
       parts: [
@@ -74,7 +74,7 @@ window.PORTFOLIO = {
       categories: ["Software"],
       started: "Oct 2026",
       featured: true,
-      role: "Designer and developer (built with Claude)",
+      role: "Designer and developer",
       summary:
         "A free desktop app that types what you say into any program. Speech recognition runs entirely on the computer using NVIDIA's Parakeet model, then a small local AI model removes filler words and self-corrections. It is designed first for people with low vision.",
       highlights: [
@@ -136,7 +136,7 @@ window.PORTFOLIO = {
       categories: ["Space", "Software"],
       started: "Nov 2026",
       featured: true,
-      role: "Designer and developer (built with Claude)",
+      role: "Designer and developer",
       summary:
         "A website (short name NEDAP) that turns NASA's and ESA's public data into pages anyone can explore: near-Earth asteroids, the weather on Mars, the Earth from orbit, the satellites and junk circling the Earth, the Sun's storms, planets around other stars, and maps of the Moon and Mars. Ten projects and tools are live, each fed by automatic data updates. Next is a ground station of my own, so the site can show signals from weather satellites and the ISS received first-hand.",
       parts: [
@@ -494,7 +494,7 @@ window.PORTFOLIO = {
       "Drone services: aerial inspections and surveys, 4K photo and video, construction progress monitoring",
       "Construction and labour: log stripping, yurt builds, foundation work, site labour and material runs",
       "Hire, schedule and supervise a part-time worker; prepare client invoices and track payments" ] },
-    { role: "Software designer and developer", org: "Independent projects, built with Claude", when: "2026 – present", id: "flight-deck-suite", points: [
+    { role: "Software designer and developer", org: "Independent projects", when: "2026 – present", id: "flight-deck-suite", points: [
       "Designed and tested the Flight Deck Suite: seven connected apps for flight simulation, with a public release, website and downloads",
       "Built Hot Mic, a free on-device dictation app for Windows, now in public testing",
       "Built NASA and ESA Data Projects: ten live tools fed by automatic data updates" ] },

@@ -501,7 +501,7 @@ ADMISSIONS = hero("For admissions", "Malcolm Syme, in sixty seconds.",
       <div class="wrap narrow">
         <div class="shead reveal"><h2>How I work</h2><span class="aside">And how I use AI</span></div>
         <div class="prose">
-          <p class="reveal big">I build with AI, and I say so. Claude writes most of the code. My part is deciding what is worth building, writing the plan, judging the design, testing on real flights, and refusing to ship what isn't good enough.</p>
+          <p class="reveal big">My part is everything that decides whether a project is good: choosing what is worth building, writing the plan, deciding how it should look and work, testing it on real flights, and refusing to ship what isn't ready. The code is written with Claude, an AI coding assistant, working to those plans, and I say so openly.</p>
           <p class="reveal">It has taught me a lot about how engineering is really done: requirements, testing, release discipline, honest documentation, and what to do when something breaks.</p>
         </div>
         <div class="goal reveal">

@@ -32,3 +32,7 @@ This is Malcolm Syme's public portfolio website (https://mcsyme11-byte.github.io
 - **Look:** follow the shared "old money" design (navy, brass and cream, serif type), kept modern; it must work on phones, tablets and PCs. Big visual changes start as a proposal Malcolm approves.
 - When Malcolm asks a question, answer it only; change nothing until he says go.
 - Before calling a change done, look at it at desktop and phone widths and check the browser console for errors.
+
+## Credit wording (decided Dec 8, 2026)
+
+The developer is credited with the idea, design, direction and testing of the work. AI assistance is stated once, plainly, where the project is credited (README, About page, Project Record): "the code is written with Claude, an AI coding assistant". Never "built with Claude" or "prepared with Claude", and no repeated AI credits elsewhere.

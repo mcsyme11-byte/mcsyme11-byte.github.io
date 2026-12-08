@@ -109,7 +109,7 @@
     heat.innerHTML = '<div class="heat-grid"><div class="heat-days"><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span>Sun</span></div>' +
       '<div><div class="heat-months">' + labels + '</div><div class="heat-cols">' + cols + "</div></div></div>" +
       '<div class="heat-side"><b>' + A.total.toLocaleString("en-CA") + '</b><span>changes saved across ' + A.repos + " repositories since May 2026</span>" +
-      "<small>" + sum.toLocaleString("en-CA") + " of them on " + active + " days since late September. Automatic updates are not counted. Most were made with Claude, to my plan.</small>" +
+      "<small>" + sum.toLocaleString("en-CA") + " of them on " + active + " days since late September. Automatic updates are not counted. Most were made with an AI coding assistant, to my plan.</small>" +
       '<div class="heat-key"><span>Less</span><i class="hx l0"></i><i class="hx l1"></i><i class="hx l2"></i><i class="hx l3"></i><i class="hx l4"></i><span>More</span></div></div>';
   }
 })();

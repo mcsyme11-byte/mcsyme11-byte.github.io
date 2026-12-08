@@ -7,7 +7,7 @@ import shared as S
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "case"
 OUT.mkdir(exist_ok=True)
-V = "20261207a"
+V = "20261208a"
 e = html.escape
 
 PLANE = "M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"
@@ -18,7 +18,7 @@ CASES = [
     slug="flight-deck-suite", icon=PLANE, logo="flight-deck-suite-patch.svg", eyebrow="Case study · Software · Aviation",
     title="Flight Deck Suite",
     lede="How a flight-sim logbook turned into seven connected apps, a public release and a set of rules for building software that touches a simulator.",
-    facts=[("Role", "Designer, tester and decision-maker. Built with Claude"), ("Timeline", "Fall 2026, first public release Nov 10, 2026"),
+    facts=[("Role", "Designer, developer and tester. Code written with an AI coding assistant, to my plans"), ("Timeline", "Fall 2026, first public release Nov 10, 2026"),
            ("Stack", "C#, Python, JavaScript, SimConnect, web apps"), ("Status", "Public, in active development")],
     stats=[("7", "apps in the suite"), ("25 → 1", "SimConnect requests after the trust fix"), ("12 h", "soak test before Vantage was trusted"), ("Nov 10", "first public release")],
     sections=[
@@ -57,7 +57,7 @@ CASES = [
     slug="hot-mic", icon=MIC, logo="hot-mic-patch-outlined.svg", eyebrow="Case study · Software · Accessibility",
     title="Hot Mic",
     lede="Building a free, private dictation app that's as smart as a cloud assistant, works for people with low vision, and never sends a word of audio off the computer.",
-    facts=[("Role", "Designer, tester and decision-maker. Built with Claude"), ("Timeline", "Idea Oct 25, 2026, public testing Nov 15, 2026"),
+    facts=[("Role", "Designer, developer and tester. Code written with an AI coding assistant, to my plans"), ("Timeline", "Idea Oct 25, 2026, public testing Nov 15, 2026"),
            ("Stack", "C#, .NET, on-device speech and language models"), ("Status", "Public testing (0.5.9)")],
     stats=[("0", "bytes of audio sent off the PC"), ("159", "automated tests"), ("~0.4 s", "AI warm-up, down from a 17 s first dictation"), ("137 / 176", "dictations that safely skip the AI")],
     sections=[
@@ -94,7 +94,7 @@ CASES = [
     slug="nasa-esa-data-projects", icon=PLANE, logo="nedap-patch.svg", eyebrow="Case study · Space · Data",
     title="NASA and ESA Data Projects",
     lede="How three small learning projects on NASA's open data grew into ten live tools, a second space agency and a set of data jobs that keep themselves up to date.",
-    facts=[("Role", "Designer, tester and decision-maker. Built with Claude"), ("Timeline", "Started Nov 8, 2026; Orbit & Space Watch live Nov 17, 2026"),
+    facts=[("Role", "Designer, developer and tester. Code written with an AI coding assistant, to my plans"), ("Timeline", "Started Nov 8, 2026; Orbit & Space Watch live Nov 17, 2026"),
            ("Stack", "JavaScript, Python, GitHub Actions, NASA and ESA data services"), ("Status", "Public, in active development")],
     stats=[("10", "projects and tools live"), ("43,000", "near-Earth objects on one turnable map"), ("4,843", "Mars days of Curiosity weather, cleaned"), ("60 fps", "measured on the solar system map")],
     sections=[
