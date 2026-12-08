@@ -7,7 +7,7 @@ import shared as S
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "case"
 OUT.mkdir(exist_ok=True)
-V = "20261206a"
+V = "20261207a"
 e = html.escape
 
 PLANE = "M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"
@@ -58,7 +58,7 @@ CASES = [
     title="Hot Mic",
     lede="Building a free, private dictation app that's as smart as a cloud assistant, works for people with low vision, and never sends a word of audio off the computer.",
     facts=[("Role", "Designer, tester and decision-maker. Built with Claude"), ("Timeline", "Idea Oct 25, 2026, public testing Nov 15, 2026"),
-           ("Stack", "C#, .NET, on-device speech and language models"), ("Status", "Public testing (0.5.8)")],
+           ("Stack", "C#, .NET, on-device speech and language models"), ("Status", "Public testing (0.5.9)")],
     stats=[("0", "bytes of audio sent off the PC"), ("159", "automated tests"), ("~0.4 s", "AI warm-up, down from a 17 s first dictation"), ("137 / 176", "dictations that safely skip the AI")],
     sections=[
       ("The problem", [
@@ -170,7 +170,7 @@ CASES = [
   dict(
     slug="syme-skyworks", icon=PLANE, logo="syme-skyworks-patch-512.png", eyebrow="Case study · Business · Drones",
     title="Syme Skyworks",
-    lede="How shovelling snow for neighbours turned into a drone services and construction support company with its own pilot certificate, brand and website.",
+    lede="How shovelling snow for neighbours turned into a company offering IT support, snow shovelling, drone services and construction support, with its own pilot certificate, brand and website.",
     facts=[("Role", "Founder and President"), ("Timeline", "First ideas 2020, founded 2023"),
            ("Aircraft", "DJI Air 3S"), ("Status", "Operating")],
     stats=[("2023", "founded"), ("2+ years", "of flight experience"), ("4K", "photo and video"), ("12", "aerial photos in the gallery")],
@@ -180,7 +180,8 @@ CASES = [
         "p:The name says what it does. The tagline is “Where the site meets the sky”: work on the ground, and work from the air above it.",
       ]),
       ("What the company does", [
-        "grid:In the air|Drone inspections of structures, rooftops and hard-to-reach areas.;Surveys and progress|Aerial surveys, mapping and construction progress monitoring.;Photo and video|Aerial photography and 4K video for real estate, marketing and events.;On the ground|Construction labour and site support, log stripping, yurt builds, foundation help and material runs.",
+        "p:IT support and snow shovelling are the two main services, with the drone and construction work beside them.",
+        "grid:IT support|Computers, Wi-Fi, printers, phones, security and backups for homes and small businesses: set up, fixed and explained in plain language.;Snow and yards|Driveways, walkways and steps cleared through the winter, and landscaping from spring to fall.;In the air|Drone inspections of structures, rooftops and hard-to-reach areas.;Surveys and progress|Aerial surveys, mapping and construction progress monitoring.;Photo and video|Aerial photography and 4K video for real estate, marketing and events.;On the ground|Construction labour and site support, log stripping, yurt builds, foundation help and material runs.",
         "p:I run the jobs as well as fly them: I hire, schedule and supervise a part-time worker, prepare client invoices and track payments.",
       ]),
       ("Flying it properly", [
@@ -193,7 +194,7 @@ CASES = [
       ]),
       ("The brand and the website", [
         "p:In November 2026 the company adopted a mission patch as its logo, with simpler versions for small sizes, and the website was redesigned in the same navy, brass and cream look as my other projects.",
-        "dec:One page, no frameworks|The site is a single fast page with no build step and no web fonts: services, pricing, a gallery, questions and answers, and a contact form.",
+        "dec:Plain pages, no frameworks|The site began as a single fast page. Since November 2026 it has a page for each service, with pricing, a gallery, questions and answers and a contact form, all put together from shared parts by a short script. There are still no frameworks and no web fonts.",
         "dec:Photos that load when needed|Gallery photos load lazily from small thumbnails, and a viewer opens the full picture.",
       ]),
       ("What went wrong", [

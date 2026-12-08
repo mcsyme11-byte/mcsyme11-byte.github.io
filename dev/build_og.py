@@ -23,7 +23,7 @@ CARDS = [
     ("simply-aerospace", "simply-aerospace-patch-1024.png", "Case study · Education · Aerospace",
      "Simply Aerospace", "Aerospace explained at three levels, from no math to real equations."),
     ("syme-skyworks", "syme-skyworks-patch.png", "Case study · Business · Drones",
-     "Syme Skyworks", "My own drone services and construction support company, founded in 2023."),
+     "Syme Skyworks", "My own company, founded in 2023: IT support, snow shoveling, drone services and construction support."),
     ("studies", "winglets-patch.png", "Research paper · Aerodynamics",
      "Winglets and Induced Drag", "How winglets reduce induced drag, with a wingtip model designed in CAD."),
     ("alpha", "project-alpha-patch.png", "Rocketry · Engineering",

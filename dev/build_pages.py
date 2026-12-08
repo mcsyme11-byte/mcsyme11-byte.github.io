@@ -14,7 +14,7 @@ import pages_extra as X
 import shared as S
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-V = "20261206a"
+V = "20261207a"
 
 NAV = [("../", "Home", "home"), ("../about/", "About", "about"), ("../experience/", "Experience", "experience"),
        ("../studies/", "Studies", "studies"), ("../alpha/", "Project Alpha", "alpha"), ("../flights/", "Flight log", "flights")]
@@ -95,7 +95,7 @@ ABOUT = hero("About", "I build things that fly, and things that explain flight."
       <div class="wrap narrow">
         <div class="shead reveal"><h2>The short version</h2><span class="aside">How I got here</span></div>
         <div class="prose">
-          <p class="reveal big">I've been earning my own money since 2019, starting with snow, yards and construction help for neighbours. In 2023 that turned into <a href="../#p/syme-skyworks">Syme Skyworks</a>, my own drone services and construction support company, where I fly inspections and surveys, run the jobs and send the invoices.</p>
+          <p class="reveal big">I've been earning my own money since 2019, starting with snow, yards and construction help for neighbours. In 2023 that turned into <a href="../#p/syme-skyworks">Syme Skyworks</a>, my own company for IT support, snow shoveling, drone services and construction support, where I fly inspections and surveys, run the jobs and send the invoices.</p>
           <p class="reveal">In 2026 I started building software. In a few months that became the <a href="../#p/flight-deck-suite">Flight Deck Suite</a> (seven connected apps for flight simulation, with a public release), <a href="../#p/hot-mic">Hot Mic</a> (private voice dictation that runs entirely on your own computer) and <a href="../#p/nasa-data">NASA and ESA Data Projects</a> (ten live tools built on real space data). Along the way I launched <a href="../#p/simply-aerospace">Simply Aerospace</a>, where I explain aerospace at three levels, from no math to real equations.</p>
           <p class="reveal">I build with AI, and I think that's worth being clear about: Claude writes most of the code, and my job is everything around it. I decide what's worth building, write the briefs, approve the mock-ups, test on real flights, and say no when something isn't good enough to ship.</p>
         </div>
@@ -194,8 +194,8 @@ EXPERIENCE = hero("Experience", "Experience and certifications",
       </div>
     </section>"""
 
-IDEAS = hero("Idea Lab", "Thirty ideas. Fifteen already live.",
-             "One evening in November 2026 I wrote down thirty project ideas, then grouped them into seven bigger projects. Two days later, the first seven were live, and eight more followed as research papers. In December, eleven more joined the list.") + f"""
+IDEAS = hero("Idea Lab", "Thirty ideas. Twenty already live.",
+             "One evening in November 2026 I wrote down thirty project ideas, then grouped them into seven bigger projects. Two days later, the first seven were live, and thirteen more followed as research papers. In December, eleven more joined the list.") + f"""
     <section class="section">
       <div class="wrap">
         <div class="idea-meter reveal" id="idea-meter"></div>

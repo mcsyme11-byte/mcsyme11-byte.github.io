@@ -8,7 +8,7 @@
  *   started:    shown on the card and used for the timeline (keep it short, e.g. "Oct 2026")
  */
 window.PORTFOLIO = {
-  updated: "December 6, 2026",
+  updated: "December 7, 2026",
 
   /* The four numbers at the top of the page. "auto" counts from the project list below. */
   stats: [
@@ -38,7 +38,7 @@ window.PORTFOLIO = {
         "A family of connected utilities, publicly released on November 10, 2026, that make flying online in Microsoft Flight Simulator 2024 more realistic and easier to manage: a phone app for the cockpit radio, an automatic logbook with accurate landing rates, landing replays, parked airliners at real gates, a cameras-and-sound app, an add-on finder, and Flight Deck Manager, which installs and updates them all.",
       parts: [
         { name: "Squawk", version: "6.10", text: "vPilot plugin and iPhone/iPad app: ATC messages, transponder, live map with the filed route, and flight alerts in your pocket." },
-        { name: "Logbook", version: "4.14", text: "Logs every flight automatically, with landing rate, runway, crab angle and a grade per aircraft class, plus a full logbook website with a route map coloured by how often each route was flown." },
+        { name: "Logbook", version: "4.16", text: "Logs every flight automatically, with landing rate, runway, crab angle and a grade per aircraft class, plus a full logbook website with a route map coloured by how often each route was flown." },
         { name: "Playback", version: "1.2.1", text: "A black box for every landing: replays flown by the sim, with screenshots and video clips." },
         { name: "Ramp", version: "0.3.3", text: "Parks realistic airliners on empty gates, sized to each stand and grouped by airline, while keeping the pilot's gate clear." },
         { name: "Vantage", version: "0.2.1", text: "Saved camera views, tower and fly-by cameras, and added runway rumble and touchdown sounds. Public release coming soon." },
@@ -82,7 +82,8 @@ window.PORTFOLIO = {
         "Accessibility first: sound cues, a large high-contrast indicator, read-back and full keyboard control",
         "Spoken numbers, times, dates and prices are written as digits automatically",
         "159 automated tests, automatic updates and a public download website",
-        "Public testing since version 0.5.7 (now 0.5.8), with a built-in Report a problem page"
+        "Public testing since version 0.5.7 (now 0.5.9), with a built-in Report a problem page",
+        "Version 0.5.9 redesigned Settings and made updating a single click"
       ],
       skills: ["C#", ".NET", "On-device AI", "Speech recognition", "Accessibility", "Software testing", "Release management"],
       links: [
@@ -111,7 +112,7 @@ window.PORTFOLIO = {
       highlights: [
         "24 explainers on aviation, space and propulsion",
         "Mission Control: 8 interactive missions that teach math and critical thinking to kids aged 7 to 11",
-        "Website redesigned in November 2026 (version 3.1.1): every explainer searchable and filterable by topic and level, with a myth index, quiz and glossary"
+        "Website redesigned in November 2026 (version 3.1.2): every explainer searchable and filterable by topic and level, with a myth index, quiz and glossary"
       ],
       skills: ["Science communication", "Teaching", "Video and slide design", "HTML/CSS/JavaScript", "Physics"],
       links: [
@@ -149,7 +150,7 @@ window.PORTFOLIO = {
         { name: "Learn", version: "New", text: "Five short lessons with real data and a quiz each, a glossary of every word and unit, Compare worlds and a timeline of missions." },
         { name: "Sky Finder", version: "Live", text: "A phone web app: hold the phone up to the sky to find tonight's passing asteroid." },
         { name: "Solar system map", version: "New", text: "The planets, every near-Earth asteroid and comet, and the active spacecraft of NASA, ESA and others on one map, with filters for everything on it." },
-        { name: "NEDAP Ground Station", version: "Planning", text: "A receiving station of my own: a small dish for live full-Earth pictures from a GOES weather satellite, and antennas for Meteor weather pictures, the ISS and the SatNOGS network of amateur stations, decoded by a Raspberry Pi and shown beside the agencies' data." }
+        { name: "NEDAP Ground Station", version: "Planning", text: "A receiving station of my own: a small dish for live full-Earth pictures from a GOES weather satellite, and antennas for Meteor weather pictures, the ISS and the SatNOGS network of amateur stations, decoded by a small computer and shown beside the agencies' data. Not built yet: the parts are chosen, the station's software is designed, and the program that publishes what it receives is written and tested. A meteor radar, an all-sky camera and a receiver that counts aircraft signals are planned for later." }
       ],
       highlights: [
         "Orbit & Space Watch: four new tools planned and published in November 2026, from my own list of project ideas",
@@ -207,12 +208,13 @@ window.PORTFOLIO = {
       featured: false,
       role: "Developer",
       summary:
-        "Panel software I am building from scratch for my Airbus cockpit hardware: the autopilot panel, the display controls, the radio panel, the flight computer keypad and the overhead. On my own setup it takes the place of the software the panels came with, and it is built to stay solid from one flight to the next with no restarts. The name is the cockpit's glareshield, the ledge under the windscreen where the autopilot panel sits. It is an independent, personal project, not made or endorsed by the hardware's maker. Started in December 2026: the setup, the safety checks and a read-only probe of the panels are built, and nothing is installed yet.",
+        "Panel software I am building from scratch for my Airbus cockpit hardware: the autopilot panel, the display controls, the radio panel, the flight computer keypad and the overhead. On my own setup it takes the place of the software the panels came with, and it is built to stay solid from one flight to the next with no restarts. The name is the cockpit's glareshield, the ledge under the windscreen where the autopilot panel sits. It is an independent, personal project, not made or endorsed by the hardware's maker. Started in December 2026 and built in small, tested steps: on the real hardware, all five panels have been read and lit correctly, and the first aircraft, an A320, answered one button press and one click of a knob sent through the simulator's own interface. Version 0.4.0 adds a first build that shows the aircraft on the panels; nothing is installed for everyday use yet.",
       highlights: [
         "Safety first: it never touches the simulator's files, never writes firmware, and keeps the original software as a fallback with a one-click way back",
         "Built to run flight after flight with no restarts",
         "Every panel input decoded from the maker's published protocol documents",
-        "Built so far: the setup, the safety checks and a read-only probe of the panels",
+        "Tested on the real hardware one small step at a time: all five panels read and lit, then one button press and one knob click sent to the aircraft and put back",
+        "88 automated tests",
         "Its own mission patch, with original line art"
       ],
       skills: ["C#", ".NET", "USB devices", "Flight simulation", "Safety engineering"],
@@ -262,8 +264,9 @@ window.PORTFOLIO = {
       featured: false,
       role: "Designer",
       summary:
-        "An archive of the parts I design for 3D printing. Each design keeps its editable source, its print-ready file and its print settings together, and is checked against the printer's limits before it is saved: a 256 mm build volume, walls at least 0.8 mm thick and no overhang steeper than about 45° without support. The archive opened in November 2026.",
+        "An archive of the parts I design for 3D printing. Each design keeps its editable source, its print-ready file and its print settings together, and is checked against the printer's limits before it is saved: a 256 mm build volume, walls at least 0.8 mm thick and no overhang steeper than about 45° without support. The archive opened in November 2026 and holds three designs so far, two of them printed.",
       highlights: [
+        "Three designs so far: a mini table, a tree funnel and 1:100 line-work training miniatures",
         "One folder per design: source, print file, settings and version notes",
         "Every part checked against the build volume, wall thickness and overhang limits",
         "A gallery page that reads its designs straight from the archive",
@@ -288,11 +291,11 @@ window.PORTFOLIO = {
       featured: false,
       role: "Author",
       summary:
-        "A home for my formal research papers on aviation and aerospace. Each paper answers one question from published, checkable sources, with every claim cited, every fact checked against its source before it is published, and one shared professional format. Six papers are published: Greener Aviation (MSP-001), Winglets and Induced Drag (MSP-002) and the four-paper Rocketry Lab series (MSP-003 to MSP-006), on model rocket design, propellants, reusable rockets and landing simulation. A seventh, Living in Space, has been fact-checked and is next.",
+        "A home for my formal research papers on aviation and aerospace. Each paper answers one question from published, checkable sources, with every claim cited, every fact checked against its source before it is published, and one shared professional format. Seven papers are published: Greener Aviation (MSP-001), Winglets and Induced Drag (MSP-002), the four-paper Rocketry Lab series (MSP-003 to MSP-006), on model rocket design, propellants, reusable rockets and landing simulation, and Living in Space (MSP-007), on what weightlessness does to a crew, its food, crops and spacesuits.",
       highlights: [
         "Every fact checked against its source before a paper is published",
-        "Six papers published, from Greener Aviation to the four-paper Rocketry Lab series",
-        "Next: Living in Space, on what weightlessness does to a crew, its food, crops and spacesuits",
+        "Seven papers published, from Greener Aviation to the four-paper Rocketry Lab series and Living in Space",
+        "Living in Space, the longest so far, checked against 50 sources",
         "Its own mission patch, with original line art"
       ],
       skills: ["Research", "Technical writing", "Aerodynamics", "Rocketry"],
@@ -366,7 +369,7 @@ window.PORTFOLIO = {
       markImage: "brand/patches/syme-skyworks-mark.svg",
       icon: "drone",
       title: "Syme Skyworks",
-      tagline: "My own drone services and construction support company",
+      tagline: "My own company: IT support, snow shoveling, drone services and construction support",
       caseStudy: "case/syme-skyworks.html",
       photos: [["lake-below-peaks", "Lake below the peaks"], ["golden-hour", "Golden hour"], ["first-snow", "First snow"]],
       status: "current",
@@ -375,16 +378,18 @@ window.PORTFOLIO = {
       featured: true,
       role: "Founder and President",
       summary:
-        "A small business I founded in 2023, after first developing the idea in 2020. It offers drone inspections, aerial surveys and photography alongside hands-on construction help on job sites, including yurt builds and log stripping.",
+        "A small business I founded in 2023, after first developing the idea in 2020. Its two main services are IT support for homes and small businesses (computers, Wi-Fi, printers, phones, security and backups) and snow shoveling through the winter, with landscaping in the warmer months. It also offers drone inspections, aerial surveys and photography, and hands-on construction help on job sites, including yurt builds and log stripping.",
       highlights: [
         "First ideas in 2020; founded in 2023",
-        "Website redesigned in November 2026, with the mission patch as its logo",
+        "IT support for homes and small businesses, the company's specialty",
+        "Snow shoveling in winter and landscaping from spring to fall",
         "Drone inspections, site surveys, progress monitoring and 4K aerial video with a DJI Air 3S",
         "More than 2 years of flight experience",
         "Construction labour, material runs and on-call site support",
+        "Website rebuilt in November 2026 with a page for each service and the mission patch as its logo",
         "Runs its own crew, timesheets and invoicing"
       ],
-      skills: ["Entrepreneurship", "Drone operations", "Construction", "Client communication", "Invoicing"],
+      skills: ["Entrepreneurship", "IT support", "Drone operations", "Construction", "Client communication", "Invoicing"],
       links: [
         { label: "Website", url: "https://mcsyme11-byte.github.io/SymeSkyWorks/" },
         { label: "Website repo", url: "https://github.com/mcsyme11-byte/SymeSkyWorks" }
@@ -417,16 +422,6 @@ window.PORTFOLIO = {
       summary: "One complete base design: a habitat prototype, radiation shielding, a lunar farm and a rover, using real Mars weather data.",
       highlights: ["Mars habitat prototype", "Moon base blueprint", "Mars rover prototype", "Lunar farming system", "Space radiation shielding"],
       skills: ["Systems engineering", "CAD"], links: []
-    },
-    {
-      id: "idea-living-in-space",
-      icon: "plant",
-      title: "Living in Space",
-      tagline: "Experiments on how people, plants and food cope with microgravity",
-      status: "idea", categories: ["Space", "Research"], started: "", featured: false, role: "",
-      summary: "A set of experiments and designs: zero-gravity tests, plant growth in microgravity, space food, an astronaut health monitor and a spacesuit redesign. It starts as a research paper, now written and fact-checked, with a clinostat to grow plants in simulated weightlessness as a later experiment.",
-      highlights: ["Zero gravity experiment", "Microgravity plant growth", "Space food experiment", "Astronaut health monitor", "Spacesuit redesign"],
-      skills: ["Experiment design", "Biology"], links: []
     },
     {
       id: "idea-small-spacecraft",
@@ -542,8 +537,8 @@ window.PORTFOLIO = {
       ideas: ["Satellite debris tracker", "Satellite collision simulator", "Space junk cleanup", "Space weather dashboard", "Exoplanet detection tool", "Planetary mapping tool", "Asteroid mining feasibility"] },
     { title: "Rocketry Lab", live: true, where: "MS Papers / Research", patchOf: "ms-papers", url: "../studies/", ideas: ["Model rocket design", "Rocket fuel comparison", "Reusable rocket study", "Rocket landing simulator"] },
     { title: "Greener Aviation", live: true, where: "MS Papers / Research", patchOf: "ms-papers", url: "../studies/paper/?paper=greener-aviation", ideas: ["Aircraft wing optimizer", "Electric aircraft concept", "Aircraft emissions calculator", "Airport noise mapping"] },
+    { title: "Living in Space", live: true, where: "MS Papers / Research", patchOf: "ms-papers", url: "../studies/paper/?paper=living-in-space", ideas: ["Zero gravity experiment", "Microgravity plant growth", "Space food experiment", "Astronaut health monitor", "Spacesuit redesign"] },
     { title: "Off-World Base", id: "idea-off-world-base", ideas: ["Mars habitat prototype", "Moon base blueprint", "Mars rover prototype", "Lunar farming system", "Space radiation shielding"] },
-    { title: "Living in Space", id: "idea-living-in-space", ideas: ["Zero gravity experiment", "Microgravity plant growth", "Space food experiment", "Astronaut health monitor", "Spacesuit redesign"] },
     { title: "Small Spacecraft Mission", id: "idea-small-spacecraft", ideas: ["CubeSat mission design", "Solar sail prototype"] },
     { title: "Drone Systems", id: "idea-drone-systems", ideas: ["Drone delivery system", "Drone swarm simulation", "Autonomous landing system"] }
   ],
@@ -568,11 +563,11 @@ window.PORTFOLIO = {
 
   /* "On the workbench": what is being worked on right now. state: "Building" | "Testing" | "Writing" | "Refining" | "In review" */
   bench: [
-    { id: "nasa-data", state: "Planning", text: "The NEDAP Ground Station: a dish and antennas of my own, to receive weather satellites and the ISS for the site" },
-    { id: "ms-papers", state: "In review", text: "Living in Space, the seventh paper: fact-checked against its sources, with publication next" },
+    { id: "nasa-data", state: "Planning", text: "The NEDAP Ground Station: the parts chosen, its software designed and its upload program written and tested; the station itself is not built yet" },
+    { id: "ms-papers", state: "Planning", text: "The next paper, on mountain waves and turbulence over the Rockies" },
     { id: "flight-deck-suite", state: "Testing", text: "Vantage: tests before its first public release through Flight Deck Manager" },
     { id: "hot-mic", state: "Testing", text: "Public testing: fixing what testers report" },
-    { id: "glareshield", state: "Building", text: "A read-only probe of the cockpit panels: its first run on the real hardware comes next" },
+    { id: "glareshield", state: "Building", text: "The first build that shows the aircraft on the panels: written and tested, with three short checks on the real hardware next" },
     { id: "airport-scenery", state: "In review", text: "Springbank (CYBW): the airport layout, with the first buildings modelled" },
     { id: "winglets", state: "Building", text: "The 3D-printed wingtip display model, to go with the published paper" },
     { id: "project-alpha", state: "Designed", text: "Alpha I: design reviewed and the build manual written; a drop test of the main parachute comes before the first flight" }
@@ -580,7 +575,11 @@ window.PORTFOLIO = {
 
   /* "What's new". Newest first. Flight Deck Suite releases are also read live from its catalog. */
   news: [
+    { date: "2026-12-07", project: "Glareshield", text: "Version 0.4.0: all five panels read and lit in tests on the real hardware, and a first build that shows the aircraft on the panels", url: "#p/glareshield" },
+    { date: "2026-12-07", project: "NASA and ESA Data Projects", text: "NEDAP Ground Station: the station's software designed, its upload program written and tested, and the first build guide written", url: "https://github.com/mcsyme11-byte/NEDAP-NGS-Data" },
+    { date: "2026-12-06", project: "MS 3D Printing", text: "Two new designs in the gallery: a tree funnel, and 1:100 miniatures of a lattice tower, hook ladder and platform", url: "prints/" },
     { date: "2026-12-06", project: "Glareshield", text: "A new project: my own panel software for Airbus cockpit hardware in Microsoft Flight Simulator 2024, with its own mission patch", url: "#p/glareshield" },
+    { date: "2026-12-04", project: "MS Papers / Research", text: "Living in Space published, the seventh paper: what weightlessness does to a crew, its food, crops and spacesuits", url: "studies/paper/?paper=living-in-space" },
     { date: "2026-12-04", project: "NASA and ESA Data Projects", text: "The NEDAP Ground Station is under way: a receiving station of my own for weather satellites and the ISS, with its own patch", url: "patches/" },
     { date: "2026-12-04", project: "NASA and ESA Data Projects", text: "The solar system map: the planets, every near-Earth asteroid and comet, and the active spacecraft on one map", url: "https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/map/" },
     { date: "2026-12-04", project: "Portfolio", text: "Eleven more ideas in the Idea Lab, from an ATC readback trainer to a desktop wind tunnel", url: "ideas/" },
@@ -593,6 +592,8 @@ window.PORTFOLIO = {
     { date: "2026-11-29", project: "MS 3D Printing", text: "The first design is in the gallery: a mini table, drawn automatically from its print file", url: "prints/" },
     { date: "2026-11-29", project: "MS 3D Printing", text: "A new project: an archive of 3D printing designs, with its own mission patch and gallery page", url: "prints/" },
     { date: "2026-11-25", project: "Project Alpha", text: "A smaller main parachute considered and turned down: the 50-inch stays", url: "alpha/" },
+    { date: "2026-11-23", project: "Syme Skyworks", text: "IT support, snow shoveling and landscaping added, and the website rebuilt with a page for each service", url: "https://mcsyme11-byte.github.io/SymeSkyWorks/" },
+    { date: "2026-11-20", project: "Hot Mic", text: "Hot Mic 0.5.9 released: a cleaner look, a redesigned Settings and easier updates", url: "https://mcsyme11-byte.github.io/HotMic-releases/" },
     { date: "2026-11-20", project: "Project Alpha", text: "Alpha I design review: flush fins and a 50-inch main parachute, re-checked by hand and in simulation", url: "alpha/" },
     { date: "2026-11-19", project: "Project Alpha", text: "Alpha I and Alpha II each have their own official mission patch", url: "alpha/" },
     { date: "2026-11-19", project: "NASA and ESA Data Projects", text: "Site search, keyboard shortcuts and a CHEOPS light curve of the exoplanet WASP-189 b", url: "https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/" },
