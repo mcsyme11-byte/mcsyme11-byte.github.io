@@ -89,7 +89,7 @@ The patch for Glareshield, the developer's own panel software for his Airbus coc
 
 ## Preflight (Dec 18, 2026)
 
-The Preflight patch (the developer's Windows startup launcher), approved by the developer on Dec 18, 2026, is staged in
-`brand/patches/preflight/`: the drawing script `make.py`, the patch and both small marks as SVG, the PNGs, the Windows
-icon `preflight.ico` and its own `README.md` with the size rules. The Preflight repository copies the whole folder into
-its `brand/`, which becomes the master copy; this folder is then removed. It is not shown on the site yet.
+The Preflight patch (the developer's Windows startup launcher) was drawn here and approved by the developer on
+Dec 18, 2026, and adopted the same day by the Preflight repository, whose `brand/` is the master copy (the drawing
+script `make.py`, the patch, both small marks, the PNGs, `preflight.ico` and the size rules). The staged copy that was
+here has been removed. Preflight is not shown on the site yet; when it is, its files are copied from that master copy.
