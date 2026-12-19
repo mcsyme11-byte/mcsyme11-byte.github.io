@@ -8,12 +8,12 @@
  *   started:    shown on the card and used for the timeline (keep it short, e.g. "Oct 2026")
  */
 window.PORTFOLIO = {
-  updated: "December 7, 2026",
+  updated: "December 19, 2026",
 
   /* The four numbers at the top of the page. "auto" counts from the project list below. */
   stats: [
     { label: "Projects", value: "auto:built", note: "current and past" },
-    { label: "Apps and tools", value: "18", note: "desktop, phone and web" },
+    { label: "Apps and tools", value: "22", note: "desktop, phone and web" },
     { label: "Explainers", value: "24", note: "on Simply Aerospace" },
     { label: "Ideas", value: "auto:idea", note: "waiting their turn" }
   ],
@@ -40,7 +40,7 @@ window.PORTFOLIO = {
         { name: "Squawk", version: "6.10", text: "vPilot plugin and iPhone/iPad app: ATC messages, transponder, live map with the filed route, and flight alerts in your pocket." },
         { name: "Logbook", version: "4.16", text: "Logs every flight automatically, with landing rate, runway, crab angle and a grade per aircraft class, plus a full logbook website with a route map coloured by how often each route was flown." },
         { name: "Playback", version: "1.2.1", text: "A black box for every landing: replays flown by the sim, with screenshots and video clips." },
-        { name: "Ramp", version: "0.3.3", text: "Parks realistic airliners on empty gates, sized to each stand and grouped by airline, while keeping the pilot's gate clear." },
+        { name: "Ramp", version: "0.3.4", text: "Parks realistic airliners on empty gates, sized to each stand and grouped by airline, while keeping the pilot's gate clear." },
         { name: "Vantage", version: "0.2.1", text: "Saved camera views, tower and fly-by cameras, and added runway rumble and touchdown sounds. Public release coming soon." },
         { name: "Hangar", version: "", text: "A read-only finder for every add-on installed in the simulator." },
         { name: "Flight Deck Manager", version: "0.1.5", text: "One app that checks the PC, then installs, updates, starts and removes the others." }
@@ -112,7 +112,8 @@ window.PORTFOLIO = {
       highlights: [
         "24 explainers on aviation, space and propulsion",
         "Mission Control: 8 interactive missions that teach math and critical thinking to kids aged 7 to 11",
-        "Website redesigned in November 2026 (version 3.1.2): every explainer searchable and filterable by topic and level, with a myth index, quiz and glossary"
+        "Website rebuilt in December 2026 (version 4.1.0): every explainer opens as a full breakdown, with live diagrams to play with, guided flight plans and a Live from space page with a launch countdown",
+        "A Kids Zone with a launch pad to play with, and a patch to earn for every mission"
       ],
       skills: ["Science communication", "Teaching", "Video and slide design", "HTML/CSS/JavaScript", "Physics"],
       links: [
@@ -129,7 +130,7 @@ window.PORTFOLIO = {
       patchImage: "brand/patches/nedap-patch.svg",
       markImage: "brand/patches/nedap-mark.svg",
       icon: "asteroid",
-      badge: "10 tools live",
+      badge: "11 tools live",
       title: "NASA and ESA Data Projects",
       tagline: "Exploring real space data from NASA and the European Space Agency",
       status: "current",
@@ -138,19 +139,20 @@ window.PORTFOLIO = {
       featured: true,
       role: "Designer and developer",
       summary:
-        "A website (short name NEDAP) that turns NASA's and ESA's public data into pages anyone can explore: near-Earth asteroids, the weather on Mars, the Earth from orbit, the satellites and junk circling the Earth, the Sun's storms, planets around other stars, and maps of the Moon and Mars. Ten projects and tools are live, each fed by automatic data updates. Next is a ground station of my own, so the site can show signals from weather satellites and the ISS received first-hand.",
+        "A website (short name NEDAP) that turns NASA's and ESA's public data into pages anyone can explore: near-Earth asteroids, the weather on Mars, the Earth from orbit, the satellites and junk circling the Earth, the Sun's storms, planets around other stars, and maps of the Moon and Mars. Eleven projects and tools are live, each fed by automatic data updates. Next is a ground station of my own, so the site can show signals from weather satellites and the ISS received first-hand.",
       parts: [
         { name: "Asteroid Tracker", version: "Live", text: "The near-Earth objects passing Earth, a page and orbit diagram for each, a turnable map of all 43,000, and which ones a spacecraft could reach." },
         { name: "Mars Data", version: "Live", text: "Weather measured on Mars by Curiosity and Perseverance, cleaned by written rules and charted by Mars day, season and hour." },
         { name: "Image Explorer", version: "Live", text: "The Earth from orbit on any day since 2000, and NASA's and ESA's picture libraries, searchable by subject, mission and date." },
-        { name: "Orbit Watch", version: "New", text: "The satellites and space junk around the Earth on a live globe, the closest predicted passes, a collision calculator and how orbit could be cleaned up." },
-        { name: "Space Weather", version: "New", text: "What the Sun is doing now: flares, coronal mass ejections, the solar wind, geomagnetic storms and the chance of seeing the aurora." },
-        { name: "Exoplanets", version: "New", text: "How planets around other stars are found, shown with real measurements, and every confirmed planet with its system to scale." },
-        { name: "Planetary Maps", version: "New", text: "Zoomable maps of the Moon and Mars from NASA's orbiters, with every landing site, the rovers' routes and named places." },
+        { name: "Orbit Watch", version: "Live", text: "The satellites and space junk around the Earth on a live globe, the closest predicted passes, a collision calculator and how orbit could be cleaned up." },
+        { name: "Space Weather", version: "Live", text: "What the Sun is doing now: flares, coronal mass ejections, the solar wind, geomagnetic storms and the chance of seeing the aurora." },
+        { name: "Exoplanets", version: "Live", text: "How planets around other stars are found, shown with real measurements, and every confirmed planet with its system to scale." },
+        { name: "Planetary Maps", version: "Live", text: "Zoomable maps of the Moon and Mars from NASA's orbiters, with every landing site, the rovers' routes and named places." },
         { name: "Learn", version: "New", text: "Five short lessons with real data and a quiz each, a glossary of every word and unit, Compare worlds and a timeline of missions." },
         { name: "Sky Finder", version: "Live", text: "A phone web app: hold the phone up to the sky to find tonight's passing asteroid." },
         { name: "Solar system map", version: "New", text: "The planets, every near-Earth asteroid and comet, and the active spacecraft of NASA, ESA and others on one map, with filters for everything on it." },
-        { name: "NEDAP Ground Station", version: "Planning", text: "A receiving station of my own: a small dish for live full-Earth pictures from a GOES weather satellite, and antennas for Meteor weather pictures, the ISS and the SatNOGS network of amateur stations, decoded by a small computer and shown beside the agencies' data. Not built yet: the parts are chosen, the station's software is designed, and the program that publishes what it receives is written and tested. A meteor radar, an all-sky camera and a receiver that counts aircraft signals are planned for later." }
+        { name: "Space events", version: "New", text: "A calendar of space events in the visitor's own time: launches with a countdown, close asteroid passes, eclipses, meteor showers, spacewalks and dockings, and the space station's visible passes worked out in the browser." },
+        { name: "NEDAP Ground Station", version: "Planning", text: "A receiving station of my own: a small dish for live full-Earth pictures from a GOES weather satellite, and antennas for Meteor weather pictures, the ISS and the SatNOGS network of amateur stations, decoded by a small computer and shown beside the agencies' data. Not built yet: the parts are chosen, and the station's software is written and tested on made-up data: its own decoders for the weather satellites' and the space station's signals, a scheduler, and the program that checks and publishes what it receives. A meteor radar, an all-sky camera and a receiver that counts aircraft signals (statistics only) are planned for later, and their programs are written too." }
       ],
       highlights: [
         "Orbit & Space Watch: four new tools planned and published in November 2026, from my own list of project ideas",
@@ -165,7 +167,8 @@ window.PORTFOLIO = {
         { label: "Website", url: "https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/" },
         { label: "Orbit & Space Watch", url: "https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/space-watch/" },
         { label: "Repo", url: "https://github.com/mcsyme11-byte/NASA-ESA-Data-and-API-Projects" },
-        { label: "Ground station repo", url: "https://github.com/mcsyme11-byte/NEDAP-NGS-Data" }
+        { label: "Ground station repo", url: "https://github.com/mcsyme11-byte/NEDAP-NGS-Data" },
+        { label: "Station plan", url: "https://github.com/mcsyme11-byte/NASA-ESA-Data-and-API-Projects/blob/main/ground-station/README.md" }
       ]
     },
     {
@@ -208,16 +211,69 @@ window.PORTFOLIO = {
       featured: false,
       role: "Developer",
       summary:
-        "Panel software I am building from scratch for my Airbus cockpit hardware: the autopilot panel, the display controls, the radio panel, the flight computer keypad and the overhead. On my own setup it takes the place of the software the panels came with, and it is built to stay solid from one flight to the next with no restarts. The name is the cockpit's glareshield, the ledge under the windscreen where the autopilot panel sits. It is an independent, personal project, not made or endorsed by the hardware's maker. Started in December 2026 and built in small, tested steps: on the real hardware, all five panels have been read and lit correctly, and the first aircraft, an A320, answered one button press and one click of a knob sent through the simulator's own interface. Version 0.4.0 adds a first build that shows the aircraft on the panels; nothing is installed for everyday use yet.",
+        "Panel software I built from scratch for my Airbus cockpit hardware: the autopilot panel, the display controls, the radio panel, the flight computer keypad and the overhead. On my own setup it takes the place of the software the panels came with, and it is built to stay solid from one flight to the next with no restarts. The name is the cockpit's glareshield, the ledge under the windscreen where the autopilot panel sits. It is an independent, personal project, not made or endorsed by the hardware's maker. Started in December 2026 and built in small, tested steps, it now flies with me: all five panels show and drive an A320, on the ground and in flight, and a second aircraft, an A350, made its first flight with them on December 18. It runs from the system tray with a status window, its own installer and updates, and one click to go back to the version before (version 0.9.9).",
       highlights: [
         "Safety first: it never touches the simulator's files, never writes firmware, and keeps the original software as a fallback with a one-click way back",
-        "Built to run flight after flight with no restarts",
+        "All five panels show the aircraft and drive it, on the ground and in flight",
+        "Two aircraft so far, each described in a plain data file, so one can be fixed without touching the other",
         "Every panel input decoded from the maker's published protocol documents",
-        "Tested on the real hardware one small step at a time: all five panels read and lit, then one button press and one knob click sent to the aircraft and put back",
-        "88 automated tests",
+        "Its own installer and updates, with one click to go back to the version before",
+        "189 automated tests, and every version is installed and started on a test machine before it is released",
         "Its own mission patch, with original line art"
       ],
       skills: ["C#", ".NET", "USB devices", "Flight simulation", "Safety engineering"],
+      links: []
+    },
+    {
+      id: "preflight",
+      thumbImage: "brand/patches/thumb/preflight-232.png",
+      patchImage: "brand/patches/preflight-patch.svg",
+      markImage: "brand/patches/preflight-mark-simplified.svg",
+      icon: "plane",
+      badge: "Beta testing",
+      title: "Preflight",
+      tagline: "A small Windows app that opens my apps for me after sign-in or wake",
+      status: "current",
+      categories: ["Software"],
+      started: "Dec 2026",
+      featured: false,
+      role: "Designer and developer",
+      summary:
+        "A small Windows tray app that gets a PC ready before a flight: after sign-in, or after the unlock that follows a wake from sleep, it opens the apps I picked, one after another, minimized, skipping any that are already open. Because it starts other programs, it is built to be very safe: it never runs as administrator, never closes or changes another program, and uses no network. In beta testing since December 2026 (version 0.3.4): the tray app is built, and its first watched run on a real PC is under way. The settings window and the installer come next, so there is no download yet.",
+      highlights: [
+        "One job, done carefully: the apps I chose, in my order, and never a second copy of one that is already open",
+        "A short notice before anything is launched, with Skip and Pause",
+        "Every chosen program is checked before each launch: it exists, it is not in a temporary or downloads folder or on a network drive, and its publisher has not changed",
+        "Safety rules checked by a script on every commit: no administrator rights, no network, no closing or changing other programs",
+        "96 automated tests: 84 of its decision logic and 12 of its Windows parts, run on a Windows machine on every push",
+        "Its own mission patch: a preflight checklist on a clipboard"
+      ],
+      skills: ["C#", ".NET", "Windows tray app", "Safety engineering", "Automated testing", "GitHub Actions"],
+      links: []
+    },
+    {
+      id: "receipt-capture",
+      plainPatch: true,
+      icon: "receipt",
+      badge: "In use",
+      title: "RAM ENVIRO Receipt Capture",
+      tagline: "From a phone photo of a receipt to the company's books, built for Ram Environmental Consulting",
+      status: "current",
+      categories: ["Software", "Business"],
+      started: "Dec 2026",
+      featured: false,
+      role: "Designer and developer",
+      summary:
+        "A business tool I built for Ram Environmental Consulting, which uses it for its bookkeeping. A receipt is photographed in a web app on an iPhone, with an optional note, and sent over a private network straight to a small Windows program, which files it with the time it was taken. A written set of rules then guides the review, done with an AI assistant: each receipt is read twice, its math and tax are checked to the cent, and it is shown in a review table. Only after that table is approved is a receipt matched to the company's records in QuickBooks Online, with its photo attached. The repository is private, because it belongs to a working business, and can be shown on request.",
+      highlights: [
+        "Two parts that work as one: a web app for the phone, and a Windows program that serves it, files each photo and sits in the system tray with its own dashboard",
+        "Private by design: only a paired phone on the company's private network can connect, the photos stay on the company's own drive, and no cloud or scanning service is used",
+        "Photos taken while the laptop is out of reach wait on the phone and send themselves later",
+        "Accuracy by written rules: every receipt is read twice, anything unclear is flagged and never guessed, and nothing reaches the books without approval",
+        "22 automated tests of the server, the storage and the filing, and a test that drives the phone app in a real browser",
+        "In use since December 2026 (version 1.2.0)"
+      ],
+      skills: ["Go", "JavaScript", "Web app for iPhone", "Windows", "Private networking", "Automated testing", "Bookkeeping workflow"],
       links: []
     },
     {
@@ -264,9 +320,9 @@ window.PORTFOLIO = {
       featured: false,
       role: "Designer",
       summary:
-        "An archive of the parts I design for 3D printing. Each design keeps its editable source, its print-ready file and its print settings together, and is checked against the printer's limits before it is saved: a 256 mm build volume, walls at least 0.8 mm thick and no overhang steeper than about 45° without support. The archive opened in November 2026 and holds three designs so far, two of them printed.",
+        "An archive of the parts I design for 3D printing. Each design keeps its editable source, its print-ready file and its print settings together, and is checked against the printer's limits before it is saved: a 256 mm build volume, walls at least 0.8 mm thick and no overhang steeper than about 45° without support. The archive opened in November 2026 and holds four designs so far, two of them printed.",
       highlights: [
-        "Three designs so far: a mini table, a tree funnel and 1:100 line-work training miniatures",
+        "Four designs so far: a mini table, a tree funnel, 1:100 line-work training miniatures and two-colour name pegs for a cribbage board",
         "One folder per design: source, print file, settings and version notes",
         "Every part checked against the build volume, wall thickness and overhang limits",
         "A gallery page that reads its designs straight from the archive",
@@ -484,7 +540,7 @@ window.PORTFOLIO = {
   destination: { fix: "UNIV", what: "Study aerospace engineering at university, and work toward a career in Canada's space industry." },
 
   /* Rotating line in the hero. */
-  roles: ["Founder of Syme Skyworks", "Certified drone pilot", "Designer of 18 apps and tools", "Aerospace explainer", "Student air traffic controller", "Rocket builder"],
+  roles: ["Founder of Syme Skyworks", "Certified drone pilot", "Designer of 22 apps and tools", "Aerospace explainer", "Student air traffic controller", "Rocket builder"],
 
   /* Experience, certifications and strengths (from Malcolm's resume, Nov 2026).
      Public site: no town, school, grade, club or employer names. */
@@ -497,7 +553,7 @@ window.PORTFOLIO = {
     { role: "Software designer and developer", org: "Independent projects", when: "2026 – present", id: "flight-deck-suite", points: [
       "Designed and tested the Flight Deck Suite: seven connected apps for flight simulation, with a public release, website and downloads",
       "Built Hot Mic, a free on-device dictation app for Windows, now in public testing",
-      "Built NASA and ESA Data Projects: ten live tools fed by automatic data updates" ] },
+      "Built NASA and ESA Data Projects: eleven live tools fed by automatic data updates" ] },
     { role: "Creator and writer", org: "Simply Aerospace", when: "2026 – present", id: "simply-aerospace", points: [
       "24 myth-busting aerospace explainers at three levels, a companion website and interactive missions for kids" ] },
     { role: "Assistant ski coach", org: "Youth cross-country ski program", when: "Nov 2025 – present", points: [
@@ -563,11 +619,11 @@ window.PORTFOLIO = {
 
   /* "On the workbench": what is being worked on right now. state: "Building" | "Testing" | "Writing" | "Refining" | "In review" */
   bench: [
-    { id: "nasa-data", state: "Planning", text: "The NEDAP Ground Station: the parts chosen, its software designed and its upload program written and tested; the station itself is not built yet" },
+    { id: "nasa-data", state: "Planning", text: "The NEDAP Ground Station: the parts chosen and the station's software written and tested on made-up data; the station itself is not built yet" },
     { id: "ms-papers", state: "Planning", text: "The next paper, on mountain waves and turbulence over the Rockies" },
     { id: "flight-deck-suite", state: "Testing", text: "Vantage: tests before its first public release through Flight Deck Manager" },
     { id: "hot-mic", state: "Testing", text: "Public testing: fixing what testers report" },
-    { id: "glareshield", state: "Building", text: "The first build that shows the aircraft on the panels: written and tested, with three short checks on the real hardware next" },
+    { id: "glareshield", state: "Testing", text: "A second aircraft, an A350: its controls and lights checked one by one after its first flight on December 18" },
     { id: "airport-scenery", state: "In review", text: "Springbank (CYBW): the airport layout, with the first buildings modelled" },
     { id: "winglets", state: "Building", text: "The 3D-printed wingtip display model, to go with the published paper" },
     { id: "project-alpha", state: "Designed", text: "Alpha I: design reviewed and the build manual written; a drop test of the main parachute comes before the first flight" }
@@ -575,6 +631,14 @@ window.PORTFOLIO = {
 
   /* "What's new". Newest first. Flight Deck Suite releases are also read live from its catalog. */
   news: [
+    { date: "2026-12-18", project: "Preflight", text: "A new project: a Windows startup launcher, now in beta testing, with its own mission patch", url: "#p/preflight" },
+    { date: "2026-12-18", project: "Glareshield", text: "Version 0.9.0: a second aircraft, an A350, makes its first flight with the panels", url: "#p/glareshield" },
+    { date: "2026-12-18", project: "MS 3D Printing", text: "A new design in the gallery: two-colour name pegs for a cribbage board", url: "prints/" },
+    { date: "2026-12-17", project: "NASA and ESA Data Projects", text: "Space events: a calendar of launches with a countdown, close asteroid passes, eclipses and the space station's visible passes", url: "https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/events/" },
+    { date: "2026-12-17", project: "Simply Aerospace", text: "Website 4.1: a full rebuild with live diagrams, a Live from space page, guided flight plans and a Kids Zone", url: "https://mcsyme11-byte.github.io/SimplyAerospace/" },
+    { date: "2026-12-12", project: "RAM ENVIRO Receipt Capture", text: "A new project: a receipt tool for Ram Environmental Consulting, from a phone photo to the company's books", url: "#p/receipt-capture" },
+    { date: "2026-12-12", project: "NASA and ESA Data Projects", text: "NEDAP Ground Station: its own decoders, scheduler and upload written and tested, with the programs for the sky camera and the meteor radar", url: "https://github.com/mcsyme11-byte/NEDAP-NGS-Data" },
+    { date: "2026-12-11", project: "Glareshield", text: "First flight with Glareshield running all five panels, with its own installer and updates", url: "#p/glareshield" },
     { date: "2026-12-07", project: "Glareshield", text: "Version 0.4.0: all five panels read and lit in tests on the real hardware, and a first build that shows the aircraft on the panels", url: "#p/glareshield" },
     { date: "2026-12-07", project: "NASA and ESA Data Projects", text: "NEDAP Ground Station: the station's software designed, its upload program written and tested, and the first build guide written", url: "https://github.com/mcsyme11-byte/NEDAP-NGS-Data" },
     { date: "2026-12-06", project: "MS 3D Printing", text: "Two new designs in the gallery: a tree funnel, and 1:100 miniatures of a lattice tower, hook ladder and platform", url: "prints/" },

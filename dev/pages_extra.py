@@ -466,7 +466,7 @@ LESSONS = hero("Lessons learned", "What went wrong, and what I changed.",
 # For admissions
 # ---------------------------------------------------------------------------------------------------------
 ADMISSIONS = hero("For admissions", "Malcolm Syme, in sixty seconds.",
-                  "A student in Alberta, Canada, planning to study aerospace engineering. Certified drone pilot, founder of a small company, and the designer of 18 apps and tools.",
+                  "A student in Alberta, Canada, planning to study aerospace engineering. Certified drone pilot, founder of a small company, and the designer of 22 apps and tools.",
                   '<div class="hero-actions reveal"><a class="btn" href="../?cv=1">One-page CV (PDF)</a><a class="btn ghost" href="mailto:mcsyme11@gmail.com">mcsyme11@gmail.com</a></div>') + f"""
     <section class="section">
       <div class="wrap">
@@ -482,7 +482,7 @@ ADMISSIONS = hero("For admissions", "Malcolm Syme, in sixty seconds.",
       <div class="wrap">
         <div class="shead reveal"><h2>The evidence</h2><span class="aside">Each one links to its source</span></div>
         <dl class="tiles six reveal">
-          <a class="tile" href="../#projects"><dt>Apps and tools</dt><dd>17</dd><span class="note">desktop, phone and web</span></a>
+          <a class="tile" href="../#projects"><dt>Apps and tools</dt><dd>22</dd><span class="note">desktop, phone and web</span></a>
           <a class="tile" href="../case/simply-aerospace.html"><dt>Explainers</dt><dd>24</dd><span class="note">at three levels</span></a>
           <a class="tile" href="../flights/"><dt>Sim flights</dt><dd id="st-flights">63</dd><span class="note" id="st-hours">logged automatically</span></a>
           <a class="tile" href="../experience/"><dt>Certifications</dt><dd>6</dd><span class="note">drone, first aid, lifesaving</span></a>

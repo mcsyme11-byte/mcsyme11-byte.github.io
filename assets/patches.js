@@ -19,7 +19,8 @@
     dome: "M3 20h18 M5 20a7 7 0 0 1 14 0 M12 13V9 M10 9h4 M10 20v-3h4v3",
     plant: "M12 22V12 M12 12C12 7 8 4 4 4c0 5 3 8 8 8z M12 15c0-4 3-7 8-7 0 4-3 7-8 7",
     sail: "M4 4h16v16H4z M4 4l16 16 M20 4L4 20",
-    leaf: "M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z M2 21c0-3 1.9-5.4 5.2-6"
+    leaf: "M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z M2 21c0-3 1.9-5.4 5.2-6",
+    receipt: "M6 2.5h12v19l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4z M9 7.5h6 M9 11h6 M9 14.5h3.5"
   };
   var TINT = { current: "#8FB996", past: "#8AA9C9", idea: "#D1A956" };
   var n = 0;
@@ -35,7 +36,8 @@
       if (src === p.patchImage && size <= 116 && p.thumbImage) src = p.thumbImage;
       return '<img class="patch" src="' + esc((window.PATCH_BASE || "") + src) + '" width="' + size + '" height="' + size + '" alt="" decoding="async">';
     }
-    var id = "pt" + (++n), big = size >= 80, tint = TINT[p.status] || "#C0A062";
+    /* plainPatch: a project with no patch of its own yet gets a plain placeholder, the disc and its glyph with no lettering */
+    var id = "pt" + (++n), big = size >= 80 && !p.plainPatch, tint = TINT[p.status] || "#C0A062";
     var glyph = GLYPHS[p.icon] || GLYPHS.rocket;
     var name = (p.patchName || p.title).toUpperCase().replace(/\s*\(.*\)/, "");
     var fs = name.length > 17 ? Math.max(5.4, 7.2 * 17 / name.length) : 7.2;
@@ -52,7 +54,7 @@
       (big ?
         '<text font-family="Georgia,serif" font-size="' + fs.toFixed(2) + '" letter-spacing="' + (fs > 6.5 ? 1.6 : 1.1) + '" fill="#E2C88E"><textPath href="#' + id + 't" startOffset="25%" text-anchor="middle">' + esc(name) + "</textPath></text>" +
         (year ? '<text font-family="Georgia,serif" font-size="6.5" letter-spacing="2" fill="#98A0AB"><textPath href="#' + id + 'b" startOffset="50%" text-anchor="middle">★ ' + esc(year) + " ★</textPath></text>" : "")
-        : '<circle cx="50" cy="12" r="1.3" fill="#E2C88E"/><circle cx="41" cy="14" r=".8" fill="#E2C88E"/><circle cx="59" cy="14" r=".8" fill="#E2C88E"/>') +
+        : p.plainPatch ? "" : '<circle cx="50" cy="12" r="1.3" fill="#E2C88E"/><circle cx="41" cy="14" r=".8" fill="#E2C88E"/><circle cx="59" cy="14" r=".8" fill="#E2C88E"/>') +
       '<g transform="translate(' + (big ? 36 : 31) + " " + (big ? 36 : 31) + ") scale(" + (big ? 1.17 : 1.58) + ')" fill="none" stroke="#EDE6D3" stroke-width="' + (big ? 1.5 : 1.35) + '" stroke-linecap="round" stroke-linejoin="round"><path d="' + glyph + '"/></g>' +
       "</svg>";
   };

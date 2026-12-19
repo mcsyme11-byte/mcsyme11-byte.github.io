@@ -26,6 +26,7 @@ The inner ring's colour shows the status when the patch was made: green for curr
 | Winglets Research Paper | `winglets-patch.*` | here (no repo yet) | drawn |
 | VATSIM ATC Training | `vatsim-atc-patch.*` | here (no repo yet) | drawn |
 | Glareshield | `glareshield-patch-outlined.svg` (lettering as outlines; `glareshield-patch.svg` has live text, for reference), `glareshield-patch-1024.png`, `-512`, `-256`, `-128`, `glareshield-mark-simplified.svg` with `-64`, `-48`, `-32` PNGs, `glareshield-mark-tiny.svg` with `-24`, `-20`, `-16` PNGs | the Glareshield repo (private), `brand/` (drawn here Dec 6, 2026, centre chosen by the developer the same day, and adopted there the same day) | the outlined SVG from 64 px, the simplified mark below |
+| Preflight | `preflight-patch.svg`, `preflight-patch-1024.png`, `-512`, `-256`, `-128`, `preflight-mark-simplified.svg` with `-48`, `-32` PNGs, `preflight-mark-tiny.svg` with `-24`, `-16` PNGs | the Preflight repo (private), `brand/` (drawn here and adopted there Dec 18, 2026) | the patch from 64 px, the simplified mark below |
 | ATC Recordings | `atc-recordings-patch.*` | here (no repo yet) | drawn |
 | A320 Landing Study | `a320-study-patch.*` | here (no repo yet) | drawn |
 | Ideas: Rocketry Lab, Orbit & Space Watch, Off-World Base, Living in Space, Small Spacecraft Mission, Greener Aviation, Drone Systems | `idea-*-patch.*` | here, until each idea becomes a project | drawn |
@@ -92,4 +93,6 @@ The patch for Glareshield, the developer's own panel software for his Airbus coc
 The Preflight patch (the developer's Windows startup launcher) was drawn here and approved by the developer on
 Dec 18, 2026, and adopted the same day by the Preflight repository, whose `brand/` is the master copy (the drawing
 script `make.py`, the patch, both small marks, the PNGs, `preflight.ico` and the size rules). The staged copy that was
-here has been removed. Preflight is not shown on the site yet; when it is, its files are copied from that master copy.
+here has been removed. Preflight has been on the site since Dec 19, 2026: `preflight-patch.svg`, both small marks and the PNGs
+here are copies of that master copy (`brand/patch/`, `brand/mark/`, `brand/export/`), never edited or redrawn here; the
+patch is used from 64 px and the simplified mark below that.

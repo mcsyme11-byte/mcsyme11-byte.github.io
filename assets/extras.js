@@ -311,7 +311,7 @@
   /* ---------- Patch wall: two rows drifting in opposite directions (CSS transform only) ---------- */
   var wall = $(".wall");
   if (wall) {
-    var all = D.projects.slice(), half = Math.ceil(all.length / 2);
+    var all = D.projects.filter(function (p) { return !p.plainPatch; }), half = Math.ceil(all.length / 2);
     var row = function (list) {
       var one = list.map(function (p) {
         return '<button class="wp" data-open="' + esc(p.id) + '" aria-label="' + esc(p.title) + '">' + window.Patch(p, 92) + "<span>" + esc(p.title) + "</span></button>";

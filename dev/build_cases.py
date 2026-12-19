@@ -7,7 +7,7 @@ import shared as S
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "case"
 OUT.mkdir(exist_ok=True)
-V = "20261208a"
+V = "20261219a"
 e = html.escape
 
 PLANE = "M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"
@@ -93,18 +93,18 @@ CASES = [
   dict(
     slug="nasa-esa-data-projects", icon=PLANE, logo="nedap-patch.svg", eyebrow="Case study · Space · Data",
     title="NASA and ESA Data Projects",
-    lede="How three small learning projects on NASA's open data grew into ten live tools, a second space agency and a set of data jobs that keep themselves up to date.",
+    lede="How three small learning projects on NASA's open data grew into eleven live tools, a second space agency and a set of data jobs that keep themselves up to date.",
     facts=[("Role", "Designer, developer and tester. Code written with an AI coding assistant, to my plans"), ("Timeline", "Started Nov 8, 2026; Orbit & Space Watch live Nov 17, 2026"),
            ("Stack", "JavaScript, Python, GitHub Actions, NASA and ESA data services"), ("Status", "Public, in active development")],
-    stats=[("10", "projects and tools live"), ("43,000", "near-Earth objects on one turnable map"), ("4,843", "Mars days of Curiosity weather, cleaned"), ("60 fps", "measured on the solar system map")],
+    stats=[("11", "projects and tools live"), ("43,000", "near-Earth objects on one turnable map"), ("4,843", "Mars days of Curiosity weather, cleaned"), ("60 fps", "measured on the solar system map")],
     sections=[
       ("The problem", [
         "p:I wanted to learn how real space data works: where it comes from, how messy it is, and how to show it honestly. NASA and ESA publish a huge amount for free, but it is spread across dozens of services, each with its own format, limits and rules.",
         "p:The plan was three learning projects in one public website, <b>each one building skills the next would use</b>: an asteroid tracker, an image explorer, then a study of Mars weather data.",
       ]),
       ("What I built", [
-        "grid:Asteroid Tracker|The asteroids passing Earth, a page and orbit diagram for each, a turnable map of all 43,000, and which ones a spacecraft could reach.;Mars Data|Weather measured by Curiosity and Perseverance, cleaned by written rules and charted by Mars day, season and hour.;Image Explorer|The Earth from orbit on any day since 2000, on a globe inside the real sky, plus NASA's and ESA's picture libraries.;Orbit Watch|Satellites and space junk on a live globe, the closest predicted passes, a collision calculator and a model of the Kessler syndrome.;Space Weather and Exoplanets|What the Sun is doing now, and how planets around other stars are found, shown with real measurements.;Planetary Maps and more|Maps of the Moon and Mars with every landing site, plus Sky Finder, the solar system map and Learn, five short lessons with real data.",
-        "p:The last four tools are <b>Orbit &amp; Space Watch</b>. Each started as a line on my list of project ideas, got a written brief and a mock-up I approved, and went live in November 2026.",
+        "grid:Asteroid Tracker|The asteroids passing Earth, a page and orbit diagram for each, a turnable map of all 43,000, and which ones a spacecraft could reach.;Mars Data|Weather measured by Curiosity and Perseverance, cleaned by written rules and charted by Mars day, season and hour.;Image Explorer|The Earth from orbit on any day since 2000, on a globe inside the real sky, plus NASA's and ESA's picture libraries.;Orbit Watch|Satellites and space junk on a live globe, the closest predicted passes, a collision calculator and a model of the Kessler syndrome.;Space Weather and Exoplanets|What the Sun is doing now, and how planets around other stars are found, shown with real measurements.;Planetary Maps and more|Maps of the Moon and Mars with every landing site, plus Sky Finder, the solar system map, a calendar of space events and Learn, five short lessons with real data.",
+        "p:Four of them are <b>Orbit &amp; Space Watch</b>. Each started as a line on my list of project ideas, got a written brief and a mock-up I approved, and went live in November 2026.",
       ]),
       ("Key decisions", [
         "dec:Check the live service before building on it|JPL's close-approach service can't be called from a web page, so the year view reads a file that GitHub refreshes every day. NASA's fire layers only work in one map projection, so that set the projection for the whole map.",

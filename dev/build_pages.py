@@ -14,7 +14,7 @@ import pages_extra as X
 import shared as S
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-V = "20261208a"
+V = "20261219a"
 
 NAV = [("../", "Home", "home"), ("../about/", "About", "about"), ("../experience/", "Experience", "experience"),
        ("../studies/", "Studies", "studies"), ("../alpha/", "Project Alpha", "alpha"), ("../flights/", "Flight log", "flights")]
@@ -89,14 +89,14 @@ def hero(eyebrow, h1, lede, extra=""):
 ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4"/></svg>'
 
 ABOUT = hero("About", "I build things that fly, and things that explain flight.",
-             "I'm Malcolm Syme: a student in Alberta, Canada, a certified drone pilot, the founder of a small company, and the designer of 18 apps and tools, most of them public.",
+             "I'm Malcolm Syme: a student in Alberta, Canada, a certified drone pilot, the founder of a small company, and the designer of 22 apps and tools, most of them public.",
              '<div class="hero-actions reveal"><a class="btn" href="../#projects">See the work</a><a class="btn ghost" href="../experience/">Experience and certifications</a></div>') + f"""
     <section class="section">
       <div class="wrap narrow">
         <div class="shead reveal"><h2>The short version</h2><span class="aside">How I got here</span></div>
         <div class="prose">
           <p class="reveal big">I've been earning my own money since 2019, starting with snow, yards and construction help for neighbours. In 2023 that turned into <a href="../#p/syme-skyworks">Syme Skyworks</a>, my own company for IT support, snow shoveling, drone services and construction support, where I fly inspections and surveys, run the jobs and send the invoices.</p>
-          <p class="reveal">In 2026 I started building software. In a few months that became the <a href="../#p/flight-deck-suite">Flight Deck Suite</a> (seven connected apps for flight simulation, with a public release), <a href="../#p/hot-mic">Hot Mic</a> (private voice dictation that runs entirely on your own computer) and <a href="../#p/nasa-data">NASA and ESA Data Projects</a> (ten live tools built on real space data). Along the way I launched <a href="../#p/simply-aerospace">Simply Aerospace</a>, where I explain aerospace at three levels, from no math to real equations.</p>
+          <p class="reveal">In 2026 I started building software. In a few months that became the <a href="../#p/flight-deck-suite">Flight Deck Suite</a> (seven connected apps for flight simulation, with a public release), <a href="../#p/hot-mic">Hot Mic</a> (private voice dictation that runs entirely on your own computer) and <a href="../#p/nasa-data">NASA and ESA Data Projects</a> (eleven live tools built on real space data). Along the way I launched <a href="../#p/simply-aerospace">Simply Aerospace</a>, where I explain aerospace at three levels, from no math to real equations.</p>
           <p class="reveal">Every project here starts and ends with me. I choose what's worth building, write the plans, decide how it should look and work, approve the mock-ups, test on real flights, and say no when something isn't good enough to ship. The code is written with Claude, an AI coding assistant, working to those plans, and I'm open about that.</p>
         </div>
       </div>
@@ -222,7 +222,7 @@ IDEAS = hero("Idea Lab", "Thirty ideas. Twenty already live.",
     </section>"""
 
 PATCHES = hero("Mission patches", "Every project flies its own patch.",
-               "Like real space missions, each of my projects has a mission patch, and ten projects use theirs as their official logo. Select one to turn it over.") + f"""
+               "Like real space missions, each of my projects has a mission patch, and eleven projects use theirs as their official logo. Select one to turn it over.") + f"""
     <section class="section">
       <div class="wrap">
         <div class="gal-filter reveal" id="gal-filter"></div>
@@ -246,7 +246,7 @@ PATCHES = hero("Mission patches", "Every project flies its own patch.",
     </section>"""
 
 PAGES = [
-    ("about", "About", "Malcolm Syme: student, certified drone pilot, founder of Syme Skyworks and designer of 18 apps and tools.", ABOUT),
+    ("about", "About", "Malcolm Syme: student, certified drone pilot, founder of Syme Skyworks and designer of 22 apps and tools.", ABOUT),
     ("experience", "Experience and certifications", "Work experience, certifications and strengths of Malcolm Syme.", EXPERIENCE),
     ("ideas", "Idea Lab", "Thirty project ideas, grouped into seven projects, and which ones are live.", IDEAS),
     ("patches", "Mission patches", "The mission patch of every project by Malcolm Syme.", PATCHES),

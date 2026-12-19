@@ -26,7 +26,7 @@ ABOUT = {"home": "The home page and the full project list", "about": "The short 
          "flights": "Every flight on a globe, with landings and records", "lessons": "Nine mistakes, and the rule each one left behind",
          "ideas": "Forty-one ideas, twenty already live", "patches": "Every project's patch, and what each part means",
          "flight-deck-suite": "Seven connected apps for flight simulation", "hot-mic": "Private voice dictation for Windows",
-         "nasa-esa-data-projects": "Ten live tools built on real space data", "simply-aerospace": "Aerospace explained at three levels",
+         "nasa-esa-data-projects": "Eleven live tools built on real space data", "simply-aerospace": "Aerospace explained at three levels",
          "syme-skyworks": "A services company of my own, from IT support to drones"}
 
 # The projects whose mission patch is their official logo: (project id, thumbnail name, title).
@@ -34,7 +34,8 @@ PATCHES = [("flight-deck-suite", "flight-deck-suite", "Flight Deck Suite"), ("ho
            ("nasa-data", "nasa-data", "NASA and ESA Data Projects"), ("simply-aerospace", "simply-aerospace", "Simply Aerospace"),
            ("airport-scenery", "airport-scenery", "Airport Scenery"), ("syme-skyworks", "syme-skyworks", "Syme Skyworks"),
            ("project-alpha", "project-alpha", "Project Alpha"), ("ms3d", "ms3d", "MS 3D Printing"),
-           ("ms-papers", "ms-papers", "MS Papers / Research"), ("glareshield", "glareshield", "Glareshield")]
+           ("ms-papers", "ms-papers", "MS Papers / Research"), ("glareshield", "glareshield", "Glareshield"),
+           ("preflight", "preflight", "Preflight")]
 
 COLUMNS = [("Start here", ["home", "about", "experience", "admissions"]),
            ("The work", ["#projects", "studies", "alpha", "prints", "flights"]),
