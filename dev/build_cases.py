@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Malcolm Syme · Portfolio · © 2026 Malcolm Syme · mcsyme11@gmail.com
 """Builds the portfolio's "How I built it" pages from the content below. Facts come from each repo's docs/HISTORY.md."""
 import html, pathlib, sys
 
@@ -7,7 +8,7 @@ import shared as S
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "case"
 OUT.mkdir(exist_ok=True)
-V = "20261219a"
+V = "20261220a"
 e = html.escape
 
 PLANE = "M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"

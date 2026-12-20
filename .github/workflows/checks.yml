@@ -1,0 +1,24 @@
+# Malcolm Syme · Portfolio · © 2026 Malcolm Syme · mcsyme11@gmail.com
+# After every push to main, checks the repository's documents and code against CLAUDE.md's writing, privacy and
+# branding rules (dev/check_wording.py). A failure emails the developer; the lines it lists are then fixed in the
+# repository. It never changes anything itself, and it does not publish the site (GitHub Pages does that).
+
+name: Checks
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Wording and privacy check
+        run: python3 dev/check_wording.py

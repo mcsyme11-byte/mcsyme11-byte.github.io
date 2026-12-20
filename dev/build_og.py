@@ -1,3 +1,4 @@
+# Malcolm Syme · Portfolio · © 2026 Malcolm Syme · mcsyme11@gmail.com
 """Share cards (og:image) for the case studies and project pages.
 
 Each card shows the project's own mission patch (copied from its repo's brand/

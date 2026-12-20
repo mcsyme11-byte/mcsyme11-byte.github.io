@@ -1,3 +1,5 @@
+<p align="center"><img src="../../assets/doc/seal-badge.png" width="96" height="96" alt="Malcolm Syme portfolio emblem"></p>
+
 # Mission patches
 
 One patch per project, in the portfolio's navy-and-brass style. They are drawn by `assets/patches.js` from each project's `icon`, `status` and name in `data/projects.js`, and exported here so other projects can use them.
@@ -44,9 +46,6 @@ To make a new patch: add the project to `data/projects.js` with an `icon` (see t
 ## Before using a patch as a trademark
 
 The patch layout (rings, stitching, text and stars) is original. Some centre symbols, however (plane, mic, book, radio, satellite, sprout, leaf and the landing aircraft), follow the shapes of [Lucide](https://lucide.dev) icons, which are free to use under the ISC licence but are not exclusive. A registered trademark should have a centre symbol nobody else can use, so have those symbols redrawn as original artwork before any trademark filing (and check the details with a trademark professional).
-
----
-© 2026 Malcolm Syme · mcsyme11@gmail.com
 
 ## The Alpha I and Alpha II patches (Nov 19, 2026)
 
@@ -96,3 +95,6 @@ script `make.py`, the patch, both small marks, the PNGs, `preflight.ico` and the
 here has been removed. Preflight has been on the site since Dec 19, 2026: `preflight-patch.svg`, both small marks and the PNGs
 here are copies of that master copy (`brand/patch/`, `brand/mark/`, `brand/export/`), never edited or redrawn here; the
 patch is used from 64 px and the simplified mark below that.
+
+---
+Malcolm Syme · Portfolio · © 2026 Malcolm Syme · mcsyme11@gmail.com · All rights reserved.

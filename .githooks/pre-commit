@@ -1,0 +1,21 @@
+#!/bin/sh
+# Malcolm Syme · Portfolio · the commit check · © 2026 Malcolm Syme · mcsyme11@gmail.com
+# Switched on by dev/setup-workspace.sh (git config core.hooksPath .githooks). Refuses a commit when CLAUDE.md has
+# changed since it was last read with dev/read-rules.sh (another chat may have added a rule), and when the files
+# being committed break the writing, privacy or branding rules (dev/check_wording.py).
+R=$(git rev-parse --show-toplevel)
+G=$(git rev-parse --git-dir)
+NOW=$(sha256sum "$R/CLAUDE.md" | cut -d' ' -f1)
+READ=$(cat "$G/rules-read" 2>/dev/null)
+if [ "$NOW" != "$READ" ]; then
+  echo "Commit refused: CLAUDE.md has changed since it was last read (another chat may have added a rule)."
+  echo "Read it again, then commit:   sh dev/read-rules.sh"
+  exit 1
+fi
+STAGED=$(git diff --cached --name-only --diff-filter=ACM)
+[ -z "$STAGED" ] && exit 0
+python3 "$R/dev/check_wording.py" --files $STAGED || {
+  echo "Commit refused: the lines above break CLAUDE.md's writing, privacy or branding rules. Fix them, then commit."
+  exit 1
+}
+exit 0

@@ -1,3 +1,4 @@
+# Malcolm Syme · Portfolio · © 2026 Malcolm Syme · mcsyme11@gmail.com
 """Renders an STL model to a transparent image (orthographic, shaded) with numpy and Pillow.
 
 Used once for the wingtip pictures on the Studies page (assets/studies/winglets/tip*.webp). The STL files are

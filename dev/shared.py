@@ -1,3 +1,4 @@
+# Malcolm Syme · Portfolio · © 2026 Malcolm Syme · mcsyme11@gmail.com
 """The parts every page of the portfolio shares: the page order, and the footer with its "Keep exploring" list.
 
 Used by dev/build_pages.py (extra pages and the home page's footer) and dev/build_cases.py (case studies).

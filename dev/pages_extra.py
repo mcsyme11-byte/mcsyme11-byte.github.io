@@ -1,3 +1,4 @@
+# Malcolm Syme · Portfolio · © 2026 Malcolm Syme · mcsyme11@gmail.com
 """Text and drawings for the portfolio's later pages: Project Alpha, Studies, Flight log, Lessons and Admissions.
 
 Imported by dev/build_pages.py. Everything here is written for visitors, in Malcolm Syme's own voice.

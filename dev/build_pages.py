@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Malcolm Syme · Portfolio · © 2026 Malcolm Syme · mcsyme11@gmail.com
 """Builds the portfolio's extra pages: about/, experience/, ideas/, patches/, alpha/, studies/, flights/, lessons/ and admissions/.
 
 Run:  python3 dev/build_pages.py
@@ -14,7 +15,7 @@ import pages_extra as X
 import shared as S
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-V = "20261219a"
+V = "20261220a"
 
 NAV = [("../", "Home", "home"), ("../about/", "About", "about"), ("../experience/", "Experience", "experience"),
        ("../studies/", "Studies", "studies"), ("../alpha/", "Project Alpha", "alpha"), ("../flights/", "Flight log", "flights")]
