@@ -32,6 +32,9 @@ The idea, design, direction and testing are mine; the code is written with Claud
 | `404.html` | The "Off the chart" page for the whole domain |
 | `assets/og-image.png` | The picture shown when the link is shared |
 | `CHANGELOG.md` | Every change to this repository, dated, newest first |
+| `docs/ROADMAP.md` | Every open to-do |
+| `docs/PROJECT-NOTES.md` | Dated decisions, how the site is built and checked, and declined ideas |
+| `docs/handoffs/` | Hand-offs received and sent, kept word for word |
 | `LICENSE.md` | The licence: all rights reserved |
 | `CLAUDE.md` | The standing rules for the AI coding assistant that works in this repository |
 | `dev/check_wording.py` | The wording and privacy check for the repository's documents and code (not the site's own text). The commit check (`.githooks/pre-commit`, switched on by `sh dev/setup-workspace.sh`) runs it on the files being committed, and GitHub runs it after every push (`.github/workflows/checks.yml`) |

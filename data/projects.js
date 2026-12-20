@@ -8,7 +8,7 @@
  *   started:    shown on the card and used for the timeline (keep it short, e.g. "Oct 2026")
  */
 window.PORTFOLIO = {
-  updated: "December 19, 2026",
+  updated: "December 20, 2026",
 
   /* The four numbers at the top of the page. "auto" counts from the project list below. */
   stats: [
@@ -140,6 +140,22 @@ window.PORTFOLIO = {
       role: "Designer and developer",
       summary:
         "A website (short name NEDAP) that turns NASA's and ESA's public data into pages anyone can explore: near-Earth asteroids, the weather on Mars, the Earth from orbit, the satellites and junk circling the Earth, the Sun's storms, planets around other stars, and maps of the Moon and Mars. Eleven projects and tools are live, each fed by automatic data updates. Next is a ground station of my own, so the site can show signals from weather satellites and the ISS received first-hand.",
+      /* The NEDAP Ground Station: shown as a section of its own in this entry, and as a line on its cards. */
+      spotlight: {
+        name: "NEDAP Ground Station", short: "NGS",
+        kicker: "Inside this project",
+        headline: "My own satellite ground station",
+        line: "My own satellite ground station, in the works",
+        text: "A receiving station I am building myself: a small dish and antennas of my own that will pick up weather-satellite pictures and other signals straight from space. It will feed this site with data the project collects itself, not only data pulled from NASA and ESA.",
+        more: "It will receive live full-Earth pictures from a GOES weather satellite, Meteor weather pictures of passes overhead, pictures from the International Space Station during its events, and small satellites for the SatNOGS network. A meteor radar, an all-sky camera and a receiver that counts aircraft signals (statistics only) are planned for later.",
+        state: "Not built yet",
+        steps: [["done", "Parts chosen"], ["done", "Software written, tested on made-up data"], ["next", "Bench build"], ["later", "First pictures from space"]],
+        patchImage: "brand/patches/ngs-patch.svg", markImage: "brand/patches/ngs-mark.svg", thumbImage: "brand/patches/thumb/ngs-232.png",
+        links: [
+          { label: "Ground station repo", url: "https://github.com/mcsyme11-byte/NEDAP-NGS-Data" },
+          { label: "Station plan", url: "https://github.com/mcsyme11-byte/NASA-ESA-Data-and-API-Projects/blob/main/ground-station/README.md" }
+        ]
+      },
       parts: [
         { name: "Asteroid Tracker", version: "Live", text: "The near-Earth objects passing Earth, a page and orbit diagram for each, a turnable map of all 43,000, and which ones a spacecraft could reach." },
         { name: "Mars Data", version: "Live", text: "Weather measured on Mars by Curiosity and Perseverance, cleaned by written rules and charted by Mars day, season and hour." },
@@ -151,8 +167,7 @@ window.PORTFOLIO = {
         { name: "Learn", version: "New", text: "Five short lessons with real data and a quiz each, a glossary of every word and unit, Compare worlds and a timeline of missions." },
         { name: "Sky Finder", version: "Live", text: "A phone web app: hold the phone up to the sky to find tonight's passing asteroid." },
         { name: "Solar system map", version: "New", text: "The planets, every near-Earth asteroid and comet, and the active spacecraft of NASA, ESA and others on one map, with filters for everything on it." },
-        { name: "Space events", version: "New", text: "A calendar of space events in the visitor's own time: launches with a countdown, close asteroid passes, eclipses, meteor showers, spacewalks and dockings, and the space station's visible passes worked out in the browser." },
-        { name: "NEDAP Ground Station", version: "Planning", text: "A receiving station of my own: a small dish for live full-Earth pictures from a GOES weather satellite, and antennas for Meteor weather pictures, the ISS and the SatNOGS network of amateur stations, decoded by a small computer and shown beside the agencies' data. Not built yet: the parts are chosen, and the station's software is written and tested on made-up data: its own decoders for the weather satellites' and the space station's signals, a scheduler, and the program that checks and publishes what it receives. A meteor radar, an all-sky camera and a receiver that counts aircraft signals (statistics only) are planned for later, and their programs are written too." }
+        { name: "Space events", version: "New", text: "A calendar of space events in the visitor's own time: launches with a countdown, close asteroid passes, eclipses, meteor showers, spacewalks and dockings, and the space station's visible passes worked out in the browser." }
       ],
       highlights: [
         "Orbit & Space Watch: four new tools planned and published in November 2026, from my own list of project ideas",
@@ -166,9 +181,7 @@ window.PORTFOLIO = {
       links: [
         { label: "Website", url: "https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/" },
         { label: "Orbit & Space Watch", url: "https://mcsyme11-byte.github.io/NASA-ESA-Data-and-API-Projects/space-watch/" },
-        { label: "Repo", url: "https://github.com/mcsyme11-byte/NASA-ESA-Data-and-API-Projects" },
-        { label: "Ground station repo", url: "https://github.com/mcsyme11-byte/NEDAP-NGS-Data" },
-        { label: "Station plan", url: "https://github.com/mcsyme11-byte/NASA-ESA-Data-and-API-Projects/blob/main/ground-station/README.md" }
+        { label: "Repo", url: "https://github.com/mcsyme11-byte/NASA-ESA-Data-and-API-Projects" }
       ]
     },
     {
@@ -253,7 +266,10 @@ window.PORTFOLIO = {
     },
     {
       id: "receipt-capture",
-      plainPatch: true,
+      /* Its logo is its own app icon (a rounded square), not a patch: kept out of the patch gallery, the patch wall and the footer patches. */
+      appIcon: true,
+      patchImage: "brand/patches/receipt-capture-icon-1024.png",
+      thumbImage: "brand/patches/thumb/receipt-capture-232.png",
       icon: "receipt",
       badge: "In use",
       title: "RAM ENVIRO Receipt Capture",
@@ -619,7 +635,7 @@ window.PORTFOLIO = {
 
   /* "On the workbench": what is being worked on right now. state: "Building" | "Testing" | "Writing" | "Refining" | "In review" */
   bench: [
-    { id: "nasa-data", state: "Planning", text: "The NEDAP Ground Station: the parts chosen and the station's software written and tested on made-up data; the station itself is not built yet" },
+    { id: "nasa-data", spot: true, state: "Planning", text: "The parts chosen and the station's software written and tested on made-up data; the station itself is not built yet" },
     { id: "ms-papers", state: "Planning", text: "The next paper, on mountain waves and turbulence over the Rockies" },
     { id: "flight-deck-suite", state: "Testing", text: "Vantage: tests before its first public release through Flight Deck Manager" },
     { id: "hot-mic", state: "Testing", text: "Public testing: fixing what testers report" },

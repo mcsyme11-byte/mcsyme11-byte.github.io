@@ -298,8 +298,9 @@
   if (benchEl && D.bench) {
     benchEl.innerHTML = D.bench.map(function (b) {
       var p = byId[b.id]; if (!p) return "";
-      return '<li><button class="bench-row" data-open="' + esc(b.id) + '">' + window.Patch(p, 44) +
-        '<span class="b-main"><span class="b-proj">' + esc(p.title) + '</span><span class="b-text">' + esc(b.text) + "</span></span>" +
+      var sp = b.spot && p.spotlight;
+      return '<li><button class="bench-row" data-open="' + esc(b.id) + '">' + window.Patch(sp || p, 44) +
+        '<span class="b-main"><span class="b-proj">' + esc(sp ? sp.name + " · " + p.title : p.title) + '</span><span class="b-text">' + esc(b.text) + "</span></span>" +
         '<span class="b-state s-' + esc(b.state.toLowerCase().replace(/\s+/g, "-")) + '"><i></i>' + esc(b.state) + "</span></button></li>";
     }).join("");
   }
@@ -311,7 +312,7 @@
   /* ---------- Patch wall: two rows drifting in opposite directions (CSS transform only) ---------- */
   var wall = $(".wall");
   if (wall) {
-    var all = D.projects.filter(function (p) { return !p.plainPatch; }), half = Math.ceil(all.length / 2);
+    var all = D.projects.filter(function (p) { return !p.plainPatch && !p.appIcon; }), half = Math.ceil(all.length / 2);
     var row = function (list) {
       var one = list.map(function (p) {
         return '<button class="wp" data-open="' + esc(p.id) + '" aria-label="' + esc(p.title) + '">' + window.Patch(p, 92) + "<span>" + esc(p.title) + "</span></button>";

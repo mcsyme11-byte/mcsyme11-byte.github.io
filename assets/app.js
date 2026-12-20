@@ -42,6 +42,12 @@
         return "<span>" + esc(x.name) + (x.version ? "<small>" + esc(x.version) + "</small>" : "") + "</span>";
       }).join("") + "</div>";
     }
+    var sp = p.spotlight, spot = "";
+    if (sp) {
+      spot = '<span class="sl-line' + (cls === "big" ? " wide" : "") + '">' + window.Patch(sp, cls === "big" ? 64 : 34) +
+        '<span class="sl-t"><b>' + esc(sp.name) + (cls === "big" ? " (" + esc(sp.short) + ")" : "") + "</b><span>" + esc(sp.line) + "</span></span>" +
+        (cls === "big" ? '<span class="sl-state"><i></i>' + esc(sp.state) + "</span>" : "") + "</span>";
+    }
     if (cls === "big" && p.highlights) {
       extra += '<ul class="hl-mini">' + p.highlights.slice(0, 3).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
     }
@@ -50,7 +56,7 @@
       (p.badge ? '<span class="badge">' + esc(p.badge) + "</span>" : "") +
       (p.started ? '<span class="when">' + esc(p.started) + "</span>" : "") + "</div>" +
       '<div class="card-title">' + window.Patch(p, cls === "big" ? 64 : 48) + "<h3>" + hl(p.title) + "</h3></div>" +
-      '<p class="tagline">' + hl(p.tagline) + "</p>" + extra +
+      '<p class="tagline">' + hl(p.tagline) + "</p>" + spot + extra +
       '<div class="meta">' + p.categories.map(function (c) { return '<span class="tag">' + esc(c) + "</span>"; }).join("") + "</div>" +
       '<span class="more">Details<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4"/></svg></span></button>';
   }
@@ -132,6 +138,17 @@
     if (p.photos) h += '<div class="d-photos">' + p.photos.map(function (x) {
       return '<img src="assets/photos/' + esc(x[0]) + '-640.webp" width="640" height="480" loading="lazy" alt="' + esc(x[1]) + ', photographed by drone">';
     }).join("") + "</div>";
+    if (p.spotlight) {
+      var sp = p.spotlight;
+      h += '<section class="sl" aria-label="' + esc(sp.name) + '"><div class="sl-fig">' + window.Patch(sp, 132) + '</div><div class="sl-body">' +
+        '<p class="sl-kicker">' + esc(sp.kicker) + '<span class="sl-state"><i></i>' + esc(sp.state) + "</span></p>" +
+        "<h4>" + esc(sp.name) + " (" + esc(sp.short) + ")</h4>" + '<p class="sl-head">' + esc(sp.headline) + "</p>" +
+        "<p>" + esc(sp.text) + "</p>" + '<p class="sl-more">' + esc(sp.more) + "</p>" +
+        '<ol class="sl-steps">' + sp.steps.map(function (x) { return '<li class="' + esc(x[0]) + '"><i></i>' + esc(x[1]) + "</li>"; }).join("") + "</ol>" +
+        '<div class="d-links">' + sp.links.map(function (l) {
+          return '<a class="btn ghost" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>"; }).join("") + "</div>" +
+        "</div></section>";
+    }
     if (p.parts) {
       h += '<div class="d-section"><h4>' + (idea ? "Includes" : "What's inside") + '</h4><div class="parts">' +
         p.parts.map(function (x) {

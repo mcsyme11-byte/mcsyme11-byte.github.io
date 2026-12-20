@@ -4,6 +4,14 @@
 
 Every change to this repository, newest first. Changes made before Dec 20, 2026 are in the Git history; what shipped for visitors is in the `news` list in `data/projects.js`.
 
+## Dec 20, 2026: the NEDAP Ground Station section, the Receipt Capture logo and the project documents
+
+- **NEDAP Ground Station:** built from the mock-up the developer approved on Dec 20, 2026. The station has a section of its own in the NEDAP entry (patch, headline, status, four steps and its two links), a line on NEDAP's cards, its own patch and name on its workbench row, and its patch in every footer (12 patches). It left the "What's inside" list, which the section replaces (11 parts). Its status is unchanged: not built yet. `assets/app.js`, `assets/extras.js`, `assets/style.css`, `data/projects.js`, `dev/shared.py`.
+- **RAM ENVIRO Receipt Capture:** its logo is its own app icon (decided Dec 20, 2026), copied unchanged to `brand/patches/receipt-capture-icon-1024.png` with a 232 px thumbnail. It replaces the plain placeholder and keeps its rounded-square shape. It is not a patch, so `appIcon: true` keeps it out of the patch gallery, the patch wall and the footer's patches.
+- **New documents:** `docs/ROADMAP.md` (every open to-do), `docs/PROJECT-NOTES.md` (dated decisions, how the site is built and checked, declined ideas) and `docs/handoffs/` (the hand-offs of Dec 19 and Dec 20, 2026 and their returns, word for word). `CLAUDE.md` lists them under "Start every new chat here" and says when each is updated; `README.md` lists them.
+- **Wording check:** the hand-offs are now checked for privacy and branding; the wording rules skip them, because they are kept as written.
+- Cache tag raised to `?v=20261220b`.
+
 ## Dec 20, 2026: adopted the CMGitR baseline
 
 Decided Dec 20, 2026: CMGitR is the baseline for every project. Its safety, privacy, confidentiality and accuracy rules are the minimum; this repository's own rules win on everything else. The site's pages, text and look are unchanged.

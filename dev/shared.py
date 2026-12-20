@@ -32,7 +32,7 @@ ABOUT = {"home": "The home page and the full project list", "about": "The short 
 
 # The projects whose mission patch is their official logo: (project id, thumbnail name, title).
 PATCHES = [("flight-deck-suite", "flight-deck-suite", "Flight Deck Suite"), ("hot-mic", "hot-mic", "Hot Mic"),
-           ("nasa-data", "nasa-data", "NASA and ESA Data Projects"), ("simply-aerospace", "simply-aerospace", "Simply Aerospace"),
+           ("nasa-data", "nasa-data", "NASA and ESA Data Projects"), ("nasa-data", "ngs", "NEDAP Ground Station"), ("simply-aerospace", "simply-aerospace", "Simply Aerospace"),
            ("airport-scenery", "airport-scenery", "Airport Scenery"), ("syme-skyworks", "syme-skyworks", "Syme Skyworks"),
            ("project-alpha", "project-alpha", "Project Alpha"), ("ms3d", "ms3d", "MS 3D Printing"),
            ("ms-papers", "ms-papers", "MS Papers / Research"), ("glareshield", "glareshield", "Glareshield"),

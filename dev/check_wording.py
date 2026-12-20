@@ -13,13 +13,14 @@
 # The site's visitor text is left out of the wording rules on purpose: by CLAUDE.md's rule it is written in the
 # developer's own voice, in the first person, for visitors. That is every .html page (index.html, 404.html, the page
 # folders, case/) and data/ (the text the pages are filled from). The privacy rules still apply to it.
-# Also left out: docs/handoffs/ (hand-offs are kept word for word as written).
+# The hand-offs in docs/handoffs/ are kept word for word as written, so the wording rules skip them too; the privacy
+# and branding rules still apply to them, because this repository is public.
 # Adapted from the CMGitR checks module (a copy of Preflight's check).
 import os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEXT = ('.md', '.txt', '.py', '.js', '.html', '.yml', '.sh', '.json', '.css', '.xml', '.svg')
-SKIP_DIRS = ('docs/handoffs/', 'node_modules/', '.git/')
+SKIP_DIRS = ('node_modules/', '.git/')
 SKIP_FILES = {'dev/check_wording.py'}
 EMAILS_OK = {'mcsyme11@gmail.com', 'noreply@anthropic.com', '41898282+github-actions[bot]@users.noreply.github.com'}
 
@@ -29,8 +30,8 @@ CODE_CREDIT = '© 2026 Malcolm Syme · mcsyme11@gmail.com'     # in the first li
 CODE = ('.py', '.js', '.css', '.sh', '.yml')
 
 
-def visitor_text(f):
-    return f.endswith('.html') or f.startswith('data/')
+def kept_as_written(f):
+    return f.endswith('.html') or f.startswith(('data/', 'docs/handoffs/'))
 
 
 WORDING = [
@@ -78,7 +79,7 @@ def main():
         except (OSError, IsADirectoryError):
             continue
         problems += branding(f, text)
-        rules = PRIVACY if visitor_text(f) else WORDING + PRIVACY
+        rules = PRIVACY if kept_as_written(f) else WORDING + PRIVACY
         for n, line in enumerate(text.split('\n'), 1):
             for name, rx, allowed in rules:
                 if allowed and f in allowed:

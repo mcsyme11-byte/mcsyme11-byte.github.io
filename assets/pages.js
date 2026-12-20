@@ -74,7 +74,7 @@
     var filter = "all";
     var patches = [];
     D.projects.forEach(function (p) {
-      if (p.plainPatch) return; /* a plain placeholder is not a patch */
+      if (p.plainPatch || p.appIcon) return; /* a plain placeholder or an app icon is not a patch */
       patches.push(p);
       (D.buildPatches || []).forEach(function (b) { if (b.after === p.id) patches.push(b); });
     });
