@@ -615,7 +615,8 @@ window.PORTFOLIO = {
     { title: "Drone Systems", id: "idea-drone-systems", ideas: ["Drone delivery system", "Drone swarm simulation", "Autonomous landing system"] }
   ],
 
-  /* Idea Lab, part two: eleven more ideas written down on Dec 4, 2026, in three groups. note: where an idea stands. */
+  /* Idea Lab, part two: ideas written down in December 2026, in three groups: eleven on Dec 4 and three paper ideas added on Dec 20
+     (space weather, density altitude, GPS jamming). note: where an idea stands. */
   ideasMore: [
     { title: "Flight sim and air traffic control", ideas: [
       { t: "ATC readback trainer: practise VATSIM phraseology by voice, using Hot Mic's speech engine" },
@@ -630,6 +631,9 @@ window.PORTFOLIO = {
     { title: "Research papers", ideas: [
       { t: "Mountain waves and turbulence over the Rockies", note: "Next" },
       { t: "ATC separation standards" },
+      { t: "Space weather and aviation: what solar storms do to radio, navigation and polar routes" },
+      { t: "Density altitude: why hot days and high airports lengthen a takeoff" },
+      { t: "GPS jamming: what it does to an aircraft's navigation" },
       { t: "Aircraft icing, or bird strikes" } ] }
   ],
 

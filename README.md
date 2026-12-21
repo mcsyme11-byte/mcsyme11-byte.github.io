@@ -32,6 +32,7 @@ The idea, design, direction and testing are mine; the code is written with Claud
 | `404.html` | The "Off the chart" page for the whole domain |
 | `assets/og-image.png` | The picture shown when the link is shared |
 | `CHANGELOG.md` | Every change to this repository, dated, newest first |
+| `_config.yml` | The GitHub Pages setting file: keeps the repository's own documents (this file, `CLAUDE.md`, `docs/` and the rest) off the published website |
 | `docs/ROADMAP.md` | Every open to-do |
 | `docs/PROJECT-NOTES.md` | Dated decisions, how the site is built and checked, and declined ideas |
 | `docs/handoffs/` | Hand-offs received and sent, kept word for word |

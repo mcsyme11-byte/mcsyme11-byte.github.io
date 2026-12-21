@@ -1,6 +1,6 @@
 <p align="center"><img src="../../assets/doc/seal-badge.png" width="96" height="96" alt="Malcolm Syme portfolio emblem"></p>
 
-Received 2026-12-20. Mock-ups sent to the developer on 2026-12-20; the final files follow his approval (`docs/ROADMAP.md`). Kept word for word below.
+Received 2026-12-20. Done 2026-12-20: the developer chose option B of three mock-ups; the final files are staged in `brand/patches/settings-guide/` and were handed back to that repository's chat. Kept word for word below.
 
 # Handoff, Dec 20, 2026: MSFS 2024 Settings Recovery Guide to Portfolio — mission patch
 

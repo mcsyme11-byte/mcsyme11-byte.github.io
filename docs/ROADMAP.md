@@ -8,11 +8,10 @@ Every open to-do for the portfolio. An item is removed in the same change that f
 
 | Item | Since | What is needed |
 |---|---|---|
-| Mission patch for the MSFS 2024 Settings Recovery Guide | Dec 20, 2026 | Mock-ups were sent on Dec 20, 2026. After one is approved: the final files (master SVG, PNGs from 16 to 1024 px, the small versions and the drawing script) and a hand-off to that repository, whose `brand/` becomes the master copy. Hand-off: `docs/handoffs/2026-12-20 - MSFS 2024 Settings Recovery Guide - Portfolio - mission patch.md` |
+| The MSFS 2024 Settings Recovery Guide patch: adoption | Dec 20, 2026 | The developer chose option B (sliders under a restore arrow) on Dec 20, 2026. The final files are staged in `brand/patches/settings-guide/` and were handed to that repository's chat. When it has copied them into its own `brand/` (its master copy), the staged folder here is removed and the patch is listed in `brand/patches/README.md` |
+| The patch's ring text | Dec 20, 2026 | To confirm. The short form "SETTINGS RECOVERY GUIDE" was used, which the request allowed; the long form adds "MSFS 2024", which is Microsoft's product name |
+| The trademark line for that patch | Dec 20, 2026 | A decision on its wording before it is added anywhere. Suggested: "The Settings Recovery Guide patch is a trademark of Malcolm Syme", leaving "MSFS 2024" out of the claim. This is not legal advice |
 | Whether the MSFS 2024 Settings Recovery Guide gets an entry on the site | Dec 20, 2026 | A decision. The repository is public; it is not listed on the site |
-| The home page's opening line says "a drone company of my own" | Dec 7, 2026 | A decision: keep it, or change it to "a company of my own", since Syme Skyworks also offers IT support and snow shoveling |
-| Three paper ideas for the Idea Lab: space weather and aviation, density altitude, GPS jamming | Dec 7, 2026 | A decision on adding them. The Idea Lab's counts on the site change with them |
-| Repository documents are published as pages | Dec 20, 2026 | A decision. GitHub Pages turns every Markdown document here into a page (checked Dec 20, 2026: `CLAUDE.html` opens on the site), so these documents can be opened on the site by address although nothing links to them. They can be kept out of the published site with a Pages setting file |
 | References and quotes from other people | Nov 18, 2026 | On hold until the developer has some to show |
 
 ## When a project changes

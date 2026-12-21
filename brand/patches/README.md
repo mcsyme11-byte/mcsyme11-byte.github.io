@@ -97,5 +97,17 @@ here has been removed. Preflight has been on the site since Dec 19, 2026: `prefl
 here are copies of that master copy (`brand/patch/`, `brand/mark/`, `brand/export/`), never edited or redrawn here; the
 patch is used from 64 px and the simplified mark below that.
 
+## MSFS 2024 Settings Recovery Guide (Dec 20, 2026)
+
+The patch for the MSFS 2024 Settings Recovery Guide (a public repository of the developer's simulator settings) was
+drawn here on Dec 20, 2026: the developer chose option B of three mock-ups, three settings sliders under a restore
+arrow, with "SETTINGS RECOVERY GUIDE" on the ring. The final files are staged in `settings-guide/` for that repository
+to adopt: `make.py` (the drawing script), `patch/settings-guide-patch.svg`, `mark/settings-guide-mark-simplified.svg`,
+`mark/settings-guide-mark-tiny.svg` and the PNGs in `export/` (the patch at 64 to 1024 px, the simplified mark at 32
+and 48 px, the tiny mark at 16, 20 and 24 px). Its `brand/` becomes the master copy once the files are copied there;
+the staged folder is then removed from here. The project is not shown on the site, so nothing on the site uses these
+files.
+
+
 ---
 Malcolm Syme · Portfolio · © 2026 Malcolm Syme · mcsyme11@gmail.com · All rights reserved.

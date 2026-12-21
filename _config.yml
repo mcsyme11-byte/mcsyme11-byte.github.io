@@ -1,0 +1,13 @@
+# Malcolm Syme · Portfolio · © 2026 Malcolm Syme · mcsyme11@gmail.com
+# The GitHub Pages setting file. It keeps the repository's own documents off the published website (decided
+# Dec 20, 2026): the instructions, notes, hand-offs and READMEs are for people working in the repository, not for
+# visitors. The site's pages are plain HTML and are published as they are.
+# A new document goes on this list in the same change (dev/check_wording.py refuses one that is not covered).
+exclude:
+  - CLAUDE.md
+  - README.md
+  - CHANGELOG.md
+  - LICENSE.md
+  - docs
+  - assets/doc/README.md
+  - brand/patches/README.md

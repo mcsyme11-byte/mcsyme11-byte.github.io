@@ -4,6 +4,15 @@
 
 Every change to this repository, newest first. Changes made before Dec 20, 2026 are in the Git history; what shipped for visitors is in the `news` list in `data/projects.js`.
 
+## Dec 20, 2026: the Settings Recovery Guide patch, documents kept off the site, three paper ideas
+
+- **MSFS 2024 Settings Recovery Guide patch:** the developer chose option B of three mock-ups on Dec 20, 2026. The final files (drawing script, patch, two small marks and ten PNGs) are staged in `brand/patches/settings-guide/` for that repository to adopt. Nothing on the site uses them.
+- **Repository documents off the website:** new `_config.yml`. GitHub Pages no longer publishes `CLAUDE.md`, `README.md`, `CHANGELOG.md`, `LICENSE.md`, `docs/` and the two folder READMEs as pages. The wording check refuses a Markdown document the list does not cover.
+- **Idea Lab:** three paper ideas added to the December list (space weather and aviation, density altitude, GPS jamming), as ideas. The list is now fourteen, and the site says forty-four ideas in all (`data/projects.js`, `dev/build_pages.py`, `dev/shared.py`, `index.html`).
+- **Decisions recorded** in `docs/PROJECT-NOTES.md`: the home page's "a drone company of my own" line stays, and the saved hand-off of Dec 19 stays as written. `docs/ROADMAP.md` loses the three items these changes close.
+- `CLAUDE.md`: the Claude project's new name, and the rule for `_config.yml`.
+- Cache tag raised to `?v=20261220c`.
+
 ## Dec 20, 2026: the NEDAP Ground Station section, the Receipt Capture logo and the project documents
 
 - **NEDAP Ground Station:** built from the mock-up the developer approved on Dec 20, 2026. The station has a section of its own in the NEDAP entry (patch, headline, status, four steps and its two links), a line on NEDAP's cards, its own patch and name on its workbench row, and its patch in every footer (12 patches). It left the "What's inside" list, which the section replaces (11 parts). Its status is unchanged: not built yet. `assets/app.js`, `assets/extras.js`, `assets/style.css`, `data/projects.js`, `dev/shared.py`.

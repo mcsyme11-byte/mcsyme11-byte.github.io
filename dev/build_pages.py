@@ -15,7 +15,7 @@ import pages_extra as X
 import shared as S
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-V = "20261220b"
+V = "20261220c"
 
 NAV = [("../", "Home", "home"), ("../about/", "About", "about"), ("../experience/", "Experience", "experience"),
        ("../studies/", "Studies", "studies"), ("../alpha/", "Project Alpha", "alpha"), ("../flights/", "Flight log", "flights")]
@@ -196,7 +196,7 @@ EXPERIENCE = hero("Experience", "Experience and certifications",
     </section>"""
 
 IDEAS = hero("Idea Lab", "Thirty ideas. Twenty already live.",
-             "One evening in November 2026 I wrote down thirty project ideas, then grouped them into seven bigger projects. Two days later, the first seven were live, and thirteen more followed as research papers. In December, eleven more joined the list.") + f"""
+             "One evening in November 2026 I wrote down thirty project ideas, then grouped them into seven bigger projects. Two days later, the first seven were live, and thirteen more followed as research papers. In December, fourteen more joined the list.") + f"""
     <section class="section">
       <div class="wrap">
         <div class="idea-meter reveal" id="idea-meter"></div>
@@ -205,7 +205,7 @@ IDEAS = hero("Idea Lab", "Thirty ideas. Twenty already live.",
     </section>
     <section class="section">
       <div class="wrap">
-        <div class="shead reveal"><h2>Eleven more</h2><span class="aside">Written down in December 2026</span></div>
+        <div class="shead reveal"><h2>Fourteen more</h2><span class="aside">Written down in December 2026</span></div>
         <div class="idea-groups" id="idea-more"></div>
       </div>
     </section>

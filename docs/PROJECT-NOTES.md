@@ -10,6 +10,11 @@ Newest first. Each is the developer's decision unless it says otherwise.
 
 | Date | Decision |
 |---|---|
+| Dec 20, 2026 | The MSFS 2024 Settings Recovery Guide keeps its mission patch (this overrides the cancellation recorded in that repository the same day). The developer chose option B of three mock-ups: three settings sliders under a restore arrow. The final files are drawn here and handed to that repository, whose `brand/` becomes the master copy |
+| Dec 20, 2026 | The repository's own Markdown documents are kept off the published website with the Pages setting file `_config.yml`. Before this, GitHub Pages published each one as a page that could be opened by address |
+| Dec 20, 2026 | The saved hand-off of Dec 19, 2026 that names the private-network product stays as written |
+| Dec 20, 2026 | The home page's opening line keeps "a drone company of my own" |
+| Dec 20, 2026 | Three paper ideas join the Idea Lab as ideas, not papers in progress: space weather and aviation, density altitude, GPS jamming. The lab's second list is now fourteen ideas, and the site says forty-four ideas in all |
 | Dec 20, 2026 | RAM ENVIRO Receipt Capture's logo is its own app icon, not a mission patch. It is copied unchanged from that repository (`receiver/web/shared/icon-1024.png`) to `brand/patches/receipt-capture-icon-1024.png`, with a 232 px thumbnail, and keeps its rounded-square shape. It is not a patch, so it stays out of the patch gallery, the patch wall and the footer's patches |
 | Dec 20, 2026 | The NEDAP Ground Station section was approved from the mock-up of Dec 19, 2026 and built: a section of its own inside the NEDAP entry, a line on NEDAP's cards, its own patch and name on its workbench row, and its patch in every footer |
 | Dec 20, 2026 | The CMGitR minimum set of documents is added: this file, `docs/ROADMAP.md` and `docs/handoffs/` |
@@ -31,7 +36,7 @@ Newest first. Each is the developer's decision unless it says otherwise.
 
 ## How the site is built
 
-- Plain HTML, CSS and JavaScript on GitHub Pages, published from `main`. There is no build step on GitHub.
+- Plain HTML, CSS and JavaScript on GitHub Pages, published from `main`. GitHub Pages copies the pages as they are; `_config.yml` only lists the repository documents it leaves out.
 - All content is in `data/projects.js`. `assets/app.js`, `assets/extras.js`, `assets/pages.js`, `assets/media.js` and `assets/patches.js` draw the pages from it.
 - The extra pages and the shared footer are generated: `python3 dev/build_pages.py` (text there and in `dev/pages_extra.py`, footer in `dev/shared.py`) and `python3 dev/build_cases.py`. The generated HTML is never edited by hand.
 - Share cards come from `python3 dev/build_og.py`. It redraws every card with small rendering differences, so only the card that was meant to change is committed.
@@ -49,7 +54,7 @@ Before every push:
 4. A read of every new line of site text: it speaks to a visitor, states only what the project's own repository shows, links no private repository, and every count matches its list.
 5. The one-page CV (`experience/?cv=1`) still prints on one page.
 
-After every push: the Checks run and the Pages build on GitHub both pass.
+After every push: the Checks run and the Pages build on GitHub both pass. After a change to `_config.yml`: a repository document's address (for example `CLAUDE.html`) does not open on the site, and every real page still does.
 
 Two requests fail in a local preview and are expected there: the flight data file, which lives in another repository, and GitHub's public API when its request limit is reached. Both parts hide themselves when their request fails.
 
@@ -60,6 +65,7 @@ Not to be proposed again.
 | Date | Idea | Reason |
 |---|---|---|
 | Nov 17, 2026 | A landing mini-game | It could not be made realistic |
+| Dec 20, 2026 | Changing the home page's "a drone company of my own" to "a company of my own" | The line stays as it is |
 | Nov 18, 2026 | A Previous / Next bar at the foot of each page | Replaced by the "Keep exploring" list |
 
 ---

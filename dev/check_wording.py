@@ -6,7 +6,9 @@
 #             its own work, in documents and code;
 #   privacy   no personal file paths and no email address other than the developer credit, in every text file;
 #   branding  every Markdown document starts with the portfolio emblem and ends with the credit line, and every
-#             script, style sheet and data file carries the credit comment at its top.
+#             script, style sheet and data file carries the credit comment at its top;
+#   site      every Markdown document is on the exclude list of _config.yml, so GitHub Pages does not publish the
+#             repository's own documents as pages of the website.
 # Run by the commit check (.githooks/pre-commit), by GitHub after every push (.github/workflows/checks.yml) and by
 # hand:   python3 dev/check_wording.py   (exit 1 lists every problem).
 #
@@ -58,9 +60,31 @@ def files():
             yield f
 
 
+def off_site():
+    """The paths _config.yml keeps off the published website: the entries of its exclude list."""
+    try:
+        lines = open(os.path.join(ROOT, '_config.yml'), encoding='utf-8').read().split('\n')
+    except OSError:
+        return []
+    out, inside = [], False
+    for line in lines:
+        if line.startswith('exclude:'):
+            inside = True
+        elif inside and line.strip().startswith('- '):
+            out.append(line.strip()[2:].strip().strip('"\'').rstrip('/'))
+        elif inside and line.strip() and not line.startswith((' ', '#')):
+            inside = False
+    return out
+
+
+OFF_SITE = off_site()
+
+
 def branding(f, text):
     out = []
     if f.endswith('.md'):
+        if not any(f == e or f.startswith(e + '/') for e in OFF_SITE):
+            out.append('%s  document that GitHub Pages would publish as a page (add it, or its folder, to exclude in _config.yml)' % f)
         if EMBLEM not in text.split('\n', 1)[0]:
             out.append('%s:1  document without the emblem at the top (copy the first line of any other document)' % f)
         if CREDIT not in text.rstrip().split('\n')[-1]:
