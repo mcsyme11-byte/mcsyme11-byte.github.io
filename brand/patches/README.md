@@ -29,6 +29,7 @@ The inner ring's colour shows the status when the patch was made: green for curr
 | VATSIM ATC Training | `vatsim-atc-patch.*` | here (no repo yet) | drawn |
 | Glareshield | `glareshield-patch-outlined.svg` (lettering as outlines; `glareshield-patch.svg` has live text, for reference), `glareshield-patch-1024.png`, `-512`, `-256`, `-128`, `glareshield-mark-simplified.svg` with `-64`, `-48`, `-32` PNGs, `glareshield-mark-tiny.svg` with `-24`, `-20`, `-16` PNGs | the Glareshield repo (private), `brand/` (drawn here Dec 6, 2026, centre chosen by the developer the same day, and adopted there the same day) | the outlined SVG from 64 px, the simplified mark below |
 | Preflight | `preflight-patch.svg`, `preflight-patch-1024.png`, `-512`, `-256`, `-128`, `preflight-mark-simplified.svg` with `-48`, `-32` PNGs, `preflight-mark-tiny.svg` with `-24`, `-16` PNGs | the Preflight repo (private), `brand/` (drawn here and adopted there Dec 18, 2026) | the patch from 64 px, the simplified mark below |
+| MSFS 2024 Settings Recovery Guide | `settings-guide-patch.svg` (lettering as outlines), `settings-guide-patch-1024.png`, `-512`, `-256`, `-128`, `settings-guide-mark-simplified.svg` with `-48`, `-32` PNGs, `settings-guide-mark-tiny.svg` with `-24`, `-16` PNGs | the MSFS2024-Settings-Recovery-Guide repo, `brand/` (drawn here on Dec 20, 2026, option B chosen by the developer, adopted there the same day) | the patch from 64 px, the simplified mark below |
 | RAM ENVIRO Receipt Capture | `receipt-capture-icon-1024.png` | the RAM-ENVIRO-Receipt-Capture repo (private), `receiver/web/shared/icon-1024.png`. Its logo is its own app icon, not a mission patch (decided Dec 20, 2026): copied unchanged, never cropped to a circle | the icon at every size, with the 232 px thumbnail up to 116 px; kept out of the patch gallery, the patch wall and the footer |
 | ATC Recordings | `atc-recordings-patch.*` | here (no repo yet) | drawn |
 | A320 Landing Study | `a320-study-patch.*` | here (no repo yet) | drawn |
@@ -101,13 +102,14 @@ patch is used from 64 px and the simplified mark below that.
 
 The patch for the MSFS 2024 Settings Recovery Guide (a public repository of the developer's simulator settings) was
 drawn here on Dec 20, 2026: the developer chose option B of three mock-ups, three settings sliders under a restore
-arrow, with "SETTINGS RECOVERY GUIDE" on the ring. The final files are staged in `settings-guide/` for that repository
-to adopt: `make.py` (the drawing script), `patch/settings-guide-patch.svg`, `mark/settings-guide-mark-simplified.svg`,
-`mark/settings-guide-mark-tiny.svg` and the PNGs in `export/` (the patch at 64 to 1024 px, the simplified mark at 32
-and 48 px, the tiny mark at 16, 20 and 24 px). Its `brand/` becomes the master copy once the files are copied there;
-the staged folder is then removed from here. The project is not shown on the site, so nothing on the site uses these
-files.
-
+arrow, with "SETTINGS RECOVERY GUIDE" on the ring (the short text, kept by the developer's decision the same day).
+That repository adopted the files the same day, and its `brand/` is the master copy: the drawing script `make.py`,
+the patch, both small marks, the PNGs and the size rules in `brand/README.md`. The copy that was staged here
+(`settings-guide/`) has been removed. The guide has had a small entry on the site since Dec 20, 2026:
+`settings-guide-patch.svg`, both small marks, the PNGs here and the two thumbnails are copies of that master copy
+(`brand/patch/`, `brand/mark/`, `brand/export/`), never edited or redrawn here; the patch is used from 64 px and the
+simplified mark below that. Its trademark line, decided Dec 20, 2026, is "The Settings Recovery Guide patch is a
+trademark of Malcolm Syme." ("MSFS 2024" is Microsoft's name and stays out of the claim).
 
 ---
 Malcolm Syme · Portfolio · © 2026 Malcolm Syme · mcsyme11@gmail.com · All rights reserved.

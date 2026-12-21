@@ -293,6 +293,35 @@ window.PORTFOLIO = {
       links: []
     },
     {
+      id: "settings-guide",
+      thumbImage: "brand/patches/thumb/settings-guide-232.png",
+      patchImage: "brand/patches/settings-guide-patch.svg",
+      markImage: "brand/patches/settings-guide-mark-simplified.svg",
+      icon: "plane",
+      title: "MSFS 2024 Settings Recovery Guide",
+      tagline: "A dated record of my simulator's settings, so any setup can be put back",
+      status: "current",
+      categories: ["Aviation"],
+      started: "Dec 2026",
+      featured: false,
+      role: "Author",
+      /* Every step and test below is recorded in the guide's own repository (README, CHANGELOG, settings/current.md). Nothing is added to them. */
+      summary:
+        "A public record of every setting that affects Microsoft Flight Simulator 2024 on my simulator PC: the sim's own graphics, traffic and camera settings, and the NVIDIA and Windows settings behind them. If a change makes the sim run worse, the earlier values are there, each with its exact menu path, and a step-by-step guide puts any recorded setup back. It records settings only and never holds simulator or aircraft files. Microsoft Flight Simulator is a trademark of Microsoft; the guide is not affiliated with Microsoft.",
+      highlights: [
+        "The starting setup was read off the screen and written down before anything was changed, as the safe fallback (December 19, 2026)",
+        "Every change follows the same rules: record the value first, make one change per test flight, and log the date, the old value, the new value and the result",
+        "Tests are measured the same way each time: the same aircraft at the same gate at night, reading the frame rate, the slowest 1% of frames, and the GPU and CPU load",
+        "Two rounds of tuning on December 20, 2026 made stutters worse, so every setting was put back to the starting setup and checked on screen",
+        "What the tests showed: the graphics card was not the limit, the simulator's main thread was; one upscaling mode was rejected because the cockpit displays looked fuzzy; and V-Sync fixed tearing while panning",
+        "Not finished: the settings now in use still wait for their test flight, and each value not yet read back on screen is marked unconfirmed"
+      ],
+      skills: ["Performance testing", "Troubleshooting", "Technical writing"],
+      links: [
+        { label: "Repo", url: "https://github.com/mcsyme11-byte/MSFS2024-Settings-Recovery-Guide" }
+      ]
+    },
+    {
       id: "project-alpha",
       thumbImage: "brand/patches/thumb/project-alpha-232.png",
       patchImage: "brand/patches/project-alpha-patch-512.png",
@@ -651,6 +680,7 @@ window.PORTFOLIO = {
 
   /* "What's new". Newest first. Flight Deck Suite releases are also read live from its catalog. */
   news: [
+    { date: "2026-12-20", project: "MSFS 2024 Settings Recovery Guide", text: "A new project: a dated record of my simulator's settings and the tests behind them, with its own mission patch", url: "#p/settings-guide" },
     { date: "2026-12-18", project: "Preflight", text: "A new project: a Windows startup launcher, now in beta testing, with its own mission patch", url: "#p/preflight" },
     { date: "2026-12-18", project: "Glareshield", text: "Version 0.9.0: a second aircraft, an A350, makes its first flight with the panels", url: "#p/glareshield" },
     { date: "2026-12-18", project: "MS 3D Printing", text: "A new design in the gallery: two-colour name pegs for a cribbage board", url: "prints/" },

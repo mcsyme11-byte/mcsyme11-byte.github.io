@@ -36,7 +36,8 @@ PATCHES = [("flight-deck-suite", "flight-deck-suite", "Flight Deck Suite"), ("ho
            ("airport-scenery", "airport-scenery", "Airport Scenery"), ("syme-skyworks", "syme-skyworks", "Syme Skyworks"),
            ("project-alpha", "project-alpha", "Project Alpha"), ("ms3d", "ms3d", "MS 3D Printing"),
            ("ms-papers", "ms-papers", "MS Papers / Research"), ("glareshield", "glareshield", "Glareshield"),
-           ("preflight", "preflight", "Preflight")]
+           ("preflight", "preflight", "Preflight"),
+           ("settings-guide", "settings-guide", "MSFS 2024 Settings Recovery Guide")]
 
 COLUMNS = [("Start here", ["home", "about", "experience", "admissions"]),
            ("The work", ["#projects", "studies", "alpha", "prints", "flights"]),

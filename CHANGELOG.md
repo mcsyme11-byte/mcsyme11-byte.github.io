@@ -4,6 +4,16 @@
 
 Every change to this repository, newest first. Changes made before Dec 20, 2026 are in the Git history; what shipped for visitors is in the `news` list in `data/projects.js`.
 
+## Dec 20, 2026: the Settings Recovery Guide's entry; its staged patch files removed
+
+- **New entry:** the MSFS 2024 Settings Recovery Guide, a very small entry (decided Dec 20, 2026). Its six lines on the steps and tests come only from that repository's README, CHANGELOG and settings files, and the last one says what is not finished. The site now lists 20 projects, 17 of them built; a news line was added.
+- **Its patch on the site:** the patch, both small marks and eight PNGs in `brand/patches/`, copied unchanged from that repository's `brand/` (its commit 349a656) and checked with `cmp`, plus two thumbnails made from its 1024 px PNG. Its patch is in every footer (13 patches), and the Mission patches page says twelve projects use their patch as their official logo.
+- **Staged copy removed:** `brand/patches/settings-guide/` is gone. That repository adopted the files on Dec 20, 2026, so its `brand/` is the master copy.
+- **Decisions recorded** (Dec 20, 2026): the ring keeps the short text, and the trademark line is "The Settings Recovery Guide patch is a trademark of Malcolm Syme." Both are already in that repository. The three rows they close are off `docs/ROADMAP.md`.
+- `CLAUDE.md`: the rule for the guide's entry, the count of official logos, and the Claude project's current name.
+- The two hand-offs received were saved in `docs/handoffs/`; the return was saved in the commit after this change, because it names its commit.
+- Cache tag raised to `?v=20261220d`.
+
 ## Dec 20, 2026: the Settings Recovery Guide patch, documents kept off the site, three paper ideas
 
 - **MSFS 2024 Settings Recovery Guide patch:** the developer chose option B of three mock-ups on Dec 20, 2026. The final files (drawing script, patch, two small marks and ten PNGs) are staged in `brand/patches/settings-guide/` for that repository to adopt. Nothing on the site uses them.

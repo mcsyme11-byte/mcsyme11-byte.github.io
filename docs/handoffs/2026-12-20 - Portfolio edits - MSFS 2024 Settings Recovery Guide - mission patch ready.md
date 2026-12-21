@@ -1,6 +1,6 @@
 <p align="center"><img src="../../assets/doc/seal-badge.png" width="96" height="96" alt="Malcolm Syme portfolio emblem"></p>
 
-Sent 2026-12-20. Kept word for word below.
+Sent 2026-12-20. Done 2026-12-20 by the guide's chat: the files were adopted there (its commit 22b2b56), and the staged folder here was then removed. Kept word for word below.
 
 # Handoff, Dec 20, 2026: Portfolio edits chat to MSFS 2024 Settings Recovery Guide — mission patch ready
 

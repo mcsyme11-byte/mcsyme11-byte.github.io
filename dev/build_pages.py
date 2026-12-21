@@ -15,7 +15,7 @@ import pages_extra as X
 import shared as S
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-V = "20261220c"
+V = "20261220d"
 
 NAV = [("../", "Home", "home"), ("../about/", "About", "about"), ("../experience/", "Experience", "experience"),
        ("../studies/", "Studies", "studies"), ("../alpha/", "Project Alpha", "alpha"), ("../flights/", "Flight log", "flights")]
@@ -223,7 +223,7 @@ IDEAS = hero("Idea Lab", "Thirty ideas. Twenty already live.",
     </section>"""
 
 PATCHES = hero("Mission patches", "Every project flies its own patch.",
-               "Like real space missions, each of my projects has a mission patch, and eleven projects use theirs as their official logo. Select one to turn it over.") + f"""
+               "Like real space missions, each of my projects has a mission patch, and twelve projects use theirs as their official logo. Select one to turn it over.") + f"""
     <section class="section">
       <div class="wrap">
         <div class="gal-filter reveal" id="gal-filter"></div>

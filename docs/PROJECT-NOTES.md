@@ -10,6 +10,10 @@ Newest first. Each is the developer's decision unless it says otherwise.
 
 | Date | Decision |
 |---|---|
+| Dec 20, 2026 | The MSFS 2024 Settings Recovery Guide gets a very small entry on the site. It outlines the steps taken to make sure the settings work and the tests done, taken only from what that repository records |
+| Dec 20, 2026 | The trademark line for that patch is "The Settings Recovery Guide patch is a trademark of Malcolm Syme." "MSFS 2024" stays out of the claim, because it is Microsoft's name |
+| Dec 20, 2026 | The patch's ring keeps the short text "SETTINGS RECOVERY GUIDE" |
+| Dec 20, 2026 | The guide's own `brand/` is the master copy of its patch (adopted there on Dec 20, 2026). The copy staged here was removed, and the site keeps its own copies of the master files, as for Preflight |
 | Dec 20, 2026 | The MSFS 2024 Settings Recovery Guide keeps its mission patch (this overrides the cancellation recorded in that repository the same day). The developer chose option B of three mock-ups: three settings sliders under a restore arrow. The final files are drawn here and handed to that repository, whose `brand/` becomes the master copy |
 | Dec 20, 2026 | The repository's own Markdown documents are kept off the published website with the Pages setting file `_config.yml`. Before this, GitHub Pages published each one as a page that could be opened by address |
 | Dec 20, 2026 | The saved hand-off of Dec 19, 2026 that names the private-network product stays as written |
