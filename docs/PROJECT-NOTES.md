@@ -54,7 +54,7 @@ Before every push:
 4. A read of every new line of site text: it speaks to a visitor, states only what the project's own repository shows, links no private repository, and every count matches its list.
 5. The one-page CV (`experience/?cv=1`) still prints on one page.
 
-After every push: the Checks run and the Pages build on GitHub both pass. After a change to `_config.yml`: a repository document's address (for example `CLAUDE.html`) does not open on the site, and every real page still does.
+After every push: the Checks run and the Pages build on GitHub both pass. After a change to `_config.yml`: a repository document's address (for example `CLAUDE.html`) does not open on the site, and every real page still does. A fetch tool can return a stored copy of an address it has read before, so an address is checked in a form not read before (`/CLAUDE` for `CLAUDE.html`, `/index.html` for the home page) or in a browser.
 
 Two requests fail in a local preview and are expected there: the flight data file, which lives in another repository, and GitHub's public API when its request limit is reached. Both parts hide themselves when their request fails.
 

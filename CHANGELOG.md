@@ -12,6 +12,7 @@ Every change to this repository, newest first. Changes made before Dec 20, 2026 
 - **Decisions recorded** in `docs/PROJECT-NOTES.md`: the home page's "a drone company of my own" line stays, and the saved hand-off of Dec 19 stays as written. `docs/ROADMAP.md` loses the three items these changes close.
 - `CLAUDE.md`: the Claude project's new name, and the rule for `_config.yml`.
 - Cache tag raised to `?v=20261220c`.
+- The return hand-off and the hand-off to the Settings Recovery Guide's chat were saved in `docs/handoffs/` in the commit after this change, because they name its commit.
 
 ## Dec 20, 2026: the NEDAP Ground Station section, the Receipt Capture logo and the project documents
 
