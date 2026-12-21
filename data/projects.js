@@ -8,7 +8,7 @@
  *   started:    shown on the card and used for the timeline (keep it short, e.g. "Oct 2026")
  */
 window.PORTFOLIO = {
-  updated: "December 20, 2026",
+  updated: "December 21, 2026",
 
   /* The four numbers at the top of the page. "auto" counts from the project list below. */
   stats: [
@@ -311,10 +311,11 @@ window.PORTFOLIO = {
       highlights: [
         "The starting setup was read off the screen and written down before anything was changed, as the safe fallback (December 19, 2026)",
         "Every change follows the same rules: record the value first, make one change per test flight, and log the date, the old value, the new value and the result",
-        "Tests are measured the same way each time: the same aircraft at the same gate at night, reading the frame rate, the slowest 1% of frames, and the GPU and CPU load",
+        "Each test is measured: the frame rate, the slowest 1% of frames and the GPU and CPU load, and since December 21, 2026 the simulator's own readings of graphics memory and main-thread time",
         "Two rounds of tuning on December 20, 2026 made stutters worse, so every setting was put back to the starting setup and checked on screen",
         "What the tests showed: the graphics card was not the limit, the simulator's main thread was; one upscaling mode was rejected because the cockpit displays looked fuzzy; and V-Sync fixed tearing while panning",
-        "Not finished: the settings now in use still wait for their test flight, and each value not yet read back on screen is marked unconfirmed"
+        "December 21, 2026, on a fresh start of the simulator: lowering the render scaling brought graphics memory from over its budget to under it and shortened the main-thread time, which is still the limit",
+        "Not finished: small stutters remain when the camera is moved with the mouse, no setup is saved as confirmed good yet, and each value not yet read back on screen stays marked unconfirmed"
       ],
       skills: ["Performance testing", "Troubleshooting", "Technical writing"],
       links: [

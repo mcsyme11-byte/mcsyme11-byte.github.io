@@ -107,8 +107,9 @@ That repository adopted the files the same day, and its `brand/` is the master c
 the patch, both small marks, the PNGs and the size rules in `brand/README.md`. The copy that was staged here
 (`settings-guide/`) has been removed. The guide has had a small entry on the site since Dec 20, 2026:
 `settings-guide-patch.svg`, both small marks, the PNGs here and the two thumbnails are copies of that master copy
-(`brand/patch/`, `brand/mark/`, `brand/export/`), never edited or redrawn here; the patch is used from 64 px and the
-simplified mark below that. Its trademark line, decided Dec 20, 2026, is "The Settings Recovery Guide patch is a
+(`brand/patch/`, `brand/mark/`, `brand/export/`; last copied on Dec 21, 2026 from its commit af214e9, which added the
+trademark line to the files' own credits and left every drawing unchanged), never edited or redrawn here; the patch
+is used from 64 px and the simplified mark below that. Its trademark line, decided Dec 20, 2026, is "The Settings Recovery Guide patch is a
 trademark of Malcolm Syme." ("MSFS 2024" is Microsoft's name and stays out of the claim).
 
 ---

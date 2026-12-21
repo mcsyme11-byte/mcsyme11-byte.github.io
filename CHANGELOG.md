@@ -4,6 +4,13 @@
 
 Every change to this repository, newest first. Changes made before Dec 20, 2026 are in the Git history; what shipped for visitors is in the `news` list in `data/projects.js`.
 
+## Dec 21, 2026: the Settings Recovery Guide's entry follows its Dec 21 test; brand files recopied
+
+- **Entry updated** from that repository's CHANGELOG (its commit 1da53fd): on Dec 21, 2026, on a fresh start, lowering the render scaling brought graphics memory from over budget to under budget and shortened the main-thread time, which is still the limit. The entry still says the check is not finished: small stutters remain, no setup is saved as confirmed good, and 23 values are still marked unconfirmed there. Hardware, aircraft, airport and every figure are left out, as before. The line on how tests are measured now covers the simulator's own readings.
+- **Brand files recopied** from that repository's `brand/` at its commit af214e9 (the patch, both small marks, eight PNGs), each checked with `cmp`. Only the credit comments and the PNG copyright fields changed there (the trademark line); every PNG is identical pixel for pixel to the earlier copy.
+- The two hand-offs received on Dec 21, 2026 were saved in `docs/handoffs/`; the return in the commit after this change.
+- Cache tag raised to `?v=20261221a`.
+
 ## Dec 20, 2026: the Settings Recovery Guide's entry; its staged patch files removed
 
 - **New entry:** the MSFS 2024 Settings Recovery Guide, a very small entry (decided Dec 20, 2026). Its six lines on the steps and tests come only from that repository's README, CHANGELOG and settings files, and the last one says what is not finished. The site now lists 20 projects, 17 of them built; a news line was added.
