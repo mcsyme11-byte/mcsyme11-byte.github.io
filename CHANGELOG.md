@@ -11,6 +11,7 @@ Every change to this repository, newest first. Changes made before Dec 20, 2026 
 - **New documents:** `docs/ROADMAP.md` (every open to-do), `docs/PROJECT-NOTES.md` (dated decisions, how the site is built and checked, declined ideas) and `docs/handoffs/` (the hand-offs of Dec 19 and Dec 20, 2026 and their returns, word for word). `CLAUDE.md` lists them under "Start every new chat here" and says when each is updated; `README.md` lists them.
 - **Wording check:** the hand-offs are now checked for privacy and branding; the wording rules skip them, because they are kept as written.
 - Cache tag raised to `?v=20261220b`.
+- The return hand-off for this change was saved in `docs/handoffs/` in the commit after it, because it names that commit.
 
 ## Dec 20, 2026: adopted the CMGitR baseline
 
