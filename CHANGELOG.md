@@ -4,6 +4,13 @@
 
 Every change to this repository, newest first. Changes made before Dec 20, 2026 are in the Git history; what shipped for visitors is in the `news` list in `data/projects.js`.
 
+## Dec 22, 2026: Airport Scenery's website and first release
+
+- **Airport Scenery entry updated** from the hand-off of Dec 22, 2026 (saved in `docs/handoffs/`) and that project's CHANGELOG: links to the public website (Airport-Scenery-Releases) and to the Airport Scenery Manager 0.1.0 release; the status reads Manager 0.1.0 released on Dec 22, 2026, Springbank (CYBW) in development with its layout in review, no airport released. The project's main repository stays private and is not linked.
+- **News:** "Airport Scenery Manager 0.1.0: a Windows app that installs, updates and removes the airports". The workbench line now says Springbank is in development.
+- A project page with more than one link now leaves space between them (`.band-more .xp-link + .xp-link` in `assets/style.css`), so "Website" and "Manager 0.1.0" read as two links.
+- Generated pages rebuilt (`dev/build_pages.py`, `dev/build_cases.py`); cache tag raised to `?v=20261222a`.
+
 ## Dec 21, 2026: the Settings Recovery Guide's entry follows its Dec 21 test; brand files recopied
 
 - **Entry updated** from that repository's CHANGELOG (its commit 1da53fd): on Dec 21, 2026, on a fresh start, lowering the render scaling brought graphics memory from over budget to under budget and shortened the main-thread time, which is still the limit. The entry still says the check is not finished: small stutters remain, no setup is saved as confirmed good, and 23 values are still marked unconfirmed there. Hardware, aircraft, airport and every figure are left out, as before. The line on how tests are measured now covers the simulator's own readings.

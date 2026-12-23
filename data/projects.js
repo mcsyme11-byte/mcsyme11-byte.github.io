@@ -8,7 +8,7 @@
  *   started:    shown on the card and used for the timeline (keep it short, e.g. "Oct 2026")
  */
 window.PORTFOLIO = {
-  updated: "December 21, 2026",
+  updated: "December 22, 2026",
 
   /* The four numbers at the top of the page. "auto" counts from the project list below. */
   stats: [
@@ -202,13 +202,19 @@ window.PORTFOLIO = {
       summary:
         "Accurate airport scenery and ground-handling profiles for two Alberta airports, built so every runway, taxiway and gate matches the published charts. That way, the gate an online air traffic controller assigns is the gate that actually exists in the simulator.",
       highlights: [
+        "Airport Scenery Manager 0.1.0 released on December 22, 2026: a Windows app that installs, updates and removes the airports and their ground-handling profiles",
+        "A public website for the releases, with the Manager, help and what's new",
+        "Springbank (CYBW) in development: the layout drawn from the current airport chart is in review; no airport is released yet",
         "Research done for both airports, with every source and edition date recorded",
         "A building kit in Blender that makes hangars and buildings from measurements",
-        "First buildings modelled, including Springbank's control tower",
-        "Springbank layout drawn from the current airport chart, in review"
+        "First buildings modelled, including Springbank's control tower"
       ],
       skills: ["Research", "Aeronautical charts", "Blender", "3D modelling", "Python", "Attention to detail"],
-      links: [{ label: "Project page", url: "https://mcsyme11-byte.github.io/airport-scenery/" }]
+      links: [
+        { label: "Website", url: "https://mcsyme11-byte.github.io/Airport-Scenery-Releases/" },
+        { label: "Manager 0.1.0", url: "https://github.com/mcsyme11-byte/Airport-Scenery-Releases/releases/tag/manager-0.1.0" },
+        { label: "Project page", url: "https://mcsyme11-byte.github.io/airport-scenery/" }
+      ]
     },
     {
       id: "glareshield",
@@ -674,13 +680,14 @@ window.PORTFOLIO = {
     { id: "flight-deck-suite", state: "Testing", text: "Vantage: tests before its first public release through Flight Deck Manager" },
     { id: "hot-mic", state: "Testing", text: "Public testing: fixing what testers report" },
     { id: "glareshield", state: "Testing", text: "A second aircraft, an A350: its controls and lights checked one by one after its first flight on December 18" },
-    { id: "airport-scenery", state: "In review", text: "Springbank (CYBW): the airport layout, with the first buildings modelled" },
+    { id: "airport-scenery", state: "In review", text: "Springbank (CYBW), in development: the airport layout in review, with the first buildings modelled" },
     { id: "winglets", state: "Building", text: "The 3D-printed wingtip display model, to go with the published paper" },
     { id: "project-alpha", state: "Designed", text: "Alpha I: design reviewed and the build manual written; a drop test of the main parachute comes before the first flight" }
   ],
 
   /* "What's new". Newest first. Flight Deck Suite releases are also read live from its catalog. */
   news: [
+    { date: "2026-12-22", project: "Airport Scenery", text: "Airport Scenery Manager 0.1.0: a Windows app that installs, updates and removes the airports", url: "https://mcsyme11-byte.github.io/Airport-Scenery-Releases/" },
     { date: "2026-12-20", project: "MSFS 2024 Settings Recovery Guide", text: "A new project: a dated record of my simulator's settings and the tests behind them, with its own mission patch", url: "#p/settings-guide" },
     { date: "2026-12-18", project: "Preflight", text: "A new project: a Windows startup launcher, now in beta testing, with its own mission patch", url: "#p/preflight" },
     { date: "2026-12-18", project: "Glareshield", text: "Version 0.9.0: a second aircraft, an A350, makes its first flight with the panels", url: "#p/glareshield" },

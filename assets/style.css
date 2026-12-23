@@ -802,6 +802,7 @@ a.tile:hover { background: var(--card2); color: var(--ink); }
 .ph:hover span, .ph:focus-visible span, .pgrid a:hover span, .pgrid a:focus-visible span { opacity: 1; }
 .band-more { margin: 14px 0 0; text-align: right; }
 .band-more .xp-link { margin-top: 0; }
+.band-more .xp-link + .xp-link { margin-left: 22px; }
 .pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 8px 0 20px; }
 .pgrid a { aspect-ratio: 4 / 3; }
 .d-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0 4px; }
